@@ -8,10 +8,13 @@ disease class with a *calibrated* confidence, a yield estimate, and the evidence
 (Grad-CAM on the photo, SHAP on the farm data). Low-confidence diagnoses are withheld and flagged for agronomist review.
 UI in **English and Telugu**.
 
-> **Honest status.** The framework, API, UI, training code and the whole evaluation protocol are implemented and tested.
-> No trained vision model and no real field data ship with the repo, so **there are no accuracy claims here**.
-> The yield model that ships is trained on *synthetic* data (flagged in the UI) only so the pipeline runs end to end.
-> Real results come from running `backend/ml/run_all.sh` on PlantVillage + your own field data.
+> **Status and results (honest version).**
+> The vision model is trained and deployed. On a **leaf-grouped** test split of PlantVillage (1,042 lab images, 38 classes) it reaches
+> **97.2 % accuracy, macro-F1 0.973**; temperature scaling halves calibration error (**ECE 0.0276 → 0.0138**), and withholding
+> predictions below the validation-chosen confidence 0.72 keeps 95 % of images at 98.2 % accuracy.
+> Scope limits: a 7,636-image subset (≤200 per class), single seed, CPU training, **lab images only**: expect lower accuracy on real
+> field photos (no external field set evaluated yet). The yield model is trained on **synthetic** data (flagged in the UI), so its
+> numbers show the pipeline works, not real-world yield accuracy. Details: `backend/reports/metrics.json` and the app's Research tab.
 
 ## Architecture
 
@@ -67,7 +70,20 @@ npm install && npm run dev                # http://localhost:5173 (proxies /api 
 
 **Everything with Docker:** `docker compose up --build` → UI on `:8080`, API on `:8000`.
 
-## Train the real vision model
+## Retrain / reproduce the vision model
+
+The shipped model was trained exactly like this (CPU, ~1 h):
+```bash
+cd backend
+python -m ml.prepare_plantvillage --out data/pv --per-class 200       # leaf-grouped subset, parallel download
+python -m ml.train_vision --data data/pv/color --groups data/pv/groups.json --backbone efficientnet_b0_timm \
+   --init-weights <timm efficientnet_b0_ra-3dd342df.pth> --batch 16 --head-epochs 3 --ft-epochs 5
+python -m ml.export_onnx && bash ml/run_all.sh ...                      # or run the eval scripts individually
+```
+For a stronger model use a GPU (Colab), `--per-class 100000` (all images) and `--backbone efficientnet_b0_timm` without `--init-weights`
+(timm downloads ImageNet weights itself).
+
+### Original instructions
 
 1. Download PlantVillage (the *color* folder; one sub-folder per class, e.g. `Tomato___Late_blight`).
 2. `cd backend && python -m ml.train_vision --data /path/to/PlantVillage/color --backbone efficientnet_b0`
@@ -116,6 +132,8 @@ If Render's build complains, send me the log.
   ignore, so that row shows no difference). It becomes meaningful with real raw softmax outputs.
 - Advice text is general IPM guidance with no chemical doses, always pointing to the local KVK / agriculture officer.
 - Lab images (PlantVillage) overstate field accuracy; collect Kurnool/Andhra field photos and report `--external` numbers.
+- PlantVillage has no "not a leaf" class: a random non-leaf photo still gets a (low-confidence, usually withheld) label.
+- The `--per-class` subset, single seed and CPU epochs are a budget choice; the full dataset and several seeds will give tighter numbers.
 
 ## Next steps (matches the paper's future work)
 

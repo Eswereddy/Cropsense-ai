@@ -12,4 +12,6 @@ backend/weights/*.pt
 backend/weights/vision_split.json
 backend/reports/*
 !backend/reports/.gitkeep
+!backend/reports/metrics.json
+!backend/reports/fig_reliability.png
 !backend/weights/.gitkeep

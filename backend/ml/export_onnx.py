@@ -22,6 +22,16 @@ def split_model(model: nn.Module, backbone: str):
         feats = nn.Sequential(model.conv1, model.bn1, model.relu, model.maxpool,
                               model.layer1, model.layer2, model.layer3, model.layer4)
         head = [("linear", model.fc)]
+    elif backbone == "efficientnet_b0_timm":
+        class _Feats(nn.Module):
+            def __init__(self, m):
+                super().__init__()
+                self.m = m
+
+            def forward(self, x):
+                return self.m.forward_features(x)
+        feats = _Feats(model)
+        head = [("linear", model.classifier)]                # global pool -> (dropout) -> Linear
     elif backbone == "efficientnet_b0":
         feats = model.features
         head = [("linear", model.classifier[-1])]            # Dropout is identity at inference

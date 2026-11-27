@@ -97,6 +97,7 @@ export default function Research({ t }) {
             <h3>Vision (lab test split) {ve.checkpoint_smoke && <span className="chip warn">{t.smoke}</span>}</h3>
             <Table head={["n", "Accuracy", "Precision (macro)", "Recall (macro)", "F1 (macro)", "ECE raw", "ECE calibrated"]}
               rows={[[ve.n, f(ve.accuracy), f(ve.precision_macro), f(ve.recall_macro), f(ve.f1_macro), f(ve.ece_uncalibrated), f(ve.ece_calibrated)]]} />
+            {ve.data_note && <p className="muted">{ve.data_note}</p>}
             <img src={reliabilityUrl} alt="reliability diagram" style={{ maxWidth: 300, marginTop: 12, borderRadius: 10 }}
               onError={(e) => (e.currentTarget.style.display = "none")} />
             {vx && (

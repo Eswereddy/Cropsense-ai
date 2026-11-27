@@ -30,8 +30,8 @@ from torch.utils.data import DataLoader, Dataset
 from torchvision.datasets import ImageFolder
 
 from app.config import METRICS_JSON, REPORTS_DIR, VISION_CKPT, WEIGHTS_DIR
-from app.services.vision import (BACKBONES, build_model, eval_transform, fit_temperature, set_backbone_frozen,
-                                 train_transform)
+from app.services.vision import (BACKBONES, build_model, eval_transform, fit_temperature, load_init_weights,
+                                 set_backbone_frozen, train_transform)
 
 from .metrics import classification_metrics, reliability
 
@@ -95,7 +95,28 @@ def run_epoch(model, loader, loss_fn, device, opt=None, sched=None):
     return tot / n, correct / n
 
 
-def pick_threshold(probs: np.ndarray, labels: np.ndarray, target_acc=0.95, min_cov=0.5, default=0.70) -> float:
+def grouped_stratified_split(targets, groups, seed, ratios=(0.70, 0.15, 0.15)):
+    """Per-class split by GROUP (leaf), never by image: photos of the same leaf stay on one side (no leakage)."""
+    from collections import defaultdict
+    rng = np.random.default_rng(seed)
+    parts = ([], [], [])
+    for c in np.unique(targets):
+        idx = np.where(targets == c)[0]
+        by = defaultdict(list)
+        for i in idx:
+            by[groups[i]].append(int(i))
+        keys = sorted(by)
+        rng.shuffle(keys)
+        n = len(idx)
+        cut_tr, cut_va = ratios[0] * n, (ratios[0] + ratios[1]) * n
+        acc = 0
+        for k in keys:
+            parts[0 if acc < cut_tr else 1 if acc < cut_va else 2].extend(by[k])
+            acc += len(by[k])
+    return [np.array(sorted(p)) for p in parts]
+
+
+def pick_threshold(probs: np.ndarray, labels: np.ndarray, target_acc=0.98, min_cov=0.8, default=0.70) -> float:
     conf, pred = probs.max(1), probs.argmax(1)
     for t in np.linspace(0.30, 0.99, 70):
         m = conf >= t
@@ -116,8 +137,12 @@ def main():
     ap.add_argument("--patience", type=int, default=3)
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--workers", type=int, default=2)
-    ap.add_argument("--target-acc", type=float, default=0.95, help="selective accuracy used to choose the threshold")
+    ap.add_argument("--target-acc", type=float, default=0.98, help="selective accuracy used to choose the threshold")
     ap.add_argument("--no-pretrained", action="store_true", help="skip ImageNet weights (offline testing only)")
+    ap.add_argument("--init-weights", help="local ImageNet .pth for the backbone (when the download host is unreachable)")
+    ap.add_argument("--groups", help="JSON {relative_path: group_id}; images of one group (same leaf) never cross splits")
+    ap.add_argument("--resume-head", help="path written after the head phase (<out>.head): skip straight to fine-tuning")
+    ap.add_argument("--max-train-minutes", type=float, default=0, help="stop fine-tuning after this many minutes (0 = no limit)")
     ap.add_argument("--synthetic-smoke", action="store_true")
     ap.add_argument("--out", default=str(VISION_CKPT))
     a = ap.parse_args()
@@ -140,8 +165,14 @@ def main():
     classes = base.classes
     targets = np.array(base.targets)
     idx = np.arange(len(base))
-    tr_i, rest = train_test_split(idx, test_size=0.30, stratify=targets, random_state=a.seed)
-    va_i, te_i = train_test_split(rest, test_size=0.50, stratify=targets[rest], random_state=a.seed)
+    if a.groups:
+        gmap = json.loads(Path(a.groups).read_text())
+        grp = [gmap.get(str(Path(p).relative_to(data_root)).replace("\\", "/"), p) for p, _ in base.samples]
+        tr_i, va_i, te_i = grouped_stratified_split(targets, grp, a.seed)
+        print(f"leaf-grouped split: {len(set(grp))} groups")
+    else:
+        tr_i, rest = train_test_split(idx, test_size=0.30, stratify=targets, random_state=a.seed)
+        va_i, te_i = train_test_split(rest, test_size=0.50, stratify=targets[rest], random_state=a.seed)
     print(f"{len(classes)} classes | train/val/test = {len(tr_i)}/{len(va_i)}/{len(te_i)} | device={device}")
 
     WEIGHTS_DIR.mkdir(parents=True, exist_ok=True)
@@ -160,7 +191,12 @@ def main():
     w = torch.tensor(counts.sum() / (len(classes) * np.maximum(counts, 1)), dtype=torch.float32).to(device)
     loss_fn = nn.CrossEntropyLoss(weight=w)  # class-imbalance handling
 
-    model = build_model(a.backbone, len(classes), pretrained=pretrained).to(device)
+    model = build_model(a.backbone, len(classes), pretrained=pretrained and not a.init_weights)
+    if a.init_weights:
+        load_init_weights(model, a.init_weights)
+        print("loaded ImageNet init weights from", a.init_weights)
+    model = model.to(device)
+    t_start = time.time()
     best = {"loss": 1e9, "state": None, "epoch": -1}
     history = []
 
@@ -176,15 +212,30 @@ def main():
             vl, va = run_epoch(model, val_loader, loss_fn, device)
             history.append({"phase": tag, "epoch": ep, "train_loss": tl, "train_acc": ta, "val_loss": vl, "val_acc": va})
             print(f"[{tag}] ep{ep} train {tl:.3f}/{ta:.3f} val {vl:.3f}/{va:.3f} ({time.time()-t0:.0f}s)")
+            if a.max_train_minutes and (time.time() - t_start) / 60 > a.max_train_minutes:
+                print("time budget reached, stopping"); 
+                if vl < best["loss"] - 1e-4:
+                    best.update(loss=vl, epoch=len(history), state={k: v.detach().cpu().clone() for k, v in model.state_dict().items()})
+                break
             if vl < best["loss"] - 1e-4:
                 best.update(loss=vl, epoch=len(history), state={k: v.detach().cpu().clone() for k, v in model.state_dict().items()})
                 bad = 0
+                torch.save({"best_state": best["state"], "loss": vl, "history": history}, str(a.out) + ".best")  # survive a crash
             else:
                 bad += 1
                 if bad >= a.patience:
                     print("early stop"); break
 
-    phase(True, a.head_epochs, a.lr_head, "head")
+    if a.resume_head and Path(a.resume_head).exists():
+        ck = torch.load(a.resume_head, map_location="cpu", weights_only=False)
+        model.load_state_dict(ck["model"])
+        best.update(loss=ck["best_loss"], state=ck["best_state"], epoch=ck["best_epoch"])
+        history.extend(ck["history"])
+        print("resumed after head phase:", a.resume_head)
+    else:
+        phase(True, a.head_epochs, a.lr_head, "head")
+        torch.save({"model": model.state_dict(), "best_loss": best["loss"], "best_state": best["state"],
+                    "best_epoch": best["epoch"], "history": history}, str(a.out) + ".head")
     phase(False, a.ft_epochs, a.lr_ft, "finetune")
     model.load_state_dict(best["state"])
 

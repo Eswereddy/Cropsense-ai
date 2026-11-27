@@ -17,7 +17,9 @@ from torchvision import models, transforms
 from ..config import DEFAULT_CONFIDENCE_THRESHOLD, IMAGE_SIZE
 from .advice import DEFAULT_CLASSES
 
-BACKBONES = ["efficientnet_b0", "mobilenet_v3_large", "mobilenet_v3_small", "resnet50"]
+BACKBONES = ["efficientnet_b0", "efficientnet_b0_timm", "mobilenet_v3_large", "mobilenet_v3_small", "resnet50"]
+# "efficientnet_b0_timm": same architecture family, ImageNet weights from timm (needed where torchvision's
+# download host is unreachable; also what ml/train_vision.py uses with --init-weights).
 _MEAN, _STD = [0.485, 0.456, 0.406], [0.229, 0.224, 0.225]
 
 
@@ -34,9 +36,22 @@ def build_model(backbone: str, num_classes: int, pretrained: bool = False) -> nn
     elif backbone == "resnet50":
         m = models.resnet50(weights=models.ResNet50_Weights.DEFAULT if pretrained else None)
         m.fc = nn.Linear(m.fc.in_features, num_classes)
+    elif backbone == "efficientnet_b0_timm":
+        import timm  # training / export machines only; serving uses ONNX
+        m = timm.create_model("efficientnet_b0", pretrained=pretrained, num_classes=num_classes, drop_rate=0.2)
     else:
         raise ValueError(f"unknown backbone {backbone}")
     return m
+
+
+def load_init_weights(model: nn.Module, path: str) -> list[str]:
+    """Load ImageNet weights from a local .pth, skipping the classifier (class count differs). Returns skipped keys."""
+    sd = torch.load(path, map_location="cpu", weights_only=True)
+    sd = {k: v for k, v in sd.items() if not (k.startswith("classifier.") or k.startswith("fc."))}
+    res = model.load_state_dict(sd, strict=False)
+    bad = [k for k in res.missing_keys if not (k.startswith("classifier.") or k.startswith("fc."))]
+    assert not bad and not res.unexpected_keys, f"init weights do not match model: {bad[:3]} {res.unexpected_keys[:3]}"
+    return list(res.missing_keys)
 
 
 def head_parameters(model: nn.Module, backbone: str):
@@ -51,7 +66,11 @@ def set_backbone_frozen(model: nn.Module, backbone: str, frozen: bool):
 
 
 def gradcam_layer(model: nn.Module, backbone: str) -> nn.Module:
-    return model.layer4[-1] if backbone == "resnet50" else model.features[-1]
+    if backbone == "resnet50":
+        return model.layer4[-1]
+    if backbone == "efficientnet_b0_timm":
+        return model.bn2  # BatchNormAct2d after conv_head: the last feature map before pooling
+    return model.features[-1]
 
 
 def eval_transform():

@@ -16,7 +16,7 @@ from app.services.vision import VisionService, build_model  # noqa: E402
 NAMES = ["Tomato___healthy", "Tomato___Early_blight", "Tomato___Late_blight", "Potato___healthy", "Grape___healthy"]
 
 
-@pytest.mark.parametrize("backbone", ["mobilenet_v3_small", "efficientnet_b0", "resnet50"])
+@pytest.mark.parametrize("backbone", ["mobilenet_v3_small", "efficientnet_b0", "efficientnet_b0_timm", "resnet50"])
 def test_onnx_matches_torch(backbone, tmp_path, monkeypatch):
     torch.manual_seed(2)
     m = build_model(backbone, len(NAMES), pretrained=False)
