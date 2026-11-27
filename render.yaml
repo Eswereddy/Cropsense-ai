@@ -1,0 +1,33 @@
+# Render blueprint for the FREE tier.
+#  - API: Docker web service, free plan, torch-free image (Dockerfile.serve, ONNX Runtime, ~300 MB RAM measured).
+#  - Web: free static site.
+# Free web services sleep after ~15 min idle; the first request then takes ~30-60 s to wake up.
+services:
+  - type: web
+    name: cropsense-xai-api
+    runtime: docker
+    plan: free
+    rootDir: backend
+    dockerfilePath: ./Dockerfile.serve
+    healthCheckPath: /api/health
+    envVars:
+      - key: CORS_ORIGINS
+        value: "*"
+      - key: ADMIN_TOKEN
+        generateValue: true
+  - type: web
+    name: cropsense-xai-web
+    runtime: static
+    rootDir: frontend
+    buildCommand: npm install && npm run build
+    staticPublishPath: dist
+    envVars:
+      - key: VITE_API_URL
+        fromService:
+          type: web
+          name: cropsense-xai-api
+          property: host
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html

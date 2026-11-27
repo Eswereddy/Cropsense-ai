@@ -1,0 +1,18 @@
+# Small serving image for Render free tier (512 MB). Uses ONNX Runtime, not PyTorch.
+FROM python:3.13-slim
+
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PIP_NO_CACHE_DIR=1 \
+    OMP_NUM_THREADS=1 MALLOC_ARENA_MAX=2 \
+    WEIGHTS_DIR=/srv/weights REPORTS_DIR=/srv/reports LOG_DIR=/tmp/logs VISION_BACKEND=onnx
+WORKDIR /srv
+
+COPY requirements-serve.txt .
+RUN pip install -r requirements-serve.txt
+
+COPY app ./app
+# Exported models must be committed: weights/yield.joblib, vision.onnx, vision_head.npz, vision_meta.json
+COPY weights ./weights
+COPY reports ./reports
+
+# Render injects $PORT. One worker only: every extra worker duplicates the models in RAM.
+CMD ["sh", "-c", "uvicorn app.main:app --host 0.0.0.0 --port ${PORT:-8000} --workers 1"]

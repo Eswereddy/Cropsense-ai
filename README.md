@@ -1,2 +1,123 @@
-# Cropsense-ai
-Explainable AI for crop disease diagnosis and yield estimation: leaf-image CNN + farm-data model with Grad-CAM and SHAP (English/Telugu). FastAPI + React.
+# CropSense-XAI
+
+Explainable multimodal crop-disease diagnosis **and** yield estimation, built from the paper
+*"CropSense-XAI: A Multimodal Deep Learning Framework for Explainable Disease Diagnosis and Yield Estimation in Precision Agriculture"*.
+
+A farmer uploads a leaf photo and (optionally) farm details. The system returns a **decision-support record**:
+disease class with a *calibrated* confidence, a yield estimate, and the evidence behind both
+(Grad-CAM on the photo, SHAP on the farm data). Low-confidence diagnoses are withheld and flagged for agronomist review.
+UI in **English and Telugu**.
+
+> **Honest status.** The framework, API, UI, training code and the whole evaluation protocol are implemented and tested.
+> No trained vision model and no real field data ship with the repo, so **there are no accuracy claims here**.
+> The yield model that ships is trained on *synthetic* data (flagged in the UI) only so the pipeline runs end to end.
+> Real results come from running `backend/ml/run_all.sh` on PlantVillage + your own field data.
+
+## Architecture
+
+```
+Leaf image ──► resize/normalise ──► EfficientNet/MobileNet/ResNet ──► class + Grad-CAM ─┐
+                                                                                         ├─► temperature scaling p_M
+Soil/weather/crop/history ──► clean/encode/scale ──► Linear|RF|GB|XGB|NN ──► yield + SHAP ┘        │
+                                         ▲                                                          ▼
+                                         └──────────── p_M attached as input (decision-level fusion) ──► record D = (ĉ, p_M, ŷ, G, S)
+```
+
+The branches stay independent until fusion, so a missing/corrupt image gives a structured-only yield, a missing farm record
+gives a disease-only result, and a low-confidence image is withheld (threshold chosen on the validation split).
+
+## Paper → code map
+
+| Paper | Where |
+|---|---|
+| Table I inputs, Eq. 1 (`I`, `X`) | `backend/app/features.py`, `schemas.py` |
+| Preprocessing, train-only fit, augmentation on train only | `app/services/vision.py` (`train_transform`/`eval_transform`), `yield_model.py` (`make_pipeline`) |
+| Transfer learning, frozen → fine-tune, class weights, AdamW, early stopping, fixed seeds | `ml/train_vision.py` |
+| Yield baselines Linear / RF / GB / XGB + NN, validation-only model selection | `ml/train_yield.py`, `app/services/yield_model.py` |
+| Temperature scaling, Eq. 2; `ĉ`, `ŷ`, Eq. 3 | `vision.fit_temperature`, `pipeline.py` |
+| Decision-level fusion (and fault tolerance, Sec. IV) | `app/services/pipeline.py` |
+| Joint loss, Eq. 4 (feature-level fusion option) | not implemented: the paper recommends decision-level fusion first; see *Next steps* |
+| Record `D`, Eq. 5; 10 inference steps (Sec. V-A) | `pipeline.CropSensePipeline.run` |
+| Grad-CAM / SHAP | `app/services/explain.py` / `yield_model.explain_rows` |
+| Confidence threshold + review flag (Sec. V-B) | `ml/train_vision.pick_threshold`, `pipeline.py` |
+| Three-panel UI (Sec. IV-A) | `frontend/src` |
+| Privacy: no PII fields, images never written to disk, metadata-only log (Sec. V-C, III-A) | `schemas.FarmInput`, `pipeline._log`, tests |
+| 70/15/15 split, farm-disjoint, temporal option (Sec. VI-A) | `yield_model.split_yield`, `train_vision.py` |
+| Metrics (Acc, P, R, F1, MAE, RMSE, R², ECE) | `ml/metrics.py` |
+| Ablation (Table V), McNemar, Wilcoxon, multi-seed mean ± std | `ml/eval_yield.py`, `ml/eval_vision.py` |
+| External field validation | `ml/eval_vision.py --external` |
+| Grad-CAM deletion/insertion, SHAP stability, agronomic consistency, agronomist sheet | `ml/eval_explain.py` |
+
+## Run it
+
+**Backend**
+```bash
+cd backend
+pip install -r requirements.txt
+python -m ml.train_yield                  # synthetic demo model (or --csv your_real_data.csv)
+uvicorn app.main:app --reload             # http://localhost:8000/docs
+pytest -q                                 # 24 tests, ~10 s
+```
+
+**Frontend**
+```bash
+cd frontend
+npm install && npm run dev                # http://localhost:5173 (proxies /api to :8000)
+```
+
+**Everything with Docker:** `docker compose up --build` → UI on `:8080`, API on `:8000`.
+
+## Train the real vision model
+
+1. Download PlantVillage (the *color* folder; one sub-folder per class, e.g. `Tomato___Late_blight`).
+2. `cd backend && python -m ml.train_vision --data /path/to/PlantVillage/color --backbone efficientnet_b0`
+   - lighter for phones: `--backbone mobilenet_v3_large`
+   - writes `weights/vision.pt` (weights + class names + τ + threshold) and `weights/vision_split.json` (exact test files)
+3. Restart the API (or `POST /api/admin/reload` with `X-Admin-Token`).
+
+Full protocol, in one go: `bash ml/run_all.sh /path/to/PlantVillage/color [/path/to/field_images]`.
+Results land in `backend/reports/metrics.json` and appear in the app's **Research** tab.
+
+## Using real yield data
+
+CSV with: `farm_id, year, crop, soil_ph, nitrogen, phosphorus, potassium, rainfall_mm, temperature_c, humidity_pct, irrigation,
+area_ha (or area_acres), sowing_month, prev_yield_1, prev_yield_2, disease_prob, disease_conf, yield_t_ha`.
+Predictors must be available **before** harvest (no leakage), and no farm may be in both train and test (enforced).
+For the fusion model you need plots that have both a leaf image and farm data from the same plot and period; run the vision
+model on those images to fill `disease_prob` / `disease_conf`.
+
+## Deploy on Render free tier (512 MB)
+
+The training stack (PyTorch ~500 MB RAM alone, SHAP/numba) does not fit, so serving uses a separate, torch-free path:
+vision runs on **ONNX Runtime** with an exact numpy Grad-CAM, yield SHAP uses XGBoost's built-in TreeSHAP.
+Measured in a clean virtualenv with only `requirements-serve.txt` (MobileNetV3-Small, 1600×1200 photos, Grad-CAM + SHAP on every
+request): **307 MB at startup, 348 MB peak after 8 requests**. EfficientNet-B0 is larger, expect roughly 400 MB (not measured).
+The ONNX path matches PyTorch to ~1e-8 on logits and >0.999 Grad-CAM correlation (`tests/test_onnx.py`, all three backbones).
+
+1. Train on your machine / Colab (needs `requirements.txt`): `python -m ml.train_vision --data ...`, `python -m ml.train_yield`.
+2. Export for serving: `python -m ml.export_onnx` (needs `pip install onnx onnxruntime`) → `weights/vision.onnx`, `vision_head.npz`, `vision_meta.json`.
+3. **Commit** `backend/weights/{yield.joblib,vision.onnx,vision_head.npz,vision_meta.json}` (a few MB to ~25 MB; `.pt` files stay out of git).
+4. Push to GitHub → Render → *New → Blueprint* → pick the repo (`render.yaml` creates the API as a free Docker service using
+   `backend/Dockerfile.serve`, and the UI as a free static site).
+5. Open the static-site URL. The first request after 15 min idle takes 30–60 s (the UI shows a "server waking up" banner).
+   Optional: ping `/api/health` every 10 min (e.g. UptimeRobot) to keep it awake.
+
+Free-tier limits to remember: 0.1 CPU (a request takes ~1 s instead of ~0.1 s), ephemeral disk (History tab and logs reset on
+restart), 750 instance-hours/month. `Dockerfile.serve` and `render.yaml` were written but could **not** be test-built here
+(no Docker daemon in my sandbox); the same app + `requirements-serve.txt` were run in a clean venv instead.
+If Render's build complains, send me the log.
+
+## Caveats you should know
+
+- `app/knowledge.py` crop parameters feed the *synthetic* generator only; they are illustrative, not calibrated agronomy.
+- PlantVillage crops with a yield model: tomato, potato, maize, pepper, grape, soybean. Other classes still get a diagnosis; the yield
+  model simply doesn't use their disease evidence. Rice, cotton, groundnut and sugarcane have **no** leaf-disease classes until you add data.
+- "Fusion without calibration" in `eval_yield.py` simulates raw probabilities on synthetic data (a monotone transform that tree models
+  ignore, so that row shows no difference). It becomes meaningful with real raw softmax outputs.
+- Advice text is general IPM guidance with no chemical doses, always pointing to the local KVK / agriculture officer.
+- Lab images (PlantVillage) overstate field accuracy; collect Kurnool/Andhra field photos and report `--external` numbers.
+
+## Next steps (matches the paper's future work)
+
+Field-image collection, temporal weather models (replace season aggregates with sequences), feature-level fusion with the joint
+loss of Eq. 4, quantised MobileNet for on-device inference, Hindi and other languages, retrieval-based agronomy advice as a separate module.

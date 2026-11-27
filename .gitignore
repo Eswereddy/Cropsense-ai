@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+node_modules/
+dist/
+.env
+backend/logs/
+backend/data/
+# training-only files (serving files vision.onnx, vision_head.npz, vision_meta.json, yield.joblib ARE committed)
+backend/weights/*.pt
+backend/weights/vision_split.json
+backend/reports/*
+!backend/reports/.gitkeep
+!backend/weights/.gitkeep

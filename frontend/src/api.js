@@ -1,0 +1,62 @@
+let BASE = import.meta.env.VITE_API_URL || "";
+// Render's fromService "host" is a bare hostname: add the scheme.
+if (BASE && !/^https?:\/\//.test(BASE)) BASE = `https://${BASE}`;
+BASE = BASE.replace(/\/$/, "");
+
+async function json(res) {
+  if (!res.ok) {
+    let detail = res.statusText;
+    try {
+      const body = await res.json();
+      detail = typeof body.detail === "string" ? body.detail : JSON.stringify(body.detail);
+    } catch (_) {}
+    throw new Error(detail || `HTTP ${res.status}`);
+  }
+  return res.json();
+}
+
+export const getMeta = () => fetch(`${BASE}/api/meta`).then(json);
+export const getRecords = () => fetch(`${BASE}/api/records`).then(json);
+export const getModelCard = () => fetch(`${BASE}/api/model-card`).then(json);
+export const reliabilityUrl = `${BASE}/api/report-figure/reliability`;
+
+export function predict({ image, farm, lang }) {
+  const fd = new FormData();
+  if (image) fd.append("image", image, image.name || "leaf.jpg");
+  if (farm) fd.append("farm", JSON.stringify(farm));
+  fd.append("lang", lang);
+  fd.append("explain", "true");
+  return fetch(`${BASE}/api/predict`, { method: "POST", body: fd }).then(json);
+}
+
+/** Downscale big phone photos before upload (rural networks, paper Sec. V-C). */
+export function shrinkImage(file, maxSide = 1024, quality = 0.9) {
+  return new Promise((resolve) => {
+    const url = URL.createObjectURL(file);
+    const img = new Image();
+    img.onload = () => {
+      const s = Math.min(1, maxSide / Math.max(img.width, img.height));
+      if (s >= 1 && file.size < 1.5 * 1024 * 1024) {
+        URL.revokeObjectURL(url);
+        return resolve(file);
+      }
+      const c = document.createElement("canvas");
+      c.width = Math.round(img.width * s);
+      c.height = Math.round(img.height * s);
+      c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+      c.toBlob(
+        (b) => {
+          URL.revokeObjectURL(url);
+          resolve(b ? new File([b], "leaf.jpg", { type: "image/jpeg" }) : file);
+        },
+        "image/jpeg",
+        quality
+      );
+    };
+    img.onerror = () => {
+      URL.revokeObjectURL(url);
+      resolve(file);
+    };
+    img.src = url;
+  });
+}

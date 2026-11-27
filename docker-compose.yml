@@ -1,0 +1,19 @@
+services:
+  backend:
+    build: ./backend
+    environment:
+      - CORS_ORIGINS=*
+      - ADMIN_TOKEN=${ADMIN_TOKEN:-}
+      - CONFIDENCE_THRESHOLD=0.70
+    volumes:
+      - ./backend/weights:/srv/weights
+      - ./backend/reports:/srv/reports
+      - ./backend/logs:/srv/logs
+    ports:
+      - "8000:8000"
+  frontend:
+    build: ./frontend
+    depends_on:
+      - backend
+    ports:
+      - "8080:80"
