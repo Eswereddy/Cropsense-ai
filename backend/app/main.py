@@ -8,13 +8,14 @@ from typing import Optional
 
 from fastapi import FastAPI, File, Form, Header, HTTPException, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import FileResponse
+from fastapi.responses import FileResponse, Response
 from pydantic import ValidationError
 
 from . import config
 from .knowledge import CROP_PARAMS, CROPS, IRRIGATION_TYPES
 from .schemas import FarmInput, PredictRequest
 from .services.advice import describe
+from .services.feedback import SPECIAL_LABELS, FeedbackStore
 from .services.pipeline import CropSensePipeline
 
 state: dict = {}
@@ -27,6 +28,7 @@ SAMPLE_FARM = dict(crop="tomato", soil_ph=7.2, nitrogen=240, phosphorus=28, pota
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     state["pipe"] = CropSensePipeline()
+    state["fb"] = FeedbackStore()
     yield
 
 
@@ -115,3 +117,57 @@ def reload_models(x_admin_token: Optional[str] = Header(None)):
         raise HTTPException(403, "ADMIN_TOKEN not set or wrong")
     pipe().reload()
     return pipe().status()
+
+
+# ---------------------------------------------------------------- feedback loop (consent-based field data)
+def _admin(token: Optional[str]):
+    expected = os.getenv("ADMIN_TOKEN")
+    if not expected or token != expected:
+        raise HTTPException(403, "ADMIN_TOKEN not set or wrong")
+
+
+@app.post("/api/feedback")
+async def feedback(record_id: str = Form(...), verdict: str = Form(...), true_label: Optional[str] = Form(None),
+                   predicted: Optional[str] = Form(None), confidence: Optional[float] = Form(None),
+                   withheld: Optional[bool] = Form(None), lang: str = Form("en"), consent: bool = Form(False),
+                   image: Optional[UploadFile] = File(None)):
+    """'Was this correct?'. The photo is kept ONLY when consent=true. No names, phone numbers, locations or free text."""
+    fb: FeedbackStore = state["fb"]
+    if not fb.ok:
+        raise HTTPException(503, "Feedback storage is unavailable right now")
+    if true_label and true_label not in SPECIAL_LABELS and true_label not in pipe().vision.class_names:
+        raise HTTPException(422, "true_label must be one of the model classes, 'other' or 'not_leaf'")
+    data = None
+    if consent and image is not None and image.filename:
+        data = await image.read()
+        if len(data) > config.MAX_IMAGE_MB * 1024 * 1024:
+            raise HTTPException(413, f"Image larger than {config.MAX_IMAGE_MB} MB")
+    try:
+        return fb.add(record_id=record_id, verdict=verdict, true_label=true_label, predicted=predicted,
+                      confidence=confidence, withheld=withheld, model_version=config.MODEL_VERSION,
+                      lang="te" if lang == "te" else "en", consent=consent, photo=data)
+    except ValueError as e:
+        raise HTTPException(422, str(e))
+    except OSError:
+        raise HTTPException(422, "Photo could not be read")
+
+
+@app.get("/api/feedback/stats")
+def feedback_stats():
+    fb: FeedbackStore = state["fb"]
+    return fb.stats() if fb.ok else {"backend": fb.backend, "total": 0, "error": "unavailable"}
+
+
+@app.get("/api/admin/feedback")
+def feedback_export(x_admin_token: Optional[str] = Header(None), limit: int = 5000):
+    _admin(x_admin_token)
+    return state["fb"].export(limit=limit)
+
+
+@app.get("/api/admin/feedback/{fid}/photo")
+def feedback_photo(fid: int, x_admin_token: Optional[str] = Header(None)):
+    _admin(x_admin_token)
+    data = state["fb"].photo(fid)
+    if data is None:
+        raise HTTPException(404, "No photo for this entry")
+    return Response(data, media_type="image/jpeg")

@@ -60,3 +60,19 @@ export function shrinkImage(file, maxSide = 1024, quality = 0.9) {
     img.src = url;
   });
 }
+
+export function sendFeedback({ rec, verdict, trueLabel, consent, image, lang }) {
+  const fd = new FormData();
+  fd.append("record_id", rec.id);
+  fd.append("verdict", verdict);
+  if (trueLabel) fd.append("true_label", trueLabel);
+  if (rec.disease) {
+    fd.append("predicted", rec.disease.key);
+    fd.append("confidence", String(rec.disease.confidence));
+    fd.append("withheld", String(!!rec.disease.withheld));
+  }
+  fd.append("lang", lang);
+  fd.append("consent", consent ? "true" : "false");
+  if (consent && image) fd.append("image", image, image.name || "leaf.jpg");
+  return fetch(`${BASE}/api/feedback`, { method: "POST", body: fd }).then(json);
+}

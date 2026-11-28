@@ -47,6 +47,8 @@ def build_model(backbone: str, num_classes: int, pretrained: bool = False) -> nn
 def load_init_weights(model: nn.Module, path: str) -> list[str]:
     """Load ImageNet weights from a local .pth, skipping the classifier (class count differs). Returns skipped keys."""
     sd = torch.load(path, map_location="cpu", weights_only=True)
+    if "state_dict" in sd:  # one of our own checkpoints (backbone already adapted to leaves)
+        sd = sd["state_dict"]
     sd = {k: v for k, v in sd.items() if not (k.startswith("classifier.") or k.startswith("fc."))}
     res = model.load_state_dict(sd, strict=False)
     bad = [k for k in res.missing_keys if not (k.startswith("classifier.") or k.startswith("fc."))]
@@ -79,8 +81,17 @@ def eval_transform():
         transforms.ToTensor(), transforms.Normalize(_MEAN, _STD)])
 
 
-def train_transform():
-    """Augmentation only for the training split (rotation, cropping, resizing, brightness)."""
+def train_transform(strong: bool = False):
+    """Augmentation only for the training split (rotation, cropping, resizing, brightness).
+    strong=True adds the clutter/lighting/blur variation of real field photos."""
+    if strong:
+        return transforms.Compose([
+            transforms.RandomResizedCrop(IMAGE_SIZE, scale=(0.4, 1.0)), transforms.RandomHorizontalFlip(),
+            transforms.RandomVerticalFlip(0.2), transforms.RandomRotation(30),
+            transforms.RandomPerspective(0.2, p=0.3),
+            transforms.ColorJitter(brightness=0.4, contrast=0.4, saturation=0.3, hue=0.04),
+            transforms.RandomApply([transforms.GaussianBlur(5, (0.1, 2.0))], p=0.2),
+            transforms.ToTensor(), transforms.Normalize(_MEAN, _STD)])
     return transforms.Compose([
         transforms.RandomResizedCrop(IMAGE_SIZE, scale=(0.7, 1.0)), transforms.RandomHorizontalFlip(),
         transforms.RandomRotation(25), transforms.ColorJitter(brightness=0.3, contrast=0.2, saturation=0.1),

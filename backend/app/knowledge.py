@@ -34,6 +34,8 @@ DISEASE_CROP_MAP = {
     "Pepper,_bell": "pepper",
     "Grape": "grape",
     "Soybean": "soybean",
+    "Rice": "rice",
+    "Cotton": "cotton",
 }
 
 # Unit helpers. 1 t/ha = 10 quintal/ha; 1 ha = 2.471 acres.

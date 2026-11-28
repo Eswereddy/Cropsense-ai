@@ -1,4 +1,5 @@
 import React from "react";
+import Feedback from "./Feedback.jsx";
 
 const pct = (x) => `${(x * 100).toFixed(0)}%`;
 const num = (x, d = 1) => (x == null ? "–" : Number(x).toFixed(d));
@@ -42,7 +43,7 @@ function ShapChart({ items, t }) {
   );
 }
 
-export default function Results({ t, lang, rec, previewUrl }) {
+export default function Results({ t, lang, rec, previewUrl, file, classes = [] }) {
   const te = lang === "te";
   const d = rec.disease, y = rec.yield, ex = rec.explanation || {};
   const modeText = { fused: t.modeFused, parallel: t.modeParallel, structured_only: t.modeStructured, disease_only: t.modeDisease }[rec.mode];
@@ -73,10 +74,17 @@ export default function Results({ t, lang, rec, previewUrl }) {
       {rec.notes?.length > 0 && (
         <div className="notes">
           {rec.notes.map((n) => (
-            <div key={n.code} className={`banner ${["low_confidence", "bad_image", "crop_mismatch", "vision_smoke"].includes(n.code) ? "warn" : "info"}`}>
+            <div key={n.code} className={`banner ${["low_confidence", "bad_image", "crop_mismatch", "vision_smoke", "not_leaf", "poor_photo", "photo_warning", "experimental_crop"].includes(n.code) ? "warn" : "info"}`}>
               {te ? n.te : n.en}
             </div>
           ))}
+        </div>
+      )}
+
+      {rec.quality?.issues?.length > 0 && (
+        <div className="card">
+          <h3>{t.qualityTips}</h3>
+          <ul style={{ margin: 0, paddingLeft: 18 }}>{rec.quality.issues.map((i) => <li key={i.code}>{i.message}</li>)}</ul>
         </div>
       )}
 
@@ -93,7 +101,7 @@ export default function Results({ t, lang, rec, previewUrl }) {
                   : d.healthy ? <span className="badge good">{t.healthy}</span>
                   : <span className="badge bad">{d.kind}</span>}
               </p>
-              <div className="dsub">{te ? d.crop_label_te : d.crop_label} · {t.confidence}</div>
+              <div className="dsub">{te ? d.crop_label_te : d.crop_label} · {t.confidence}{d.experimental && <span className="badge warn">{t.expBanner}</span>}</div>
             </div>
           </div>
           {d.withheld && <div className="banner warn" style={{ marginTop: 12 }}>{t.withheldBody}</div>}
@@ -156,6 +164,7 @@ export default function Results({ t, lang, rec, previewUrl }) {
       )}
 
       <div className="disc">{te ? rec.disclaimer_te : rec.disclaimer_en}</div>
+      <Feedback t={t} lang={lang} rec={rec} file={file} classes={classes} />
     </div>
   );
 }

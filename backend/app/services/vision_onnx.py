@@ -125,7 +125,8 @@ class OnnxVisionService:
 
     def logits(self, x: np.ndarray) -> np.ndarray:
         feat = self._features(x)[0]
-        return self._head_forward(feat.mean(axis=(1, 2)))[0]
+        self.last_pooled = feat.mean(axis=(1, 2))        # kept for the not-a-leaf gate (pipeline holds its lock)
+        return self._head_forward(self.last_pooled)[0]
 
     def calibrated_probs(self, logits: np.ndarray) -> np.ndarray:
         return softmax(np.asarray(logits, dtype=np.float64) / self.tau)

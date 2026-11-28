@@ -24,7 +24,8 @@ from PIL import Image, UnidentifiedImageError
 from .. import config
 from ..features import farm_to_frame
 from ..knowledge import HA_PER_ACRE, t_ha_to_quintal_per_acre
-from . import advice
+from . import advice, quality
+from .ood import LeafGate
 from .overlay import overlay_png_b64
 from .yield_model import YieldService
 
@@ -47,6 +48,14 @@ NOTES = {
                       "ఫోటోలోని పంట, పొలం వివరాల్లోని పంట వేరుగా ఉన్నాయి; దిగుబడి అంచనాకు వ్యాధి సూచనను వాడలేదు."),
     "no_yield_model_for_crop": ("The photographed crop has no yield model; supply the farm record for a yield estimate.",
                                 "ఫోటోలోని పంటకు దిగుబడి మోడల్ లేదు."),
+    "not_leaf": ("This does not look like a plant leaf, so no diagnosis was made. Photograph one affected leaf, close up, filling most of the frame.",
+                 "ఇది మొక్క ఆకులా కనిపించడం లేదు, కాబట్టి నిర్ధారణ ఇవ్వలేదు. ప్రభావిత ఆకును దగ్గరగా, ఫ్రేమ్ నిండా వచ్చేలా ఫోటో తీయండి."),
+    "poor_photo": ("The photo quality is too low for a reliable diagnosis (see the quality tips). Retake and try again.",
+                   "ఫోటో నాణ్యత నిర్ధారణకు సరిపోలేదు (నాణ్యత సూచనలు చూడండి). మళ్లీ తీసి ప్రయత్నించండి."),
+    "photo_warning": ("Photo quality is borderline; the result may be less reliable (see the quality tips).",
+                      "ఫోటో నాణ్యత సరిహద్దులో ఉంది; ఫలితం తక్కువ నమ్మదగినదిగా ఉండవచ్చు."),
+    "experimental_crop": ("Rice and cotton classes are EXPERIMENTAL: trained on very few photos, not validated on field data. Treat as a hint only and confirm with an expert.",
+                          "వరి, పత్తి తరగతులు ప్రయోగాత్మకం: చాలా తక్కువ ఫోటోలతో శిక్షణ పొందాయి. కేవలం సూచనగా తీసుకుని నిపుణుడితో నిర్ధారించుకోండి."),
     "low_confidence": ("Model confidence is below the validated threshold: diagnosis withheld. Retake a sharper, well-lit photo of a single leaf or check the symptoms on site.",
                        "మోడల్ నమ్మకం నిర్ణీత పరిమితి కంటే తక్కువ: నిర్ధారణ ఆపేశాం. ఒక ఆకును స్పష్టంగా, వెలుతురులో మళ్లీ ఫోటో తీయండి లేదా పొలంలో లక్షణాలను పరిశీలించండి."),
 }
@@ -74,6 +83,7 @@ class CropSensePipeline:
     def __init__(self):
         self.vision = make_vision()
         self.yields = YieldService(config.YIELD_BUNDLE)
+        self.gate = LeafGate()
         self._lock = threading.Lock()
         self.history: deque = deque(maxlen=100)
         config.LOG_DIR.mkdir(parents=True, exist_ok=True)
@@ -81,6 +91,7 @@ class CropSensePipeline:
     def reload(self):
         self.vision.load()
         self.yields.load()
+        self.gate.load()
 
     def status(self) -> dict:
         return {"vision": self.vision.info, "yield": self.yields.info, "model_version": config.MODEL_VERSION,
@@ -129,6 +140,17 @@ class CropSensePipeline:
         if farm is None:
             notes.append(_note("no_farm"))
 
+        qual = None
+        if img is not None:
+            qual = quality.check(np.asarray(img))
+            rec["quality"] = {"ok": qual["ok"], "blocking": qual["blocking"], "issues": [
+                {"code": c, "message": quality.message(c, lang)} for c in qual["issues"]], "metrics": qual["metrics"]}
+            if qual["blocking"]:
+                notes.append(_note("poor_photo"))
+                img = None
+            elif not qual["ok"]:
+                notes.append(_note("photo_warning"))
+
         # 2-5) image branch: preprocess -> logits/class -> Grad-CAM -> temperature scaling
         evidence = None
         disease_crop = None
@@ -143,32 +165,41 @@ class CropSensePipeline:
                     logits = self.vision.logits(x)
                     probs = self.vision.calibrated_probs(logits)                 # p_M (Eq. 2)
                     top = int(np.argmax(probs))                                  # c_hat (Eq. 3)
-                    cam = self.vision.gradcam(x, top) if explain else None
-                conf = float(probs[top])
-                lg = np.asarray(logits, dtype=np.float64)
-                raw_conf = float(np.max(np.exp(lg - lg.max()) / np.exp(lg - lg.max()).sum()))
-                info = advice.describe(self.vision.class_names[top])
-                withheld = conf < self.vision.threshold
-                if withheld:
-                    notes.append(_note("low_confidence"))
-                order = np.argsort(-probs)[:3]
-                topk = []
-                for i in order:
-                    d = advice.describe(self.vision.class_names[int(i)])
-                    topk.append({"key": d["key"], "name": f"{d['crop_label']} - {d['name']}",
-                                 "name_te": f"{d['crop_label_te']} - {d['name_te']}", "probability": float(probs[int(i)])})
-                rec["disease"] = {
-                    **{k: info[k] for k in ("key", "crop_label", "crop_label_te", "name", "name_te", "kind", "healthy")},
-                    "confidence": conf, "raw_confidence": raw_conf, "top_k": topk,
-                    "withheld": withheld, "threshold": self.vision.threshold, "review_recommended": withheld,
-                    "advice": None if withheld else info["advice"],
-                    "advice_te": None if withheld else info["advice_te"],
-                }
-                if cam is not None:
-                    rec["explanation"]["gradcam_png_b64"] = overlay_png_b64(img, cam)
-                evidence = self._disease_evidence(probs, top)
-                rec["disease"]["disease_prob"] = evidence["disease_prob"]
-                disease_crop = info["yield_crop"]
+                    leaf_p = self.gate.p_leaf(self.vision.last_pooled) if hasattr(self.vision, "last_pooled") else None
+                    not_leaf = leaf_p is not None and leaf_p < self.gate.threshold
+                    cam = self.vision.gradcam(x, top) if explain and not not_leaf else None
+                rec["leaf_check"] = {"p_leaf": leaf_p, "is_leaf": None if leaf_p is None else not not_leaf}
+                if not_leaf:
+                    notes.append(_note("not_leaf"))
+                if not not_leaf:
+                    conf = float(probs[top])
+                    lg = np.asarray(logits, dtype=np.float64)
+                    raw_conf = float(np.max(np.exp(lg - lg.max()) / np.exp(lg - lg.max()).sum()))
+                    info = advice.describe(self.vision.class_names[top])
+                    experimental = self.vision.class_names[top].split("___")[0] in advice.EXPERIMENTAL_CROPS
+                    if experimental:
+                        notes.append(_note("experimental_crop"))
+                    withheld = conf < self.vision.threshold
+                    if withheld:
+                        notes.append(_note("low_confidence"))
+                    order = np.argsort(-probs)[:3]
+                    topk = []
+                    for i in order:
+                        d = advice.describe(self.vision.class_names[int(i)])
+                        topk.append({"key": d["key"], "name": f"{d['crop_label']} - {d['name']}",
+                                     "name_te": f"{d['crop_label_te']} - {d['name_te']}", "probability": float(probs[int(i)])})
+                    rec["disease"] = {
+                        **{k: info[k] for k in ("key", "crop_label", "crop_label_te", "name", "name_te", "kind", "healthy")},
+                        "confidence": conf, "raw_confidence": raw_conf, "top_k": topk,
+                        "experimental": experimental, "withheld": withheld, "threshold": self.vision.threshold, "review_recommended": withheld,
+                        "advice": None if (withheld or experimental) else info["advice"],
+                        "advice_te": None if (withheld or experimental) else info["advice_te"],
+                    }
+                    if cam is not None:
+                        rec["explanation"]["gradcam_png_b64"] = overlay_png_b64(img, cam)
+                    evidence = self._disease_evidence(probs, top)
+                    rec["disease"]["disease_prob"] = evidence["disease_prob"]
+                    disease_crop = info["yield_crop"]
 
         # 6-8) structured branch: preprocess -> yield (+ disease evidence) -> SHAP
         if farm is not None:

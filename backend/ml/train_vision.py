@@ -140,6 +140,8 @@ def main():
     ap.add_argument("--target-acc", type=float, default=0.98, help="selective accuracy used to choose the threshold")
     ap.add_argument("--no-pretrained", action="store_true", help="skip ImageNet weights (offline testing only)")
     ap.add_argument("--init-weights", help="local ImageNet .pth for the backbone (when the download host is unreachable)")
+    ap.add_argument("--splits", help="JSON {relative_path: train|val|test}: fixed assignments (e.g. PlantDoc official test set)")
+    ap.add_argument("--strong-aug", action="store_true", help="heavier augmentation for field robustness")
     ap.add_argument("--groups", help="JSON {relative_path: group_id}; images of one group (same leaf) never cross splits")
     ap.add_argument("--resume-head", help="path written after the head phase (<out>.head): skip straight to fine-tuning")
     ap.add_argument("--max-train-minutes", type=float, default=0, help="stop fine-tuning after this many minutes (0 = no limit)")
@@ -168,8 +170,15 @@ def main():
     if a.groups:
         gmap = json.loads(Path(a.groups).read_text())
         grp = [gmap.get(str(Path(p).relative_to(data_root)).replace("\\", "/"), p) for p, _ in base.samples]
-        tr_i, va_i, te_i = grouped_stratified_split(targets, grp, a.seed)
-        print(f"leaf-grouped split: {len(set(grp))} groups")
+        rels = [str(Path(p).relative_to(data_root)).replace("\\", "/") for p, _ in base.samples]
+        fixed = json.loads(Path(a.splits).read_text()) if a.splits else {}
+        free = np.array([i for i, r in enumerate(rels) if r not in fixed], dtype=int)
+        f_tr, f_va, f_te = ([i for i, r in enumerate(rels) if fixed.get(r) == k] for k in ("train", "val", "test"))
+        g_tr, g_va, g_te = grouped_stratified_split(targets[free], [grp[i] for i in free], a.seed)
+        tr_i = np.array(sorted(list(free[g_tr]) + f_tr))
+        va_i = np.array(sorted(list(free[g_va]) + f_va))
+        te_i = np.array(sorted(list(free[g_te]) + f_te))
+        print(f"leaf-grouped split: {len(set(grp))} groups | fixed-assigned images: {len(fixed)}")
     else:
         tr_i, rest = train_test_split(idx, test_size=0.30, stratify=targets, random_state=a.seed)
         va_i, te_i = train_test_split(rest, test_size=0.50, stratify=targets[rest], random_state=a.seed)
@@ -183,7 +192,7 @@ def main():
         "classes": classes}))
 
     dl = lambda ds, sh: DataLoader(ds, batch_size=a.batch, shuffle=sh, num_workers=a.workers, pin_memory=device.type == "cuda")
-    train_loader = dl(SplitDS(base, list(tr_i), train_transform()), True)
+    train_loader = dl(SplitDS(base, list(tr_i), train_transform(a.strong_aug)), True)
     val_loader = dl(SplitDS(base, list(va_i), eval_transform()), False)
     test_loader = dl(SplitDS(base, list(te_i), eval_transform()), False)
 

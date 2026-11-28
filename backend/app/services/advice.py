@@ -31,12 +31,21 @@ CROP_TE = {
     "Apple": "ఆపిల్", "Blueberry": "బ్లూబెర్రీ", "Cherry": "చెర్రీ", "Corn": "మొక్కజొన్న",
     "Grape": "ద్రాక్ష", "Orange": "నారింజ / బత్తాయి", "Peach": "పీచ్", "Pepper": "మిరప / క్యాప్సికమ్",
     "Potato": "బంగాళదుంప", "Raspberry": "రాస్ప్‌బెర్రీ", "Soybean": "సోయాబీన్", "Squash": "గుమ్మడి జాతి",
-    "Strawberry": "స్ట్రాబెర్రీ", "Tomato": "టమాటా",
+    "Strawberry": "స్ట్రాబెర్రీ", "Tomato": "టమాటా", "Rice": "వరి", "Cotton": "పత్తి",
 }
+
+# Crops trained on very few photos (no field validation): shown with a warning and WITHOUT treatment advice.
+EXPERIMENTAL_CROPS = {"Rice", "Cotton"}
 
 # keyword (lower-case) -> (English display, Telugu display). First match wins.
 DISEASE_NAMES = [
     ("healthy", ("Healthy", "ఆరోగ్యంగా ఉంది")),
+    ("bacterial_leaf_blight", ("Bacterial leaf blight", "బ్యాక్టీరియా ఆకు మాడు తెగులు (BLB)")),
+    ("bacterial_blight", ("Bacterial blight", "బ్యాక్టీరియా ఆకు మాడు తెగులు")),
+    ("blast", ("Blast", "అగ్గి తెగులు (బ్లాస్ట్)")),
+    ("brown_spot", ("Brown spot", "గోధుమ రంగు మచ్చ తెగులు")),
+    ("aphids", ("Aphids", "పేనుబంక (ఆఫిడ్స్)")),
+    ("army_worm", ("Armyworm", "కత్తెర / సైనిక పురుగు")),
     ("early_blight", ("Early blight", "ముందస్తు మాడు తెగులు (ఎర్లీ బ్లైట్)")),
     ("late_blight", ("Late blight", "ఆలస్య మాడు తెగులు (లేట్ బ్లైట్)")),
     ("bacterial_spot", ("Bacterial spot", "బ్యాక్టీరియా ఆకు మచ్చ తెగులు")),
@@ -118,7 +127,7 @@ def _kind(key: str) -> str:
         return "viral"
     if "bacterial" in k or "haunglongbing" in k:
         return "bacterial"
-    if "mite" in k:
+    if "mite" in k or "aphid" in k or "army_worm" in k:
         return "pest"
     return "fungal"
 
@@ -152,6 +161,7 @@ def describe(key: str) -> dict:
         "name_te": te,
         "kind": kind,
         "healthy": kind == "healthy",
+        "experimental": crop_name in EXPERIMENTAL_CROPS,
         "advice": adv_en,
         "advice_te": adv_te,
     }

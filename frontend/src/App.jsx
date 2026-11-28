@@ -101,7 +101,7 @@ export default function App() {
             <div className="muted">{t.privacy}</div>
           </div>
           <div>
-            {rec ? <Results t={t} lang={lang} rec={rec} previewUrl={shownPreview} />
+            {rec ? <Results t={t} lang={lang} rec={rec} previewUrl={shownPreview} file={file} classes={meta?.classes || []} />
               : <div className="card muted">{t.needInput}</div>}
           </div>
         </div>
