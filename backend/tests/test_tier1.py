@@ -62,3 +62,11 @@ def test_feedback_api(tmp_path, monkeypatch):
         assert c.get("/api/feedback/stats").json()["total"] == 1
         assert c.get("/api/admin/feedback").status_code == 403
         assert len(c.get("/api/admin/feedback", headers={"X-Admin-Token": "tok"}).json()) == 1
+
+
+def test_shipped_leaf_gate_loads():
+    from app.services.ood import LeafGate
+    from pathlib import Path
+    g = LeafGate(Path(__file__).resolve().parent.parent / "weights" / "ood.npz")
+    assert g.loaded and 0 < g.threshold < 1
+    assert g.is_leaf(np.zeros(len(g.mu))) in (True, False)

@@ -9,12 +9,26 @@ disease class with a *calibrated* confidence, a yield estimate, and the evidence
 UI in **English and Telugu**.
 
 > **Status and results (honest version).**
-> The vision model is trained and deployed. On a **leaf-grouped** test split of PlantVillage (1,042 lab images, 38 classes) it reaches
-> **97.2 % accuracy, macro-F1 0.973**; temperature scaling halves calibration error (**ECE 0.0276 → 0.0138**), and withholding
-> predictions below the validation-chosen confidence 0.72 keeps 95 % of images at 98.2 % accuracy.
-> Scope limits: a 7,636-image subset (≤200 per class), single seed, CPU training, **lab images only**: expect lower accuracy on real
-> field photos (no external field set evaluated yet). The yield model is trained on **synthetic** data (flagged in the UI), so its
-> numbers show the pipeline works, not real-world yield accuracy. Details: `backend/reports/metrics.json` and the app's Research tab.
+> The vision model (EfficientNet-B0, 47 classes) is trained on PlantVillage (leaf-grouped split) **plus real field photos
+> (PlantDoc)** and is deployed. Held-out results, from `backend/reports/metrics.json`:
+>
+> | Test set | Images | Accuracy | ECE |
+> |---|---|---|---|
+> | PlantVillage (lab) | 1,042 | **94.8 %** | 0.015 |
+> | **PlantDoc official test (real field photos, never trained on)** | 236 | **57.6 %** (top-3 83.9 %) | 0.099 |
+> | Same field set with the previous lab-only model | 236 | 22.0 % | 0.418 |
+> | Cotton / rice (experimental, tiny) | 33 / 53 | 90.9 % / 88.7 % | – |
+>
+> **Field accuracy is still far below lab accuracy.** The confidence threshold (0.70, chosen on validation) withholds uncertain
+> diagnoses: on field photos it answers 46 % of them and is right 77 % of the time when it answers. Do not read the lab number as
+> field performance. Cotton and rice come from very small public sets (no healthy rice class), may contain near-duplicates and are
+> shown as **experimental, without treatment advice**. Groundnut, chilli and sugarcane are **not** included (no public data was
+> reachable). The yield model is trained on **synthetic** data (flagged in the UI).
+>
+> Tier-1 safeguards: a **photo-quality check** (blur, dark, glare, too small; ~99 % of degraded copies caught, 3.5 % false alarms on
+> clean photos), a **not-a-leaf gate** (keeps 98.5 % of leaves, rejects 94 % of non-leaf ImageNet photos; blank walls/screenshots
+> not covered) and a **"Was this correct?" feedback loop** that collects verdicts and, only with explicit consent, field photos
+> (no name/phone/location/free text) for retraining and external validation.
 
 ## Architecture
 
@@ -59,7 +73,7 @@ cd backend
 pip install -r requirements.txt
 python -m ml.train_yield                  # synthetic demo model (or --csv your_real_data.csv)
 uvicorn app.main:app --reload             # http://localhost:8000/docs
-pytest -q                                 # 24 tests, ~10 s
+pytest -q                                 # 29 tests
 ```
 
 **Frontend**
@@ -127,7 +141,7 @@ If Render's build complains, send me the log.
 
 - `app/knowledge.py` crop parameters feed the *synthetic* generator only; they are illustrative, not calibrated agronomy.
 - PlantVillage crops with a yield model: tomato, potato, maize, pepper, grape, soybean. Other classes still get a diagnosis; the yield
-  model simply doesn't use their disease evidence. Rice, cotton, groundnut and sugarcane have **no** leaf-disease classes until you add data.
+  model simply doesn't use their disease evidence. Rice and cotton have experimental classes (tiny data); groundnut, chilli and sugarcane have **no** leaf-disease classes until you add data.
 - "Fusion without calibration" in `eval_yield.py` simulates raw probabilities on synthetic data (a monotone transform that tree models
   ignore, so that row shows no difference). It becomes meaningful with real raw softmax outputs.
 - Advice text is general IPM guidance with no chemical doses, always pointing to the local KVK / agriculture officer.
@@ -139,3 +153,15 @@ If Render's build complains, send me the log.
 
 Field-image collection, temporal weather models (replace season aggregates with sequences), feature-level fusion with the joint
 loss of Eq. 4, quantised MobileNet for on-device inference, Hindi and other languages, retrieval-based agronomy advice as a separate module.
+
+## Feedback loop and field data (Tier 1)
+
+- `POST /api/feedback` (verdict, optional correct label, `consent` flag + photo). Photos are stored only with consent, re-encoded
+  (EXIF/GPS removed) and capped at 512 px. Storage is SQLite by default; set `DATABASE_URL` (PostgreSQL, needs `psycopg[binary]`)
+  for durable storage. **Render free disk is ephemeral: without `DATABASE_URL` feedback is lost on restart.** The Postgres path
+  uses the same SQL but was not exercised here (SQLite is covered by tests).
+- Admin export: `GET /api/admin/feedback` and `/api/admin/feedback/{id}/photo` with `X-Admin-Token` (`ADMIN_TOKEN`).
+- `python -m ml.ingest_feedback --api <url> --out data/field_feedback` builds a labelled folder. Farmer labels are not ground
+  truth: have an agronomist review before training.
+- Rebuild the field training set: `ml.prepare_plantvillage` → `ml.prepare_extra` → `ml.build_union` → `ml.train_vision --splits ... --strong-aug`
+  → `ml.export_onnx` → `ml.train_ood` → `ml.eval_field`.
