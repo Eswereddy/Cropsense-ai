@@ -15,7 +15,14 @@ async function json(res) {
   return res.json();
 }
 
-export const getMeta = () => fetch(`${BASE}/api/meta`).then(json);
+export const getMeta = () =>
+  fetch(`${BASE}/api/meta`).then(json).then((m) => {
+    try { localStorage.setItem("cs_meta", JSON.stringify(m)); } catch (_) {}
+    return m;
+  }).catch((e) => {
+    try { const c = localStorage.getItem("cs_meta"); if (c) return JSON.parse(c); } catch (_) {}   // offline: last known crops/classes
+    throw e;
+  });
 export const getRecords = () => fetch(`${BASE}/api/records`).then(json);
 export const getModelCard = () => fetch(`${BASE}/api/model-card`).then(json);
 export const reliabilityUrl = `${BASE}/api/report-figure/reliability`;

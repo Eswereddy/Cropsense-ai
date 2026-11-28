@@ -72,3 +72,17 @@ FEATURE_LABELS = {
         "disease_prob": "వ్యాధి సూచన (ఆకు)", "disease_conf": "వ్యాధి మోడల్ నమ్మకం",
     },
 }
+
+
+# Government Minimum Support Prices, Kharif marketing season 2026-27, Rs per quintal (Cabinet decision, May 2026).
+# Paddy/cotton/groundnut/soybean as reported by news coverage of the decision; maize = 2025-26 MSP (2,400) + the reported Rs 10
+# increase (derived, not read from the notification). A floor price, NOT the market price: mandi prices differ by day and place.
+# Crops without an MSP (tomato, potato, pepper, grape) and sugarcane (FRP, set per sugar season) have no default: the farmer enters one.
+MSP_2026_27 = {
+    "rice": 2441,       # paddy (common)
+    "cotton": 8267,     # medium staple
+    "groundnut": 7517,  # in shell
+    "soybean": 5708,    # yellow
+    "maize": 2410,      # derived: see note above
+}
+MSP_NOTE = "Kharif 2026-27 MSP (floor price, not today's mandi price). Enter your local mandi price for a better estimate."

@@ -12,7 +12,7 @@ from fastapi.responses import FileResponse, Response
 from pydantic import ValidationError
 
 from . import config
-from .knowledge import CROP_PARAMS, CROPS, IRRIGATION_TYPES
+from .knowledge import CROP_PARAMS, CROPS, IRRIGATION_TYPES, MSP_2026_27, MSP_NOTE
 from .schemas import FarmInput, PredictRequest
 from .services.advice import describe
 from .services.feedback import SPECIAL_LABELS, FeedbackStore
@@ -52,6 +52,7 @@ def meta():
         "status": st,
         "crops": [{"key": c, "te": CROP_PARAMS[c]["te"]} for c in CROPS],
         "irrigation": IRRIGATION_TYPES,
+        "msp": {"prices_rs_per_quintal": MSP_2026_27, "note": MSP_NOTE},
         "classes": [describe(k) for k in pipe().vision.class_names],
         "sample_farm": SAMPLE_FARM,
         "disclaimer_en": config.DISCLAIMER_EN, "disclaimer_te": config.DISCLAIMER_TE,

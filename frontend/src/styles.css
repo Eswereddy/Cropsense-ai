@@ -126,3 +126,9 @@ pre.code { padding: 12px; overflow: auto; display: block; }
   .muted, .dsub, .disc { color: #444; }
   .grid { grid-template-columns: 1fr; }
 }
+
+.wx{border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:10px;margin:10px 0}
+.inwrap{display:flex;gap:6px;align-items:center}.inwrap input{flex:1;min-width:0}
+.mic{background:transparent;border:1px solid rgba(255,255,255,.2);border-radius:8px;padding:4px 7px;cursor:pointer;color:inherit}
+.mic.on{background:#ef4444;animation:pulse 1s infinite}
+@keyframes pulse{50%{opacity:.5}}

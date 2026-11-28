@@ -1,5 +1,7 @@
 import React from "react";
 import Feedback from "./Feedback.jsx";
+import Revenue from "./Revenue.jsx";
+import { canSpeak, hasVoice, speak, stopSpeaking } from "../lib/voice.js";
 
 const pct = (x) => `${(x * 100).toFixed(0)}%`;
 const num = (x, d = 1) => (x == null ? "–" : Number(x).toFixed(d));
@@ -43,10 +45,20 @@ function ShapChart({ items, t }) {
   );
 }
 
-export default function Results({ t, lang, rec, previewUrl, file, classes = [] }) {
+export default function Results({ t, lang, rec, previewUrl, file, classes = [], meta }) {
   const te = lang === "te";
   const d = rec.disease, y = rec.yield, ex = rec.explanation || {};
   const modeText = { fused: t.modeFused, parallel: t.modeParallel, structured_only: t.modeStructured, disease_only: t.modeDisease }[rec.mode];
+
+  const spoken = () => {
+    const parts = [];
+    if (d && !d.withheld) parts.push(`${te ? d.crop_label_te : d.crop_label}. ${te ? d.name_te : d.name}.`, te ? d.advice_te : d.advice);
+    else if (d) parts.push(t.withheldBody);
+    if (y) parts.push(te ? `ఎకరాకు సుమారు ${num(y.quintal_per_acre)} క్వింటాళ్ల దిగుబడి అంచనా.` : `Estimated yield about ${num(y.quintal_per_acre)} quintals per acre.`);
+    parts.push(...(rec.notes || []).filter((n) => ["not_leaf", "poor_photo"].includes(n.code)).map((n) => (te ? n.te : n.en)));
+    return parts.filter(Boolean).join(" ");
+  };
+  const listen = () => (hasVoice(lang) ? speak(spoken(), lang) : window.alert(t.noVoice));
 
   const download = () => {
     const slim = { ...rec, explanation: { ...ex, gradcam_png_b64: ex.gradcam_png_b64 ? "(omitted)" : null } };
@@ -62,6 +74,8 @@ export default function Results({ t, lang, rec, previewUrl, file, classes = [] }
         <div style={{ display: "flex", justifyContent: "space-between", gap: 10, flexWrap: "wrap", alignItems: "center" }}>
           <h2 style={{ margin: 0 }}>{t.result}</h2>
           <div className="no-print" style={{ display: "flex", gap: 8 }}>
+            {canSpeak() && <button className="btn ghost small" onClick={listen}>{t.listen}</button>}
+            {canSpeak() && <button className="btn ghost small" onClick={stopSpeaking}>{t.stop}</button>}
             <button className="btn ghost small" onClick={() => window.print()}>{t.print}</button>
             <button className="btn ghost small" onClick={download}>{t.download}</button>
           </div>
@@ -154,6 +168,8 @@ export default function Results({ t, lang, rec, previewUrl, file, classes = [] }
           <div className="muted" style={{ marginTop: 10 }}>{y.interval_note}</div>
         </div>
       )}
+
+      {y && <Revenue t={t} y={y} meta={meta} />}
 
       {ex.shap?.length > 0 && (
         <div className="card">

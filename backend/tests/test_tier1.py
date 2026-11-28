@@ -70,3 +70,10 @@ def test_shipped_leaf_gate_loads():
     g = LeafGate(Path(__file__).resolve().parent.parent / "weights" / "ood.npz")
     assert g.loaded and 0 < g.threshold < 1
     assert g.is_leaf(np.zeros(len(g.mu))) in (True, False)
+
+
+def test_meta_has_msp():
+    from app import main
+    with TestClient(main.app) as c:
+        m = c.get("/api/meta").json()["msp"]
+        assert m["prices_rs_per_quintal"]["rice"] == 2441 and "floor" in m["note"]

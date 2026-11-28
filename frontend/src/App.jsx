@@ -20,7 +20,17 @@ export default function App() {
   const [err, setErr] = useState(null);
   const [rec, setRec] = useState(null);
   const [shownPreview, setShownPreview] = useState(null);
+  const [online, setOnline] = useState(typeof navigator === "undefined" ? true : navigator.onLine);
+  const [installEv, setInstallEv] = useState(null);
   const t = STR[lang];
+
+  useEffect(() => {
+    const on = () => setOnline(true), off = () => setOnline(false);
+    const bip = (e) => { e.preventDefault(); setInstallEv(e); };
+    window.addEventListener("online", on); window.addEventListener("offline", off); window.addEventListener("beforeinstallprompt", bip);
+    try { const last = localStorage.getItem("cs_last_rec"); if (last) setRec(JSON.parse(last)); } catch (_) {}
+    return () => { window.removeEventListener("online", on); window.removeEventListener("offline", off); window.removeEventListener("beforeinstallprompt", bip); };
+  }, []);
 
   useEffect(() => { localStorage.setItem("cs_lang", lang); document.documentElement.lang = lang; }, [lang]);
   useEffect(() => {
@@ -35,7 +45,7 @@ export default function App() {
   useEffect(() => () => previewUrl && URL.revokeObjectURL(previewUrl), [previewUrl]);
 
   const farmOK = include && farmComplete(farm);
-  const canRun = !busy && (file || farmOK);
+  const canRun = online && !busy && (file || farmOK);
 
   async function run() {
     setBusy(true); setErr(null);
@@ -43,6 +53,9 @@ export default function App() {
       const img = file ? await shrinkImage(file) : null;
       const out = await predict({ image: img, farm: farmOK ? toPayload(farm) : null, lang });
       setRec(out);
+      try {   // keep the last result (without the heat-map image) so it is readable offline
+        localStorage.setItem("cs_last_rec", JSON.stringify({ ...out, explanation: { ...out.explanation, gradcam_png_b64: null } }));
+      } catch (_) {}
       setShownPreview(previewUrl);
     } catch (e) {
       setErr(e.message);
@@ -83,6 +96,12 @@ export default function App() {
         </div>
       </header>
 
+      {!online && <div className="banner warn" style={{ marginBottom: 12 }}>{t.offline}</div>}
+      {installEv && (
+        <div style={{ marginBottom: 12 }}>
+          <button className="btn small" onClick={() => { installEv.prompt(); setInstallEv(null); }}>⬇ {t.installApp}</button>
+        </div>
+      )}
       {waking && !meta && <div className="banner info" style={{ marginBottom: 12 }}><span className="spinner" />{t.waking}</div>}
       {metaErr && <div className="banner bad" style={{ marginBottom: 12 }}>{t.errorPrefix}: {metaErr}</div>}
 
@@ -101,7 +120,7 @@ export default function App() {
             <div className="muted">{t.privacy}</div>
           </div>
           <div>
-            {rec ? <Results t={t} lang={lang} rec={rec} previewUrl={shownPreview} file={file} classes={meta?.classes || []} />
+            {rec ? <Results t={t} lang={lang} rec={rec} previewUrl={shownPreview} file={file} classes={meta?.classes || []} meta={meta} />
               : <div className="card muted">{t.needInput}</div>}
           </div>
         </div>

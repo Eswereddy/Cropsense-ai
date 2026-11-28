@@ -1,4 +1,6 @@
 import React from "react";
+import WeatherFill from "./WeatherFill.jsx";
+import Mic from "./Mic.jsx";
 
 const NUM = (v) => (v === "" || v === null || v === undefined ? null : Number(v));
 
@@ -37,7 +39,10 @@ export default function FarmForm({ t, lang, meta, include, setInclude, farm, set
   const field = (k, label, props = {}) => (
     <label className="f" key={k}>
       {label}
-      <input type="number" inputMode="decimal" step="any" value={farm[k]} onChange={set(k)} {...props} />
+      <span className="inwrap">
+        <input type="number" inputMode="decimal" step="any" value={farm[k]} onChange={set(k)} {...props} />
+        <Mic lang={lang} title={t.micTitle} onValue={(v) => setFarm((f) => ({ ...f, [k]: v }))} />
+      </span>
     </label>
   );
 
@@ -50,6 +55,7 @@ export default function FarmForm({ t, lang, meta, include, setInclude, farm, set
       </label>
       {include && (
         <>
+          <WeatherFill t={t} farm={farm} setFarm={setFarm} />
           <div className="formgrid">
             <label className="f">
               {t.crop}

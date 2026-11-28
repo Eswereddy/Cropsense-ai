@@ -165,3 +165,19 @@ loss of Eq. 4, quantised MobileNet for on-device inference, Hindi and other lang
   truth: have an agronomist review before training.
 - Rebuild the field training set: `ml.prepare_plantvillage` → `ml.prepare_extra` → `ml.build_union` → `ml.train_vision --splits ... --strong-aug`
   → `ml.export_onnx` → `ml.train_ood` → `ml.eval_field`.
+
+## Farmer features (Tier 2)
+
+- **Weather auto-fill**: search a village/town or use GPS; the browser calls Open-Meteo directly (free, no key) and fills season-to-date
+  rainfall, mean temperature and mean humidity from the sowing month (max 150 days, archive lags ~5 days). The place never reaches
+  the CropSense server. Open-Meteo was not reachable from my build sandbox, so this was tested with mocked responses in a real browser,
+  not against the live service.
+- **Telugu / English voice**: "Listen" reads the diagnosis, advice and yield aloud (browser speech synthesis; needs a Telugu voice
+  installed on the phone), and a 🎤 next to each number field fills it by voice (browser speech recognition: Chrome/Edge/Safari; Chrome
+  sends the audio to Google's speech service). Spoken Telugu numbers are only understood for 0–10, digits and decimals work for all.
+- **Expected income**: yield × area × price per quintal, with the yield model's 90 % band. Default price is the Kharif 2026-27
+  **MSP** (rice 2,441; cotton 8,267; groundnut 7,517; soybean 5,708; maize 2,410 = 2025-26 MSP + reported ₹10 rise, derived). MSP is a
+  floor price, not the mandi price; other crops need a price typed in. Live Agmarknet prices are **not** integrated (needs a data.gov.in
+  API key and network access I did not have).
+- **PWA / offline**: installable from the browser menu; the app shell, last crop list and last result open without internet.
+  Diagnosis and yield estimates still need the server (no on-device model yet).
