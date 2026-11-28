@@ -73,7 +73,7 @@ cd backend
 pip install -r requirements.txt
 python -m ml.train_yield                  # synthetic demo model (or --csv your_real_data.csv)
 uvicorn app.main:app --reload             # http://localhost:8000/docs
-pytest -q                                 # 29 tests
+pytest -q                                 # 36 tests
 ```
 
 **Frontend**
@@ -181,3 +181,25 @@ loss of Eq. 4, quantised MobileNet for on-device inference, Hindi and other lang
   API key and network access I did not have).
 - **PWA / offline**: installable from the browser menu; the app shell, last crop list and last result open without internet.
   Diagnosis and yield estimates still need the server (no on-device model yet).
+
+## Community and decision-support features (Tier 3)
+
+- **Severity estimate**: share of the leaf area that is not healthy green (GrabCut leaf mask + HSV rule), shown with the counted pixels
+  in red. **Weak**: no pixel-level ground truth exists, and as a proxy it ranks diseased above healthy leaves only ~65 % of the time
+  (AUC 0.65 on PlantVillage, 0.66 on PlantDoc; `reports/severity_eval.json`). Shown as a rough hint, not a measurement.
+- **Accounts + history**: username/password only (scrypt, signed 30-day tokens). History stores the diagnosis summary, never the photo;
+  users can delete scans and their whole account. Set `AUTH_SECRET` or logins reset at every restart.
+- **District outbreak map**: a signed-in farmer can share a scan *anonymously* (district + disease, no user id). A district/disease
+  appears only with >= 3 reports in 30 days (k-anonymity, `OUTBREAK_K`), and only confident non-experimental diagnoses count. Reports
+  are unverified and one person can open many accounts, so treat it as an early hint, not surveillance. The map is bubbles on approximate
+  district centroids (no boundary shapes).
+- **Cited guidance** (`app/data/guidance.json`, `/api/guidance/ask`): passages condensed from extension/ICAR-TNAU pages, each with its
+  links, retrieved by disease class or by TF-IDF search. No generated advice, no pesticide names or doses. Most sources are
+  non-Indian university extension pages (Minnesota, NC State, UF/IFAS, Cornell, Penn State, UConn) plus one TNAU page; the Telugu
+  text is my draft translation. Have a KVK officer review before field use. Covered: tomato (late/early blight, septoria, bacterial spot,
+  leaf curl virus), potato blights, maize leaf diseases, grape black rot.
+- **WhatsApp bot** (`app/services/whatsapp.py`, Meta Cloud API): webhook at `/api/whatsapp/webhook`; photo in, diagnosis out in Telugu
+  or English; signature-checked, rate-limited, phone numbers never stored. Setup: create a Meta developer app with WhatsApp, set
+  `WHATSAPP_VERIFY_TOKEN`, `WHATSAPP_APP_SECRET`, `WHATSAPP_TOKEN`, `WHATSAPP_PHONE_ID` on Render, and register
+  `https://<api>/api/whatsapp/webhook` as the callback. **Not tested against live WhatsApp** (needs a Meta business account); unit tests
+  mock the HTTP calls. On the free tier the first message after idle can time out while the server wakes.

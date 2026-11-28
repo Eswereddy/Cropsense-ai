@@ -24,7 +24,8 @@ from PIL import Image, UnidentifiedImageError
 from .. import config
 from ..features import farm_to_frame
 from ..knowledge import HA_PER_ACRE, t_ha_to_quintal_per_acre
-from . import advice, quality
+from . import advice, quality, severity
+from .guidance import Guidance
 from .ood import LeafGate
 from .overlay import overlay_png_b64
 from .yield_model import YieldService
@@ -84,6 +85,7 @@ class CropSensePipeline:
         self.vision = make_vision()
         self.yields = YieldService(config.YIELD_BUNDLE)
         self.gate = LeafGate()
+        self.guidance = Guidance()
         self._lock = threading.Lock()
         self.history: deque = deque(maxlen=100)
         config.LOG_DIR.mkdir(parents=True, exist_ok=True)
@@ -195,6 +197,13 @@ class CropSensePipeline:
                         "advice": None if (withheld or experimental) else info["advice"],
                         "advice_te": None if (withheld or experimental) else info["advice_te"],
                     }
+                    if not withheld and not experimental:
+                        rec["guidance"] = self.guidance.for_class(self.vision.class_names[top], lang)
+                    if not info["healthy"] and not withheld and not experimental:
+                        try:
+                            rec["severity"] = severity.estimate(np.asarray(img), with_overlay=explain)
+                        except Exception:     # never let the optional estimate break a diagnosis
+                            rec["severity"] = None
                     if cam is not None:
                         rec["explanation"]["gradcam_png_b64"] = overlay_png_b64(img, cam)
                     evidence = self._disease_evidence(probs, top)

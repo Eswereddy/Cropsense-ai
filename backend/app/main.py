@@ -6,17 +6,19 @@ import os
 from contextlib import asynccontextmanager
 from typing import Optional
 
-from fastapi import FastAPI, File, Form, Header, HTTPException, UploadFile
+from fastapi import BackgroundTasks, Body, FastAPI, File, Form, Header, HTTPException, Request, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import FileResponse, Response
+from fastapi.responses import FileResponse, PlainTextResponse, Response
 from pydantic import ValidationError
 
 from . import config
-from .knowledge import CROP_PARAMS, CROPS, IRRIGATION_TYPES, MSP_2026_27, MSP_NOTE
+from .knowledge import CROP_PARAMS, CROPS, DISTRICTS, IRRIGATION_TYPES, MSP_2026_27, MSP_NOTE
 from .schemas import FarmInput, PredictRequest
 from .services.advice import describe
+from .services.accounts import AccountStore, AuthError
 from .services.feedback import SPECIAL_LABELS, FeedbackStore
 from .services.pipeline import CropSensePipeline
+from .services.whatsapp import WhatsAppBot, extract_messages, verify_signature
 
 state: dict = {}
 
@@ -29,6 +31,8 @@ SAMPLE_FARM = dict(crop="tomato", soil_ph=7.2, nitrogen=240, phosphorus=28, pota
 async def lifespan(app: FastAPI):
     state["pipe"] = CropSensePipeline()
     state["fb"] = FeedbackStore()
+    state["acc"] = AccountStore()
+    state["wa"] = WhatsAppBot(pipe)
     yield
 
 
@@ -52,6 +56,7 @@ def meta():
         "status": st,
         "crops": [{"key": c, "te": CROP_PARAMS[c]["te"]} for c in CROPS],
         "irrigation": IRRIGATION_TYPES,
+        "districts": list(DISTRICTS),
         "msp": {"prices_rs_per_quintal": MSP_2026_27, "note": MSP_NOTE},
         "classes": [describe(k) for k in pipe().vision.class_names],
         "sample_farm": SAMPLE_FARM,
@@ -62,7 +67,8 @@ def meta():
 
 @app.post("/api/predict")
 async def predict(image: Optional[UploadFile] = File(None), farm: Optional[str] = Form(None),
-                  lang: str = Form("en"), explain: bool = Form(True)):
+                  lang: str = Form("en"), explain: bool = Form(True), save_history: bool = Form(False),
+                  authorization: Optional[str] = Header(None)):
     """Multipart: optional leaf `image`, optional `farm` (JSON string). At least one is required."""
     lang = "te" if lang == "te" else "en"
     data = None
@@ -82,7 +88,15 @@ async def predict(image: Optional[UploadFile] = File(None), farm: Optional[str] 
             raise HTTPException(422, json.loads(e.json()))
     if data is None and farm_dict is None:
         raise HTTPException(400, "Provide a leaf image, a farm record, or both.")
-    return pipe().run(data, farm_dict, lang=lang, explain=explain)
+    rec = pipe().run(data, farm_dict, lang=lang, explain=explain)
+    if save_history:                                     # only for a signed-in user who asked for it; never stores the photo
+        uid = _uid(authorization, required=False)
+        if uid:
+            try:
+                rec["scan_id"] = state["acc"].add_scan(uid, rec)
+            except Exception:
+                rec["scan_id"] = None
+    return rec
 
 
 @app.post("/api/predict/structured")
@@ -172,3 +186,120 @@ def feedback_photo(fid: int, x_admin_token: Optional[str] = Header(None)):
     if data is None:
         raise HTTPException(404, "No photo for this entry")
     return Response(data, media_type="image/jpeg")
+
+
+# ---------------------------------------------------------------- accounts, history, outbreak map
+def _acc() -> AccountStore:
+    a = state["acc"]
+    if not a.ok:
+        raise HTTPException(503, "Accounts are unavailable right now")
+    return a
+
+
+def _uid(authorization: Optional[str], required: bool = True) -> Optional[int]:
+    tok = (authorization or "").removeprefix("Bearer ").strip()
+    uid = state["acc"].verify_token(tok) if state["acc"].ok else None
+    if uid is None and required:
+        raise HTTPException(401, "Sign in required")
+    return uid
+
+
+@app.post("/api/auth/register")
+def register(body: dict = Body(...)):
+    try:
+        return _acc().register(str(body.get("username", "")), str(body.get("password", "")), body.get("district") or None)
+    except AuthError as e:
+        raise HTTPException(422, str(e))
+
+
+@app.post("/api/auth/login")
+def login(body: dict = Body(...)):
+    try:
+        return _acc().login(str(body.get("username", "")), str(body.get("password", "")))
+    except AuthError as e:
+        raise HTTPException(401, str(e))
+
+
+@app.get("/api/me")
+def me(authorization: Optional[str] = Header(None)):
+    uid = _uid(authorization)
+    u = _acc().me(uid)
+    if not u:
+        raise HTTPException(401, "Sign in required")
+    return u
+
+
+@app.put("/api/me/district")
+def set_district(body: dict = Body(...), authorization: Optional[str] = Header(None)):
+    uid = _uid(authorization)
+    try:
+        _acc().set_district(uid, str(body.get("district", "")))
+    except AuthError as e:
+        raise HTTPException(422, str(e))
+    return {"district": body["district"]}
+
+
+@app.delete("/api/me")
+def delete_me(authorization: Optional[str] = Header(None)):
+    _acc().delete_user(_uid(authorization))
+    return {"deleted": True}
+
+
+@app.get("/api/scans")
+def my_scans(authorization: Optional[str] = Header(None)):
+    return _acc().scans(_uid(authorization))
+
+
+@app.delete("/api/scans/{sid}")
+def delete_scan(sid: int, authorization: Optional[str] = Header(None)):
+    if not _acc().delete_scan(_uid(authorization), sid):
+        raise HTTPException(404, "Scan not found")
+    return {"deleted": True}
+
+
+@app.post("/api/outbreak/report")
+def outbreak_report(body: dict = Body(...), authorization: Optional[str] = Header(None)):
+    """Share ONE of your scans anonymously (district + disease only) with the outbreak map."""
+    try:
+        return _acc().report(_uid(authorization), int(body.get("scan_id", 0)))
+    except AuthError as e:
+        raise HTTPException(422, str(e))
+
+
+@app.get("/api/outbreak")
+def outbreak(days: int = 30):
+    a = state["acc"]
+    return a.outbreak(max(1, min(days, 90))) if a.ok else {"districts": [], "min_reports_shown": 3, "total_reports": 0}
+
+
+@app.get("/api/guidance/ask")
+def guidance_ask(q: str, lang: str = "en"):
+    """Free-text search over the cited guidance passages (retrieval only, no generated text)."""
+    if not q.strip() or len(q) > 300:
+        raise HTTPException(422, "Ask a short question")
+    g = pipe().guidance
+    return {"results": g.search(q, "te" if lang == "te" else "en"), "note": g.note}
+
+
+# ---------------------------------------------------------------- WhatsApp Cloud API webhook
+@app.get("/api/whatsapp/webhook")
+def wa_verify(request: Request):
+    q, bot = request.query_params, state["wa"]
+    if not bot.enabled:
+        raise HTTPException(503, "WhatsApp bot is not configured")
+    if q.get("hub.mode") == "subscribe" and q.get("hub.verify_token") == bot.verify_token:
+        return PlainTextResponse(q.get("hub.challenge", ""))
+    raise HTTPException(403, "Verification failed")
+
+
+@app.post("/api/whatsapp/webhook")
+async def wa_receive(request: Request, tasks: BackgroundTasks):
+    bot = state["wa"]
+    if not bot.enabled:
+        raise HTTPException(503, "WhatsApp bot is not configured")
+    raw = await request.body()
+    if not verify_signature(raw, request.headers.get("x-hub-signature-256"), bot.app_secret):
+        raise HTTPException(403, "Bad signature")
+    for m in extract_messages(json.loads(raw or b"{}")):
+        tasks.add_task(bot.handle, m)          # answer Meta immediately; analysis runs after the 200
+    return {"ok": True}

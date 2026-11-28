@@ -1,0 +1,122 @@
+{
+ "note": "Short passages condensed from the linked pages in Nov 2026 (no chemical products or doses). Telugu is a draft translation: have an agronomist/KVK officer verify before field use. Mostly non-Indian extension sources: confirm local varieties and regulations with your KVK.",
+ "passages": [
+  {
+   "id": "late_blight",
+   "keys": [
+    "Tomato___Late_blight",
+    "Potato___Late_blight"
+   ],
+   "title": "Late blight (tomato, potato)",
+   "en": "Large dark-brown blotches on leaves, firm dark-brown stem lesions, and white fungal growth in humid weather. It spreads fast in cool, damp conditions (roughly 15-21 °C) and slows in hot, dry weather. Scout often and remove diseased leaves and plants. Water in the morning with drip or at the base, and stake or space plants for airflow. Rotate away from tomato, potato, pepper and brinjal for 3-4 years, remove or bury crop remains and cull piles, and control volunteer potatoes. Resistant varieties help but can still show symptoms when conditions favour the disease. Spores travel long distances by wind and water splash, so inform neighbours and your KVK early.",
+   "te": "ఆకులపై పెద్ద ముదురు గోధుమ మచ్చలు, కాండంపై గట్టి గోధుమ మచ్చలు, తేమ వాతావరణంలో తెల్లని శిలీంధ్ర పెరుగుదల కనిపిస్తాయి. చల్లని, తడి వాతావరణంలో (సుమారు 15–21 °C) వేగంగా వ్యాపిస్తుంది; వేడి, పొడి వాతావరణంలో తగ్గుతుంది. తరచూ తనిఖీ చేసి సోకిన ఆకులు, మొక్కలను తొలగించండి. ఉదయం వేళ డ్రిప్ లేదా మొదళ్ల వద్ద నీరు పెట్టండి; గాలి తగిలేలా కర్రలు కట్టండి లేదా దూరం ఉంచండి. టమాటా, బంగాళదుంప, మిరప, వంకాయ పంటలకు 3–4 ఏళ్లు మార్చి పండించండి; పంట అవశేషాలను తొలగించండి లేదా పూడ్చండి. నిరోధక రకాలు సహాయపడతాయి కానీ అనుకూల వాతావరణంలో లక్షణాలు కనిపించవచ్చు. బీజాంశాలు గాలి, నీటి తుంపర్లతో దూరం వెళ్తాయి కాబట్టి పొరుగు రైతులకు, KVKకు త్వరగా తెలియజేయండి.",
+   "sources": [
+    {
+     "title": "Univ. of Minnesota Extension – Late blight",
+     "url": "https://extension.umn.edu/diseases/late-blight"
+    },
+    {
+     "title": "UConn IPM – Late blight of tomato",
+     "url": "https://ipm.cahnr.uconn.edu/tomato-late-blight/"
+    }
+   ]
+  },
+  {
+   "id": "early_blight",
+   "keys": [
+    "Tomato___Early_blight",
+    "Potato___Early_blight"
+   ],
+   "title": "Early blight (tomato, potato)",
+   "en": "Early blight forms concentric rings (like tree rings) on spots; on tomato fruit it starts at the stem end and the fruit turns leathery with black velvety spores, and infected fruit often drops. Keep the field clean and remove infected plant debris, use disease-free seed, and rotate with non-solanaceous crops. Irrigate properly: water-stressed plants are more susceptible.",
+   "te": "మచ్చలపై చెట్టు వలయాల వంటి వలయాలు కనిపిస్తాయి; టమాటా కాయలపై తొడిమ వద్ద మొదలై కాయ తోలులా మారి నల్లని పొడి బీజాంశాలు కనిపిస్తాయి, సోకిన కాయలు తరచూ రాలిపోతాయి. పొలాన్ని శుభ్రంగా ఉంచి సోకిన మొక్క అవశేషాలను తొలగించండి, వ్యాధి లేని విత్తనం వాడండి, సోలనేసి కాని పంటలతో పంట మార్పిడి చేయండి. సరిగా నీరు పెట్టండి: నీటి ఒత్తిడిలో ఉన్న మొక్కలకు వ్యాధి ఎక్కువగా సోకుతుంది.",
+   "sources": [
+    {
+     "title": "TNAU Agritech Portal – Early blight: Alternaria solani",
+     "url": "https://agritech.tnau.ac.in/crop_protection/tomato_phdiseases_4.html"
+    },
+    {
+     "title": "UConn IPM – Late blight of tomato (early vs late blight)",
+     "url": "https://ipm.cahnr.uconn.edu/tomato-late-blight/"
+    }
+   ]
+  },
+  {
+   "id": "septoria",
+   "keys": [
+    "Tomato___Septoria_leaf_spot"
+   ],
+   "title": "Septoria leaf spot (tomato)",
+   "en": "Small round tan-to-grey spots with dark-brown borders and often yellow halos, starting on the lower leaves and moving up; fruit is rarely affected. Remove tomato debris and weeds, and clean tools after leaving a field. Avoid planting tomato in the same spot for two or more years. Mulch to stop soil splashing onto lower leaves, shorten leaf-wetness time and avoid working in the field when leaves are wet. Stake plants for airflow.",
+   "te": "లేత గోధుమ–బూడిద రంగు చిన్న గుండ్రని మచ్చలు, ముదురు గోధుమ అంచులు, తరచూ పసుపు వలయంతో, కింది ఆకులపై మొదలై పైకి వ్యాపిస్తాయి; కాయలకు అరుదుగా సోకుతుంది. టమాటా అవశేషాలు, కలుపు మొక్కలను తొలగించి, పొలం నుంచి బయటకు వెళ్లేముందు పనిముట్లు శుభ్రం చేయండి. ఒకే చోట రెండేళ్లకు మించి టమాటా వేయకండి. మట్టి కింది ఆకులపై చిమ్మకుండా మల్చింగ్ వేయండి, ఆకులు తడిగా ఉండే సమయం తగ్గించండి, ఆకులు తడిగా ఉన్నప్పుడు పొలంలో పని చేయకండి. గాలి తగిలేలా కర్రలు కట్టండి.",
+   "sources": [
+    {
+     "title": "NC State Extension – Septoria leaf spot of tomato",
+     "url": "https://content.ces.ncsu.edu/septoria-leaf-spot-of-tomato"
+    }
+   ]
+  },
+  {
+   "id": "bacterial_spot",
+   "keys": [
+    "Tomato___Bacterial_spot"
+   ],
+   "title": "Bacterial spot (tomato)",
+   "en": "Dark-brown to black round or angular spots on leaves, stems and fruit, often water-soaked at first, sometimes with a faint halo; leaves can look shot-holed or blighted. Clean seed and disease-free seedlings are the main defence. Rotate crops, remove volunteer tomatoes, infected debris and nearby nightshade weeds, and keep cull piles away from the field. Limit overhead irrigation and do not handle plants while the leaves are wet, because contact spreads the bacteria.",
+   "te": "ఆకులు, కాండం, కాయలపై ముదురు గోధుమ నుంచి నలుపు గుండ్రని లేదా కోణాల మచ్చలు, మొదట నీటిలో తడిసినట్లు, కొన్నిసార్లు చిన్న వలయంతో; ఆకులు రంధ్రాలతో లేదా మాడినట్లు కనిపించవచ్చు. శుభ్రమైన విత్తనం, వ్యాధి లేని నారు ప్రధాన రక్షణ. పంట మార్పిడి చేయండి, వాటంతట మొలిచిన టమాటా మొక్కలు, సోకిన అవశేషాలు, సమీప సోలనేసి కలుపును తొలగించండి, పడేసిన మొక్కల కుప్పలను పొలానికి దూరంగా ఉంచండి. పైనుంచి నీరు చల్లడం తగ్గించండి; ఆకులు తడిగా ఉన్నప్పుడు మొక్కలను తాకకండి, ఎందుకంటే తాకడం వల్ల బ్యాక్టీరియా వ్యాపిస్తుంది.",
+   "sources": [
+    {
+     "title": "UF/IFAS Extension – Bacterial spot of tomato (PP353)",
+     "url": "https://ask.ifas.ufl.edu/publication/PP353"
+    }
+   ]
+  },
+  {
+   "id": "tylcv",
+   "keys": [
+    "Tomato___Tomato_Yellow_Leaf_Curl_Virus"
+   ],
+   "title": "Tomato yellow leaf curl virus",
+   "en": "Stunted plants with small leaves and bright yellow leaf margins; the virus is spread by whiteflies, and the earlier a plant is infected the greater the yield loss. Use virus-free seedlings, plant tolerant varieties (they can still get infected but yield better under high virus pressure), use reflective (metalised) mulch early in the season to repel adult whiteflies, and destroy finished crops promptly to cut whitefly numbers and virus sources. Weeds can host the virus.",
+   "te": "మొక్కలు గిడసబారి, చిన్న ఆకులు, ఆకు అంచులు ప్రకాశవంతమైన పసుపు రంగులో ఉంటాయి; ఈ వైరస్ తెల్లదోమ ద్వారా వ్యాపిస్తుంది, ఎంత ముందుగా సోకితే అంత ఎక్కువ దిగుబడి నష్టం. వైరస్ లేని నారు వాడండి, తట్టుకునే రకాలు వేయండి (ఇవి సోకినా అధిక వైరస్ ఒత్తిడిలో మెరుగైన దిగుబడి ఇస్తాయి), సీజన్ ప్రారంభంలో ప్రతిబింబించే (మెటలైజ్డ్) మల్చ్ వాడి పెద్ద తెల్లదోమలను దూరం చేయండి, పంట ముగిశాక వెంటనే నాశనం చేసి తెల్లదోమ, వైరస్ వనరులు తగ్గించండి. కలుపు మొక్కలు వైరస్‌కు ఆశ్రయం కావచ్చు.",
+   "sources": [
+    {
+     "title": "UF/IFAS Extension – Tomato yellow leaf curl virus (IN1430)",
+     "url": "https://ask.ifas.ufl.edu/publication/IN1430"
+    }
+   ]
+  },
+  {
+   "id": "maize_foliar",
+   "keys": [
+    "Corn_(maize)___Northern_Leaf_Blight",
+    "Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot",
+    "Corn_(maize)___Common_rust_"
+   ],
+   "title": "Maize leaf diseases (northern leaf blight, gray leaf spot, common rust)",
+   "en": "Non-chemical control relies on hybrid choice, residue management, rotation and scouting. Choose hybrids with genetic resistance (partial resistance slows epidemics); gray leaf spot resistance matters most where infected crop residue stays on the field. Incorporate the previous crop's residue thoroughly and avoid continuous maize. Northern leaf blight spores can travel long distances, so nearby residue is not the only risk. Scout at tassel emergence and check how far disease has reached the ear leaf; risk rises with susceptible hybrids, past disease and humid weather with long dew periods.",
+   "te": "రసాయనేతర నియంత్రణ హైబ్రిడ్ ఎంపిక, పంట అవశేషాల నిర్వహణ, పంట మార్పిడి, తరచూ పరిశీలనపై ఆధారపడుతుంది. జన్యు నిరోధకత ఉన్న హైబ్రిడ్లు ఎంచుకోండి (పాక్షిక నిరోధకత వ్యాధి వ్యాప్తిని నెమ్మదింపజేస్తుంది); సోకిన అవశేషాలు పొలంలో ఉన్నచోట గ్రే లీఫ్ స్పాట్ నిరోధకత ఎక్కువ ముఖ్యం. గత పంట అవశేషాలను బాగా కలియదున్నండి, వరుసగా మొక్కజొన్న వేయకండి. నార్తర్న్ లీఫ్ బ్లైట్ బీజాంశాలు దూరం ప్రయాణిస్తాయి, కాబట్టి సమీప అవశేషాలే ఏకైక ముప్పు కాదు. పురుగు (టాసెల్) వచ్చే సమయంలో పరిశీలించి, వ్యాధి కంకి ఆకు వరకు ఎంత చేరిందో చూడండి; సున్నితమైన హైబ్రిడ్లు, గతంలో వ్యాధి, ఎక్కువసేపు మంచు ఉండే తేమ వాతావరణంలో ముప్పు పెరుగుతుంది.",
+   "sources": [
+    {
+     "title": "Cornell CALS – Management of corn diseases",
+     "url": "https://cals.cornell.edu/field-crops/corn/diseases-corn/management"
+    }
+   ]
+  },
+  {
+   "id": "grape_black_rot",
+   "keys": [
+    "Grape___Black_rot"
+   ],
+   "title": "Black rot (grape)",
+   "en": "Leaves show circular reddish-brown spots with a brown centre and small black pimple-like bodies in a ring; infected berries turn dark brown, get black bumps and shrivel into hard black mummies, mostly once berries are pea-sized or larger. The fungus survives in mummified berries, old clusters and cane lesions, so remove, burn or bury infected prunings and mummies before new growth starts. Planting resistant varieties is strongly recommended.",
+   "te": "ఆకులపై గోధుమ మధ్యభాగంతో గుండ్రని ఎరుపు–గోధుమ మచ్చలు, వలయంగా చిన్న నల్లని బొడిపెలు; సోకిన ద్రాక్ష కాయలు ముదురు గోధుమ రంగులోకి మారి నల్ల బొడిపెలతో గట్టి నల్లని ఎండు కాయలుగా ముడుచుకుపోతాయి, ఎక్కువగా కాయలు బఠాణీ సైజు లేదా అంతకంటే పెద్దవైనప్పుడు. శిలీంధ్రం ఎండిన కాయలు, పాత గుత్తులు, కొమ్మ మచ్చల్లో బతుకుతుంది కాబట్టి కొత్త చిగుళ్లు రాకముందే సోకిన కత్తిరింపులు, ఎండు కాయలను తొలగించి కాల్చండి లేదా పూడ్చండి. నిరోధక రకాలు వేయడం గట్టిగా సిఫార్సు.",
+   "sources": [
+    {
+     "title": "Penn State Extension – Grape disease: black rot",
+     "url": "https://extension.psu.edu/grape-disease-black-rot"
+    }
+   ]
+  }
+ ]
+}

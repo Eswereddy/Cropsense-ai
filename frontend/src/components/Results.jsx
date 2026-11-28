@@ -1,6 +1,8 @@
 import React from "react";
 import Feedback from "./Feedback.jsx";
 import Revenue from "./Revenue.jsx";
+import Guidance from "./Guidance.jsx";
+import { getToken, reportOutbreak } from "../api.js";
 import { canSpeak, hasVoice, speak, stopSpeaking } from "../lib/voice.js";
 
 const pct = (x) => `${(x * 100).toFixed(0)}%`;
@@ -42,6 +44,18 @@ function ShapChart({ items, t }) {
         );
       })}
     </svg>
+  );
+}
+
+function ShareOutbreak({ t, rec }) {
+  const [st, setSt] = React.useState({ done: false, err: "" });
+  if (!rec.scan_id || !getToken() || st.done === "x") return null;
+  if (st.done) return <div className="banner info">{t.shared}</div>;
+  return (
+    <div>
+      <button className="btn ghost small" onClick={async () => { try { await reportOutbreak(rec.scan_id); setSt({ done: true }); } catch (e) { setSt({ done: false, err: e.message === "Choose your district first" ? t.needDistrict : e.message }); } }}>🗺 {t.shareOutbreak}</button>
+      {st.err && <div className="muted">{st.err}</div>}
+    </div>
   );
 }
 
@@ -168,6 +182,19 @@ export default function Results({ t, lang, rec, previewUrl, file, classes = [], 
           <div className="muted" style={{ marginTop: 10 }}>{y.interval_note}</div>
         </div>
       )}
+
+      {rec.severity?.percent != null && (
+        <div className="card">
+          <h2>{t.sevTitle}</h2>
+          <div className="yieldbig"><span className="n">~{Math.round(rec.severity.percent)}%</span><span className="u">{t[rec.severity.band]}</span></div>
+          {rec.severity.overlay_png_b64 && <img alt="" style={{ maxWidth: 200, borderRadius: 8 }} src={`data:image/png;base64,${rec.severity.overlay_png_b64}`} />}
+          <div className="muted" style={{ marginTop: 6 }}>{t.sevNote}</div>
+        </div>
+      )}
+
+      {rec.guidance?.length > 0 && <Guidance t={t} lang={lang} passages={rec.guidance} />}
+
+      <ShareOutbreak t={t} rec={rec} />
 
       {y && <Revenue t={t} y={y} meta={meta} />}
 

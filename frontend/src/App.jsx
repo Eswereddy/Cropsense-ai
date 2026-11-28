@@ -5,6 +5,8 @@ import ImageInput from "./components/ImageInput.jsx";
 import FarmForm, { EMPTY_FARM, farmComplete, toPayload } from "./components/FarmForm.jsx";
 import Results from "./components/Results.jsx";
 import History from "./components/History.jsx";
+import Account from "./components/Account.jsx";
+import Outbreak from "./components/Outbreak.jsx";
 import Research from "./components/Research.jsx";
 
 export default function App() {
@@ -83,7 +85,7 @@ export default function App() {
           {st && chip(st.vision.loaded, t.visionOK, t.visionNo, st.vision.smoke_test_checkpoint ? t.smoke : null)}
           {st && chip(st.yield.loaded, t.yieldOK, t.yieldNo, st.yield.synthetic_training_data ? t.synthetic : null)}
           <div className="seg" role="tablist">
-            {["diagnose", "history", "research"].map((k) => (
+            {["diagnose", "history", "map", "research"].map((k) => (
               <button key={k} className={tab === k ? "on" : ""} onClick={() => setTab(k)}>
                 {t[`tab${k[0].toUpperCase() + k.slice(1)}`]}
               </button>
@@ -125,7 +127,8 @@ export default function App() {
           </div>
         </div>
       )}
-      {tab === "history" && <History t={t} lang={lang} />}
+      {tab === "history" && (<><Account t={t} lang={lang} meta={meta} /><History t={t} lang={lang} /></>)}
+      {tab === "map" && <Outbreak t={t} lang={lang} meta={meta} />}
       {tab === "research" && <Research t={t} />}
     </div>
   );

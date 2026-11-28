@@ -1,0 +1,21 @@
+{
+ "pv": {
+  "n_healthy": 250,
+  "n_diseased": 250,
+  "median_pct_healthy": 8.2,
+  "median_pct_diseased": 19.8,
+  "auc_diseased_vs_healthy": 0.652,
+  "healthy_called_mild": 0.544,
+  "diseased_called_mild": 0.244
+ },
+ "pd": {
+  "n_healthy": 90,
+  "n_diseased": 146,
+  "median_pct_healthy": 10.4,
+  "median_pct_diseased": 20.1,
+  "auc_diseased_vs_healthy": 0.66,
+  "healthy_called_mild": 0.489,
+  "diseased_called_mild": 0.274
+ },
+ "note": "Proxy check only (no pixel-level ground truth). AUC = P(diseased leaf scores higher than healthy leaf)."
+}

@@ -27,13 +27,31 @@ export const getRecords = () => fetch(`${BASE}/api/records`).then(json);
 export const getModelCard = () => fetch(`${BASE}/api/model-card`).then(json);
 export const reliabilityUrl = `${BASE}/api/report-figure/reliability`;
 
+const tok = () => { try { return localStorage.getItem("cs_token") || ""; } catch (_) { return ""; } };
+export const getToken = tok;
+export const setToken = (v) => { try { v ? localStorage.setItem("cs_token", v) : localStorage.removeItem("cs_token"); } catch (_) {} };
+const authH = () => (tok() ? { Authorization: `Bearer ${tok()}` } : {});
+const jpost = (path, body, method = "POST") =>
+  fetch(`${BASE}${path}`, { method, headers: { "Content-Type": "application/json", ...authH() }, body: JSON.stringify(body) }).then(json);
+export const register = (b) => jpost("/api/auth/register", b);
+export const login = (b) => jpost("/api/auth/login", b);
+export const getMe = () => fetch(`${BASE}/api/me`, { headers: authH() }).then(json);
+export const setDistrict = (district) => jpost("/api/me/district", { district }, "PUT");
+export const deleteMe = () => fetch(`${BASE}/api/me`, { method: "DELETE", headers: authH() }).then(json);
+export const getScans = () => fetch(`${BASE}/api/scans`, { headers: authH() }).then(json);
+export const deleteScan = (id) => fetch(`${BASE}/api/scans/${id}`, { method: "DELETE", headers: authH() }).then(json);
+export const reportOutbreak = (scan_id) => jpost("/api/outbreak/report", { scan_id });
+export const getOutbreak = (days = 30) => fetch(`${BASE}/api/outbreak?days=${days}`).then(json);
+export const askGuidance = (q, lang) => fetch(`${BASE}/api/guidance/ask?q=${encodeURIComponent(q)}&lang=${lang}`).then(json);
+
 export function predict({ image, farm, lang }) {
   const fd = new FormData();
+  if (tok()) fd.append("save_history", "true");
   if (image) fd.append("image", image, image.name || "leaf.jpg");
   if (farm) fd.append("farm", JSON.stringify(farm));
   fd.append("lang", lang);
   fd.append("explain", "true");
-  return fetch(`${BASE}/api/predict`, { method: "POST", body: fd }).then(json);
+  return fetch(`${BASE}/api/predict`, { method: "POST", body: fd, headers: authH() }).then(json);
 }
 
 /** Downscale big phone photos before upload (rural networks, paper Sec. V-C). */

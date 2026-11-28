@@ -15,3 +15,4 @@ backend/reports/*
 !backend/reports/metrics.json
 !backend/reports/fig_reliability.png
 !backend/weights/.gitkeep
+!backend/reports/severity_eval.json
