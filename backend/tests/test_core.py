@@ -1,5 +1,4 @@
 import numpy as np
-import pandas as pd
 import torch
 
 from app.features import farm_to_frame

@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { sendFeedback } from "../api.js";
 
 export default function Feedback({ t, lang, rec, file, classes }) {
@@ -7,6 +7,9 @@ export default function Feedback({ t, lang, rec, file, classes }) {
   const [consent, setConsent] = useState(false);
   const [state, setState] = useState("idle"); // idle | sending | done | error
   const [msg, setMsg] = useState("");
+  useEffect(() => {
+    setVerdict(null); setLabel(""); setConsent(false); setState("idle"); setMsg("");
+  }, [rec?.id]);
   const te = lang === "te";
   if (!rec.disease && !(rec.leaf_check && rec.leaf_check.is_leaf === false)) return null;
 

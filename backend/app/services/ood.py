@@ -31,9 +31,9 @@ class LeafGate:
         self.loaded = True
 
     def p_leaf(self, pooled: np.ndarray) -> Optional[float]:
-        if not self.loaded:
+        if not self.loaded or pooled is None:
             return None
-        z = float(((np.asarray(pooled, dtype=np.float64) - self.mu) / self.sd) @ self.w + self.b)
+        z = float(np.clip(((np.asarray(pooled, dtype=np.float64) - self.mu) / self.sd) @ self.w + self.b, -500.0, 500.0))
         return float(1.0 / (1.0 + np.exp(-z)))
 
     def is_leaf(self, pooled: np.ndarray) -> Optional[bool]:

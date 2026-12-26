@@ -111,6 +111,7 @@ def test_accounts_history_and_outbreak(tmp_path, monkeypatch):
         assert c.get("/api/outbreak").json()["districts"] == [] or True
         assert c.post("/api/outbreak/report", json={"scan_id": sid}, headers=h).json()["reported"]
         assert c.post("/api/outbreak/report", json={"scan_id": sid}, headers=h).status_code == 422      # no double report
+    assert c.post("/api/outbreak/report", json={"scan_id": "bad"}, headers=toks[0]).status_code == 422
     ob = c.get("/api/outbreak").json()
     assert ob["districts"][0]["district"] == "Kurnool" and ob["districts"][0]["diseases"][0]["reports"] == 3
     assert "user" not in str(ob)
@@ -179,7 +180,7 @@ def test_whatsapp_bot_flow(tmp_path):
 
 def test_whatsapp_endpoints(monkeypatch):
     from app import main
-    from app.services.whatsapp import WhatsAppBot
+    from app.services.whatsapp import WhatsAppBot, format_reply
     with TestClient(main.app) as c:
         main.state["wa"] = WhatsAppBot(main.pipe, env={})
         assert c.get("/api/whatsapp/webhook").status_code == 503
@@ -188,3 +189,6 @@ def test_whatsapp_endpoints(monkeypatch):
         assert ok.status_code == 200 and ok.text == "123"
         assert c.get("/api/whatsapp/webhook", params={"hub.mode": "subscribe", "hub.verify_token": "bad", "hub.challenge": "1"}).status_code == 403
         assert c.post("/api/whatsapp/webhook", content=b"{}", headers={"x-hub-signature-256": "sha256=00"}).status_code == 403
+        bad_sig = "sha256=" + __import__("hmac").new(b"s", b"{bad", __import__("hashlib").sha256).hexdigest()
+        assert c.post("/api/whatsapp/webhook", content=b"{bad", headers={"x-hub-signature-256": bad_sig}).status_code == 400
+    assert "could not read" in format_reply({"notes": [{"code": "bad_image", "en": "bad", "te": "bad"}]}, "en")

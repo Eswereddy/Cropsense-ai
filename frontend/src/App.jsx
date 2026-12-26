@@ -8,6 +8,7 @@ import History from "./components/History.jsx";
 import Account from "./components/Account.jsx";
 import Outbreak from "./components/Outbreak.jsx";
 import Research from "./components/Research.jsx";
+import TomatoDoctor from "./components/TomatoDoctor.jsx";
 
 export default function App() {
   const [lang, setLang] = useState(() => localStorage.getItem("cs_lang") || "en");
@@ -21,7 +22,8 @@ export default function App() {
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState(null);
   const [rec, setRec] = useState(null);
-  const [shownPreview, setShownPreview] = useState(null);
+  const [shownFile, setShownFile] = useState(null);
+  const [histVer, setHistVer] = useState(0);
   const [online, setOnline] = useState(typeof navigator === "undefined" ? true : navigator.onLine);
   const [installEv, setInstallEv] = useState(null);
   const t = STR[lang];
@@ -45,6 +47,8 @@ export default function App() {
 
   const previewUrl = useMemo(() => (file ? URL.createObjectURL(file) : null), [file]);
   useEffect(() => () => previewUrl && URL.revokeObjectURL(previewUrl), [previewUrl]);
+  const shownPreview = useMemo(() => (shownFile ? URL.createObjectURL(shownFile) : null), [shownFile]);
+  useEffect(() => () => shownPreview && URL.revokeObjectURL(shownPreview), [shownPreview]);
 
   const farmOK = include && farmComplete(farm);
   const canRun = online && !busy && (file || farmOK);
@@ -52,19 +56,35 @@ export default function App() {
   async function run() {
     setBusy(true); setErr(null);
     try {
-      const img = file ? await shrinkImage(file) : null;
+      const uploaded = file;
+      const img = uploaded ? await shrinkImage(uploaded) : null;
       const out = await predict({ image: img, farm: farmOK ? toPayload(farm) : null, lang });
       setRec(out);
-      try {   // keep the last result (without the heat-map image) so it is readable offline
-        localStorage.setItem("cs_last_rec", JSON.stringify({ ...out, explanation: { ...out.explanation, gradcam_png_b64: null } }));
+      try {   // keep the last result + local session history (without the heat-map image) so it is readable offline and private to this browser
+        const slim = { ...out, explanation: { ...out.explanation, gradcam_png_b64: null } };
+        localStorage.setItem("cs_last_rec", JSON.stringify(slim));
+        const entry = {
+          id: out.id, created_at: out.created_at, mode: out.mode,
+          disease: out.disease ? { name: out.disease.name, name_te: out.disease.name_te, confidence: out.disease.confidence, withheld: out.disease.withheld } : null,
+          yield: out.yield ? { quintal_per_acre: out.yield.quintal_per_acre } : null,
+        };
+        const rawPrev = JSON.parse(localStorage.getItem("cs_history") || "[]");
+        const prev = Array.isArray(rawPrev) ? rawPrev : [];
+        localStorage.setItem("cs_history", JSON.stringify([entry, ...prev].slice(0, 20)));
+        setHistVer((v) => v + 1);
       } catch (_) {}
-      setShownPreview(previewUrl);
+      setShownFile(uploaded);
     } catch (e) {
       setErr(e.message);
     } finally {
       setBusy(false);
     }
   }
+
+  const clearLocalHistory = () => {
+    try { localStorage.removeItem("cs_history"); localStorage.removeItem("cs_last_rec"); } catch (_) {}
+    setRec(null); setShownFile(null); setHistVer((v) => v + 1);
+  };
 
   const st = meta?.status;
   const chip = (ok, yes, no, extra) => (
@@ -85,7 +105,7 @@ export default function App() {
           {st && chip(st.vision.loaded, t.visionOK, t.visionNo, st.vision.smoke_test_checkpoint ? t.smoke : null)}
           {st && chip(st.yield.loaded, t.yieldOK, t.yieldNo, st.yield.synthetic_training_data ? t.synthetic : null)}
           <div className="seg" role="tablist">
-            {["diagnose", "history", "map", "research"].map((k) => (
+            {["diagnose", "tomato", "history", "map", "research"].map((k) => (
               <button key={k} className={tab === k ? "on" : ""} onClick={() => setTab(k)}>
                 {t[`tab${k[0].toUpperCase() + k.slice(1)}`]}
               </button>
@@ -122,14 +142,20 @@ export default function App() {
             <div className="muted">{t.privacy}</div>
           </div>
           <div>
-            {rec ? <Results t={t} lang={lang} rec={rec} previewUrl={shownPreview} file={file} classes={meta?.classes || []} meta={meta} />
+            {rec ? <Results t={t} lang={lang} rec={rec} previewUrl={shownPreview} file={shownFile} classes={meta?.classes || []} meta={meta} />
               : <div className="card muted">{t.needInput}</div>}
           </div>
         </div>
       )}
-      {tab === "history" && (<><Account t={t} lang={lang} meta={meta} /><History t={t} lang={lang} /></>)}
+      {tab === "history" && (
+        <>
+          <Account t={t} lang={lang} meta={meta} onSignOut={clearLocalHistory} />
+          <History key={histVer} t={t} lang={lang} onClear={clearLocalHistory} />
+        </>
+      )}
       {tab === "map" && <Outbreak t={t} lang={lang} meta={meta} />}
       {tab === "research" && <Research t={t} />}
+      {tab === "tomato" && <TomatoDoctor lang={lang} />}
     </div>
   );
 }

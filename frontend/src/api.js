@@ -10,7 +10,9 @@ async function json(res) {
       const body = await res.json();
       detail = typeof body.detail === "string" ? body.detail : JSON.stringify(body.detail);
     } catch (_) {}
-    throw new Error(detail || `HTTP ${res.status}`);
+    const err = new Error(detail || `HTTP ${res.status}`);
+    err.status = res.status;
+    throw err;
   }
   return res.json();
 }
@@ -23,7 +25,6 @@ export const getMeta = () =>
     try { const c = localStorage.getItem("cs_meta"); if (c) return JSON.parse(c); } catch (_) {}   // offline: last known crops/classes
     throw e;
   });
-export const getRecords = () => fetch(`${BASE}/api/records`).then(json);
 export const getModelCard = () => fetch(`${BASE}/api/model-card`).then(json);
 export const reliabilityUrl = `${BASE}/api/report-figure/reliability`;
 
@@ -101,3 +102,12 @@ export function sendFeedback({ rec, verdict, trueLabel, consent, image, lang }) 
   if (consent && image) fd.append("image", image, image.name || "leaf.jpg");
   return fetch(`${BASE}/api/feedback`, { method: "POST", body: fd }).then(json);
 }
+
+// Tomato specialist (15 classes + weather early warning)
+export function tomatoPredict(image, lang) {
+  const fd = new FormData();
+  fd.append("image", image, image.name || "leaf.jpg");
+  fd.append("lang", lang);
+  return fetch(`${BASE}/api/tomato/predict`, { method: "POST", body: fd }).then(json);
+}
+export const tomatoWarning = (days, lang) => jpost("/api/tomato/early-warning", { days, lang });

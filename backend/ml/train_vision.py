@@ -167,18 +167,24 @@ def main():
     classes = base.classes
     targets = np.array(base.targets)
     idx = np.arange(len(base))
-    if a.groups:
-        gmap = json.loads(Path(a.groups).read_text())
-        grp = [gmap.get(str(Path(p).relative_to(data_root)).replace("\\", "/"), p) for p, _ in base.samples]
-        rels = [str(Path(p).relative_to(data_root)).replace("\\", "/") for p, _ in base.samples]
+    if a.groups or a.splits:
+        rels = [Path(p).relative_to(data_root).as_posix() for p, _ in base.samples]
         fixed = json.loads(Path(a.splits).read_text()) if a.splits else {}
         free = np.array([i for i, r in enumerate(rels) if r not in fixed], dtype=int)
         f_tr, f_va, f_te = ([i for i, r in enumerate(rels) if fixed.get(r) == k] for k in ("train", "val", "test"))
-        g_tr, g_va, g_te = grouped_stratified_split(targets[free], [grp[i] for i in free], a.seed)
+        if a.groups:
+            gmap = json.loads(Path(a.groups).read_text())
+            grp = [gmap.get(r, p) for r, (p, _) in zip(rels, base.samples)]
+            g_tr, g_va, g_te = grouped_stratified_split(targets[free], [grp[i] for i in free], a.seed)
+            print(f"leaf-grouped split: {len(set(grp))} groups | fixed-assigned images: {len(fixed)}")
+        elif len(free):
+            g_tr, rest = train_test_split(np.arange(len(free)), test_size=0.30, stratify=targets[free], random_state=a.seed)
+            g_va, g_te = train_test_split(rest, test_size=0.50, stratify=targets[free][rest], random_state=a.seed)
+        else:
+            g_tr = g_va = g_te = np.array([], dtype=int)
         tr_i = np.array(sorted(list(free[g_tr]) + f_tr))
         va_i = np.array(sorted(list(free[g_va]) + f_va))
         te_i = np.array(sorted(list(free[g_te]) + f_te))
-        print(f"leaf-grouped split: {len(set(grp))} groups | fixed-assigned images: {len(fixed)}")
     else:
         tr_i, rest = train_test_split(idx, test_size=0.30, stratify=targets, random_state=a.seed)
         va_i, te_i = train_test_split(rest, test_size=0.50, stratify=targets[rest], random_state=a.seed)
@@ -246,6 +252,8 @@ def main():
         torch.save({"model": model.state_dict(), "best_loss": best["loss"], "best_state": best["state"],
                     "best_epoch": best["epoch"], "history": history}, str(a.out) + ".head")
     phase(False, a.ft_epochs, a.lr_ft, "finetune")
+    if best["state"] is None:
+        best["state"] = {k: v.detach().cpu().clone() for k, v in model.state_dict().items()}
     model.load_state_dict(best["state"])
 
     # temperature scaling on VALIDATION logits only; threshold on validation only

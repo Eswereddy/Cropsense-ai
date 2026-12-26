@@ -1,0 +1,511 @@
+{
+ "note": "Condensed from the listed extension pages. Weather rules are screening heuristics, not validated forecasting models; 'proxy' rules rest on qualitative statements (e.g. 'hot weather').",
+ "classes": [
+  {
+   "key": "Tomato___Early_blight",
+   "name": {
+    "en": "Early blight",
+    "te": "ముందస్తు మాడు తెగులు"
+   },
+   "type": "fungus",
+   "organism": "Alternaria spp.",
+   "causes": {
+    "en": "Long leaf wetness, warm weather near 27°C, humidity above 70%; fungus survives on crop debris and seed.",
+    "te": "ఆకులు ఎక్కువసేపు తడిగా ఉండటం, సుమారు 27°C వేడి, 70% పైగా తేమ; పంట అవశేషాలు, విత్తనాలలో శిలీంధ్రం బతుకుతుంది."
+   },
+   "effects": {
+    "en": "Ringed brown spots on older leaves with yellow borders, leaf drop, fruit loss.",
+    "te": "పాత ఆకులపై వలయాలున్న గోధుమ మచ్చలు, చుట్టూ పసుపు రంగు, ఆకు రాలడం, కాయ నష్టం."
+   },
+   "spread": {
+    "en": "Rain splash from lower leaves upward; infected debris, soil, seed.",
+    "te": "వర్షపు చినుకుల తుంపరలతో కింది ఆకుల నుంచి పైకి; అవశేషాలు, నేల, విత్తనం."
+   },
+   "prevention": {
+    "en": "Rotate crops, remove lower infected leaves and debris, stake and space plants, water at the base.",
+    "te": "పంట మార్పిడి, సోకిన కింది ఆకులు, అవశేషాల తొలగింపు, మొక్కలకు ఊతం, ఎడం, మొదట్లో నీరు."
+   },
+   "sources": [
+    "https://plantpathology.mgcafe.uky.edu/files/PPFS-VG-38.pdf",
+    "https://www.umass.edu/agriculture-food-environment/vegetable/fact-sheets/tomato-leaf-blights"
+   ],
+   "weather_rule": {
+    "temp_c": [
+     24,
+     30
+    ],
+    "min_humidity": 70,
+    "needs_rain": true,
+    "basis": "source"
+   }
+  },
+  {
+   "key": "Tomato___Septoria_leaf_spot",
+   "name": {
+    "en": "Septoria leaf spot",
+    "te": "సెప్టోరియా ఆకు మచ్చ"
+   },
+   "type": "fungus",
+   "organism": "Septoria lycopersici",
+   "causes": {
+    "en": "Wet, humid, warm weather; fungus overwinters on debris and weeds.",
+    "te": "తడి, తేమ, వేడి వాతావరణం; అవశేషాలు, కలుపు మొక్కలపై శిలీంధ్రం బతుకుతుంది."
+   },
+   "effects": {
+    "en": "Many small grey-centred spots with dark margins; lower leaves yellow and fall.",
+    "te": "బూడిద రంగు మధ్య భాగం, ముదురు అంచు ఉన్న అనేక చిన్న మచ్చలు; కింది ఆకులు పసుపెక్కి రాలతాయి."
+   },
+   "spread": {
+    "en": "Splashing water, workers, tools.",
+    "te": "చిమ్మే నీరు, కూలీలు, పనిముట్లు."
+   },
+   "prevention": {
+    "en": "Two-year rotation, weed control, drip irrigation, do not work in wet plants.",
+    "te": "రెండేళ్ల పంట మార్పిడి, కలుపు నివారణ, డ్రిప్ నీటిపారుదల, తడి మొక్కల్లో పని చేయవద్దు."
+   },
+   "sources": [
+    "https://plantpathology.mgcafe.uky.edu/files/PPFS-VG-38.pdf",
+    "https://www.umass.edu/agriculture-food-environment/vegetable/fact-sheets/tomato-leaf-blights"
+   ],
+   "weather_rule": {
+    "temp_c": [
+     24,
+     30
+    ],
+    "min_humidity": 70,
+    "needs_rain": true,
+    "basis": "source"
+   }
+  },
+  {
+   "key": "Tomato___Target_Spot",
+   "name": {
+    "en": "Target spot",
+    "te": "టార్గెట్ స్పాట్"
+   },
+   "type": "fungus",
+   "organism": "Corynespora cassiicola",
+   "causes": {
+    "en": "Continuous leaf wetness, high humidity, 28-32°C, dense canopy.",
+    "te": "ఆకులు నిరంతరం తడిగా ఉండటం, అధిక తేమ, 28-32°C, దట్టమైన గుబురు."
+   },
+   "effects": {
+    "en": "Ringed brown spots, defoliation, pitted fruit spots.",
+    "te": "వలయాల గోధుమ మచ్చలు, ఆకులు రాలడం, కాయలపై గుంత మచ్చలు."
+   },
+   "spread": {
+    "en": "Spores carried by wind and rain.",
+    "te": "గాలి, వర్షంతో బీజాలు వ్యాపిస్తాయి."
+   },
+   "prevention": {
+    "en": "Rotate with non-solanaceous crops, open the canopy, remove debris and weeds.",
+    "te": "వంగ జాతి కాని పంటలతో మార్పిడి, గాలి ఆడేలా చూడటం, అవశేషాలు, కలుపు తొలగింపు."
+   },
+   "sources": [
+    "https://ask.ifas.ufl.edu/publication/PP351",
+    "https://plantpathology.mgcafe.uky.edu/files/PPFS-VG-38.pdf"
+   ],
+   "weather_rule": {
+    "temp_c": [
+     28,
+     32
+    ],
+    "min_humidity": 80,
+    "needs_rain": false,
+    "basis": "source"
+   }
+  },
+  {
+   "key": "Tomato___Late_blight",
+   "name": {
+    "en": "Late blight",
+    "te": "ఆలస్య మాడు తెగులు"
+   },
+   "type": "oomycete (water mould)",
+   "organism": "Phytophthora infestans",
+   "causes": {
+    "en": "Cool moist weather (about 16-21°C) with leaves wet for more than 10-12 hours.",
+    "te": "చల్లని తడి వాతావరణం (సుమారు 16-21°C), ఆకులు 10-12 గంటలకు పైగా తడిగా ఉండటం."
+   },
+   "effects": {
+    "en": "Large dark water-soaked patches, white growth under leaves, brown fruit rot; can destroy a field quickly.",
+    "te": "పెద్ద ముదురు నీటి మచ్చలు, ఆకు అడుగున తెల్లని బూజు, కాయ కుళ్లు; పొలం త్వరగా నాశనం కావచ్చు."
+   },
+   "spread": {
+    "en": "Airborne spores; very fast in favourable weather.",
+    "te": "గాలిలో బీజాలు; అనుకూల వాతావరణంలో చాలా వేగంగా."
+   },
+   "prevention": {
+    "en": "Scout daily in cool wet spells, remove infected plants, ask your officer about protective sprays early.",
+    "te": "చల్లని తడి రోజుల్లో రోజూ పరిశీలించండి, సోకిన మొక్కలు తీసేయండి, ముందస్తు రక్షణ పిచికారీపై అధికారిని అడగండి."
+   },
+   "sources": [
+    "https://www.umass.edu/agriculture-food-environment/vegetable/fact-sheets/tomato-leaf-blights"
+   ],
+   "weather_rule": {
+    "temp_c": [
+     15,
+     21
+    ],
+    "min_humidity": 85,
+    "needs_rain": false,
+    "basis": "source"
+   }
+  },
+  {
+   "key": "Tomato___Leaf_Mold",
+   "name": {
+    "en": "Leaf mold",
+    "te": "ఆకు బూజు తెగులు"
+   },
+   "type": "fungus",
+   "organism": "Passalora fulva",
+   "causes": {
+    "en": "Relative humidity of 85% or more, poor airflow; mostly in greenhouses.",
+    "te": "85% లేదా ఎక్కువ తేమ, గాలి ఆడకపోవడం; ఎక్కువగా గ్రీన్‌హౌస్‌లలో."
+   },
+   "effects": {
+    "en": "Yellow patches above, olive mould below, leaves curl and drop.",
+    "te": "పైన పసుపు మచ్చలు, అడుగున ఆలివ్ రంగు బూజు, ఆకులు ముడుచుకుని రాలతాయి."
+   },
+   "spread": {
+    "en": "Wind, rain, tools, clothing, seed.",
+    "te": "గాలి, వర్షం, పనిముట్లు, బట్టలు, విత్తనం."
+   },
+   "prevention": {
+    "en": "Ventilate, prune, avoid long leaf wetness, use clean seed.",
+    "te": "గాలి ప్రసరణ, కత్తిరింపు, ఆకులు ఎక్కువసేపు తడిగా ఉండనీయవద్దు, శుభ్రమైన విత్తనం."
+   },
+   "sources": [
+    "https://www.umass.edu/agriculture-food-environment/vegetable/fact-sheets/tomato-leaf-mold"
+   ],
+   "weather_rule": {
+    "temp_c": null,
+    "min_humidity": 85,
+    "needs_rain": false,
+    "basis": "source"
+   }
+  },
+  {
+   "key": "Tomato___Bacterial_spot",
+   "name": {
+    "en": "Bacterial spot",
+    "te": "బ్యాక్టీరియా ఆకు మచ్చ"
+   },
+   "type": "bacteria",
+   "organism": "Xanthomonas spp.",
+   "causes": {
+    "en": "24-30°C with high humidity and frequent rain or overhead irrigation; infected seed or seedlings.",
+    "te": "24-30°C, అధిక తేమ, తరచూ వర్షం లేదా పైనుంచి నీరు; సోకిన విత్తనం లేదా నారు."
+   },
+   "effects": {
+    "en": "Small brown spots with yellow halo, leaf holes, scabby fruit spots.",
+    "te": "పసుపు వలయంతో చిన్న గోధుమ మచ్చలు, ఆకులో రంధ్రాలు, కాయపై గజ్జి మచ్చలు."
+   },
+   "spread": {
+    "en": "Splashing water, hands, tools, seedlings, crop debris.",
+    "te": "చిమ్మే నీరు, చేతులు, పనిముట్లు, నారు, అవశేషాలు."
+   },
+   "prevention": {
+    "en": "Clean seed and seedlings, rotation, avoid wet-leaf work, disinfect tools.",
+    "te": "శుభ్రమైన విత్తనం, నారు, పంట మార్పిడి, తడి ఆకుల్లో పని వద్దు, పనిముట్ల శుద్ధి."
+   },
+   "sources": [
+    "https://extension.umn.edu/disease-management/bacterial-spot-tomato-and-pepper"
+   ],
+   "weather_rule": {
+    "temp_c": [
+     24,
+     30
+    ],
+    "min_humidity": 70,
+    "needs_rain": true,
+    "basis": "source"
+   }
+  },
+  {
+   "key": "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
+   "name": {
+    "en": "Yellow leaf curl virus",
+    "te": "ఆకు ముడత వైరస్"
+   },
+   "type": "virus",
+   "organism": "Tomato yellow leaf curl virus (begomovirus)",
+   "causes": {
+    "en": "Spread by Bemisia whitefly; warm climates with year-round hosts.",
+    "te": "బెమీసియా తెల్లదోమ ద్వారా వ్యాపిస్తుంది; ఏడాదంతా ఆశ్రయ పంటలున్న వేడి ప్రాంతాలు."
+   },
+   "effects": {
+    "en": "Stunting, small upward-curled yellow leaves, flower drop; very heavy yield loss.",
+    "te": "ఎదుగుదల ఆగడం, పైకి ముడుచుకున్న చిన్న పసుపు ఆకులు, పూత రాలడం; భారీ దిగుబడి నష్టం."
+   },
+   "spread": {
+    "en": "Whitefly and infected transplants. Symptoms can take 3 weeks to show.",
+    "te": "తెల్లదోమ, సోకిన నారు. లక్షణాలు కనిపించడానికి 3 వారాలు పట్టవచ్చు."
+   },
+   "prevention": {
+    "en": "No cure. Resistant varieties, healthy seedlings, control whitefly, remove infected plants and weeds.",
+    "te": "చికిత్స లేదు. నిరోధక రకాలు, ఆరోగ్యమైన నారు, తెల్లదోమ నియంత్రణ, సోకిన మొక్కలు, కలుపు తొలగింపు."
+   },
+   "sources": [
+    "https://ipm.ucanr.edu/agriculture/tomato/tomato-yellow-leaf-curl/"
+   ],
+   "weather_rule": {
+    "temp_c": [
+     25,
+     35
+    ],
+    "min_humidity": null,
+    "needs_rain": false,
+    "basis": "proxy"
+   }
+  },
+  {
+   "key": "Tomato___Spotted_wilt_virus",
+   "name": {
+    "en": "Spotted wilt virus",
+    "te": "స్పాటెడ్ విల్ట్ వైరస్"
+   },
+   "type": "virus",
+   "organism": "Tomato spotted wilt virus / Groundnut bud necrosis virus",
+   "causes": {
+    "en": "Spread by thrips, which increase in hot weather.",
+    "te": "తామర పురుగుల ద్వారా; వేడిలో ఇవి వేగంగా పెరుగుతాయి."
+   },
+   "effects": {
+    "en": "Stunting, ring spots, bronzing of young leaves, tip die-back, ringed fruit.",
+    "te": "ఎదుగుదల ఆగడం, వలయ మచ్చలు, లేత ఆకులు కంచు రంగు, కొనలు ఎండటం, కాయలపై వలయాలు."
+   },
+   "spread": {
+    "en": "Thrips vectors.",
+    "te": "తామర పురుగులు."
+   },
+   "prevention": {
+    "en": "Healthy seedlings, remove infected plants early, barrier crops of sorghum, maize or bajra, manage thrips.",
+    "te": "ఆరోగ్యమైన నారు, సోకిన మొక్కల తొలగింపు, జొన్న/మొక్కజొన్న/సజ్జ అడ్డు పంట, తామర పురుగుల నియంత్రణ."
+   },
+   "sources": [
+    "https://agritech.tnau.ac.in/crop_protection/tomato_diseases_7.html",
+    "https://extension.umd.edu/resource/watch-thrips-and-mites-vegetables"
+   ],
+   "weather_rule": {
+    "temp_c": [
+     30,
+     45
+    ],
+    "min_humidity": null,
+    "needs_rain": false,
+    "basis": "proxy"
+   }
+  },
+  {
+   "key": "Tomato___Tomato_mosaic_virus",
+   "name": {
+    "en": "Mosaic virus",
+    "te": "మొజాయిక్ వైరస్"
+   },
+   "type": "virus",
+   "organism": "Tomato mosaic virus (tobamovirus)",
+   "causes": {
+    "en": "Infected seed, hands, tools, clothing and tobacco products.",
+    "te": "సోకిన విత్తనం, చేతులు, పనిముట్లు, బట్టలు, పొగాకు ఉత్పత్తులు."
+   },
+   "effects": {
+    "en": "Mottled light and dark green leaves, curling, uneven fruit ripening.",
+    "te": "లేత, ముదురు ఆకుపచ్చ మచ్చలు, ఆకు ముడత, కాయలు అసమానంగా పండటం."
+   },
+   "spread": {
+    "en": "Contact and seed; not mainly weather driven.",
+    "te": "తాకడం, విత్తనం; ప్రధానంగా వాతావరణంపై ఆధారపడదు."
+   },
+   "prevention": {
+    "en": "No cure. Resistant varieties, certified seed, wash hands, disinfect tools, destroy infected plants.",
+    "te": "చికిత్స లేదు. నిరోధక రకాలు, ధ్రువీకృత విత్తనం, చేతులు కడగటం, పనిముట్ల శుద్ధి, సోకిన మొక్కల నాశనం."
+   },
+   "sources": [
+    "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/tomato-viruses"
+   ],
+   "weather_rule": null
+  },
+  {
+   "key": "Tomato___Spider_mites Two-spotted_spider_mite",
+   "name": {
+    "en": "Spider mites",
+    "te": "ఎర్రనల్లి"
+   },
+   "type": "mite",
+   "organism": "Tetranychus urticae",
+   "causes": {
+    "en": "Hot weather speeds up mite build-up; heavy spraying kills natural enemies.",
+    "te": "వేడి వాతావరణంలో నల్లి వేగంగా పెరుగుతుంది; ఎక్కువ పిచికారీలు సహజ శత్రువులను చంపుతాయి."
+   },
+   "effects": {
+    "en": "Fine yellow stippling, bronzing, webbing, leaf drying.",
+    "te": "సన్నని పసుపు చుక్కలు, కంచు రంగు, సాలెగూడు, ఆకులు ఎండటం."
+   },
+   "spread": {
+    "en": "Wind, plants, clothing.",
+    "te": "గాలి, మొక్కలు, బట్టలు."
+   },
+   "prevention": {
+    "en": "Check leaf undersides, protect predators, avoid unnecessary sprays.",
+    "te": "ఆకు అడుగు పరిశీలన, సహజ శత్రువుల రక్షణ, అనవసర పిచికారీలు వద్దు."
+   },
+   "sources": [
+    "https://extension.umd.edu/resource/watch-thrips-and-mites-vegetables"
+   ],
+   "weather_rule": {
+    "temp_c": [
+     30,
+     45
+    ],
+    "min_humidity": null,
+    "needs_rain": false,
+    "basis": "proxy"
+   }
+  },
+  {
+   "key": "Tomato___Leaf_miner",
+   "name": {
+    "en": "Leaf miner",
+    "te": "ఆకు తొలిచే పురుగు"
+   },
+   "type": "insect",
+   "organism": "Liriomyza sativae / L. trifolii",
+   "causes": {
+    "en": "Fly larvae; builds up after broad-spectrum insecticides kill parasitic wasps.",
+    "te": "ఈగ లార్వాలు; విస్తృత పురుగుమందులు పరాన్నజీవి కందిరీగలను చంపినప్పుడు పెరుగుతుంది."
+   },
+   "effects": {
+    "en": "Winding white trails inside leaves, early leaf drop, sunscald on fruit.",
+    "te": "ఆకులో వంకర తెల్లని గీతలు, ఆకులు ముందే రాలడం, కాయలకు ఎండ దెబ్బ."
+   },
+   "spread": {
+    "en": "Adult flies; infested transplants.",
+    "te": "పెద్ద ఈగలు; పురుగు సోకిన నారు."
+   },
+   "prevention": {
+    "en": "Check seedlings, conserve natural enemies, remove old crop after harvest.",
+    "te": "నారు పరిశీలన, సహజ శత్రువుల సంరక్షణ, కోత తర్వాత పాత పంట తొలగింపు."
+   },
+   "sources": [
+    "https://ipm.ucanr.edu/agriculture/tomato/leafminers/"
+   ],
+   "weather_rule": null
+  },
+  {
+   "key": "Tomato___Nitrogen_deficiency",
+   "name": {
+    "en": "Nitrogen deficiency",
+    "te": "నత్రజని లోపం"
+   },
+   "type": "nutrient deficiency (not an infection)",
+   "organism": "-",
+   "causes": {
+    "en": "Low supply, or uptake blocked by irrigation problems, soil pH, temperature or poor roots.",
+    "te": "నేలలో తక్కువగా ఉండటం, లేదా నీటి సమస్యలు, నేల pH, ఉష్ణోగ్రత, బలహీన వేర్ల వల్ల అందకపోవడం."
+   },
+   "effects": {
+    "en": "Older leaves turn pale then yellow; weak growth.",
+    "te": "పాత ఆకులు లేతబడి పసుపెక్కుతాయి; ఎదుగుదల తగ్గుతుంది."
+   },
+   "spread": {
+    "en": "Does not spread between plants.",
+    "te": "ఒక మొక్క నుంచి మరొకదానికి వ్యాపించదు."
+   },
+   "prevention": {
+    "en": "Test the soil and confirm with an agriculture officer before adding fertiliser.",
+    "te": "ఎరువు వేసే ముందు భూసార పరీక్ష చేయించి వ్యవసాయ అధికారితో నిర్ధారించుకోండి."
+   },
+   "sources": [
+    "https://ephytia.inrae.fr/en/Contents/view/5333"
+   ],
+   "weather_rule": null
+  },
+  {
+   "key": "Tomato___Magnesium_deficiency",
+   "name": {
+    "en": "Magnesium deficiency",
+    "te": "మెగ్నీషియం లోపం"
+   },
+   "type": "nutrient deficiency (not an infection)",
+   "organism": "-",
+   "causes": {
+    "en": "Low supply, or uptake blocked by irrigation problems, soil pH, temperature or poor roots.",
+    "te": "నేలలో తక్కువగా ఉండటం, లేదా నీటి సమస్యలు, నేల pH, ఉష్ణోగ్రత, బలహీన వేర్ల వల్ల అందకపోవడం."
+   },
+   "effects": {
+    "en": "Yellowing between veins while veins stay green, later dead patches.",
+    "te": "ఈనెలు పచ్చగా ఉండి వాటి మధ్య పసుపు, తర్వాత ఎండిన మచ్చలు."
+   },
+   "spread": {
+    "en": "Does not spread between plants.",
+    "te": "ఒక మొక్క నుంచి మరొకదానికి వ్యాపించదు."
+   },
+   "prevention": {
+    "en": "Test the soil and confirm with an agriculture officer before adding fertiliser.",
+    "te": "ఎరువు వేసే ముందు భూసార పరీక్ష చేయించి వ్యవసాయ అధికారితో నిర్ధారించుకోండి."
+   },
+   "sources": [
+    "https://ephytia.inrae.fr/en/Contents/view/5333"
+   ],
+   "weather_rule": null
+  },
+  {
+   "key": "Tomato___Potassium_deficiency",
+   "name": {
+    "en": "Potassium deficiency",
+    "te": "పొటాషియం లోపం"
+   },
+   "type": "nutrient deficiency (not an infection)",
+   "organism": "-",
+   "causes": {
+    "en": "Low supply, or uptake blocked by irrigation problems, soil pH, temperature or poor roots.",
+    "te": "నేలలో తక్కువగా ఉండటం, లేదా నీటి సమస్యలు, నేల pH, ఉష్ణోగ్రత, బలహీన వేర్ల వల్ల అందకపోవడం."
+   },
+   "effects": {
+    "en": "Leaf margins yellow, brown and curl; soft, unevenly coloured fruit.",
+    "te": "ఆకు అంచులు పసుపు, గోధుమ రంగు, ముడత; మెత్తని, అసమాన రంగు కాయలు."
+   },
+   "spread": {
+    "en": "Does not spread between plants.",
+    "te": "ఒక మొక్క నుంచి మరొకదానికి వ్యాపించదు."
+   },
+   "prevention": {
+    "en": "Test the soil and confirm with an agriculture officer before adding fertiliser.",
+    "te": "ఎరువు వేసే ముందు భూసార పరీక్ష చేయించి వ్యవసాయ అధికారితో నిర్ధారించుకోండి."
+   },
+   "sources": [
+    "https://ephytia.inrae.fr/en/Contents/view/5333"
+   ],
+   "weather_rule": null
+  },
+  {
+   "key": "Tomato___healthy",
+   "name": {
+    "en": "Healthy",
+    "te": "ఆరోగ్యంగా ఉంది"
+   },
+   "type": "healthy",
+   "organism": "-",
+   "causes": {
+    "en": "No disease seen.",
+    "te": "వ్యాధి కనిపించలేదు."
+   },
+   "effects": {
+    "en": "No symptoms.",
+    "te": "లక్షణాలు లేవు."
+   },
+   "spread": {
+    "en": "-",
+    "te": "-"
+   },
+   "prevention": {
+    "en": "Keep scouting weekly.",
+    "te": "వారానికోసారి పరిశీలించండి."
+   },
+   "sources": [],
+   "weather_rule": null
+  }
+ ]
+}

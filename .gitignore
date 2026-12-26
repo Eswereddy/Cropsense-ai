@@ -2,17 +2,48 @@ __pycache__/
 *.pyc
 .pytest_cache/
 .venv/
+venv/
 node_modules/
 dist/
+
+# Secrets, runtime logs, and local databases
 .env
+.env.*
+!.env.example
+backend/.env
 backend/logs/
 backend/data/
-# training-only files (serving files vision.onnx, vision_head.npz, vision_meta.json, yield.joblib ARE committed)
+*.db
+*.sqlite
+*.sqlite3
+*.jsonl
+
+# Generated archives, local temp files, and restricted/unverified weights
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.parquet
+*.7z
+*.tar
+*.tar.gz
+*.tgz
+*.rar
+files.zip
+cropsense-rice-experiments.zip
+cropsense-rice-experiments-v2.zip
+/CropSense_Project_Crop_and_Disease_Coverage_Audit.md
 backend/weights/*.pt
 backend/weights/vision_split.json
+
+# Keep serving-ready application weights and approved evaluation reports tracked
 backend/reports/*
 !backend/reports/.gitkeep
 !backend/reports/metrics.json
 !backend/reports/fig_reliability.png
-!backend/weights/.gitkeep
 !backend/reports/severity_eval.json
+!backend/weights/.gitkeep
+
+# Tomato model evaluation reports
+!backend/reports/tomato/
+!backend/reports/tomato/*.json

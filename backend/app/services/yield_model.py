@@ -18,12 +18,11 @@ from sklearn.compose import ColumnTransformer
 from sklearn.ensemble import GradientBoostingRegressor, RandomForestRegressor
 from sklearn.impute import SimpleImputer
 from sklearn.linear_model import LinearRegression
-from sklearn.model_selection import GroupShuffleSplit
 from sklearn.neural_network import MLPRegressor
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import OneHotEncoder, StandardScaler
 
-from ..features import CATEGORICAL, FUSED_COLS, NUMERIC_BASE, STRUCTURED_COLS, DISEASE_FEATURES, add_derived, display_value
+from ..features import CATEGORICAL, FUSED_COLS, STRUCTURED_COLS, add_derived, display_value
 from ..knowledge import CROP_PARAMS, FEATURE_LABELS
 
 try:  # optional
@@ -86,8 +85,10 @@ def split_yield(df: pd.DataFrame, mode: str = "group", seed: int = 0, ratios=(0.
         te = df[df.farm_id.isin(f_te)]
     elif mode == "temporal":
         years = sorted(df["year"].unique())
-        y_te0 = years[int(len(years) * 0.8)]
-        y_va0 = years[int(len(years) * 0.65)]
+        if len(years) < 3:
+            raise ValueError("temporal split requires at least 3 distinct years")
+        y_va0 = years[max(1, int(len(years) * 0.65))]
+        y_te0 = years[max(2, int(len(years) * 0.8))]
         tr = df[df.farm_id.isin(f_tr) & (df.year < y_va0)]
         va = df[df.farm_id.isin(f_va) & (df.year >= y_va0)]
         te = df[df.farm_id.isin(f_te) & (df.year >= y_te0)]

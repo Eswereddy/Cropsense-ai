@@ -9,7 +9,7 @@ import argparse, json
 from pathlib import Path
 import numpy as np
 from PIL import Image
-from ml.metrics import classification_metrics, ece
+from ml.metrics import ece
 
 
 def main():

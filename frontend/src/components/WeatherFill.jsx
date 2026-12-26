@@ -10,7 +10,7 @@ export default function WeatherFill({ t, farm, setFarm }) {
     setState({ kind: "busy", msg: "" });
     try {
       const w = await seasonWeather(lat, lon, farm.sowing_month);
-      setFarm({ ...farm, rainfall_mm: w.rainfall_mm, temperature_c: w.temperature_c, humidity_pct: w.humidity_pct });
+      setFarm((f) => ({ ...f, rainfall_mm: w.rainfall_mm, temperature_c: w.temperature_c, humidity_pct: w.humidity_pct }));
       setState({ kind: "ok", msg: `${t.wxDone}: ${label} (${w.window.start} → ${w.window.end})` });
       setHits([]);
     } catch (e) {

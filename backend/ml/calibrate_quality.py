@@ -30,7 +30,7 @@ def main():
     a = ap.parse_args()
     rng = random.Random(0)
     files = sorted(Path(a.data).rglob("*.jpg")) + sorted(Path(a.data).rglob("*.JPG"))
-    pd_ = [f for f in files if "/pd__" in str(f)]; pv = [f for f in files if "/pv__" in str(f)]
+    pd_ = [f for f in files if "/pd__" in f.as_posix()]; pv = [f for f in files if "/pv__" in f.as_posix()]
     pick = rng.sample(pv, min(a.n // 2, len(pv))) + rng.sample(pd_, min(a.n // 2, len(pd_)))
     res = {"n_clean": len(pick), "false_alarm": {}, "detect": {}}
     imgs = [cv2.cvtColor(cv2.imread(str(f)), cv2.COLOR_BGR2RGB) for f in pick]

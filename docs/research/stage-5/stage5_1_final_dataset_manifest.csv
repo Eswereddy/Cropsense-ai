@@ -1,0 +1,2 @@
+manifest_status,blocker_code,note
+BLOCKED_NO_DATASET_FROZEN,STAGE_5_0_5_1_GATE,"Zero 4-class training rows frozen: Paddy Doctor weight release restricted under Kaggle Sec 7(B); AgML_BD (IoT-RiceMobileNet) disqualified due to 236 SIFT leaks vs Paddy Doctor and 36 vs Sethy (D4=0); Sethy (0 Healthy) incompatible for pooling with Stage 6A Bangladesh (30.63% letterbox pad); ICAR Blast=0 and AIKosh license unresolved."

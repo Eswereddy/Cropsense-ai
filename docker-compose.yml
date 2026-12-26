@@ -2,8 +2,9 @@ services:
   backend:
     build: ./backend
     environment:
-      - CORS_ORIGINS=*
+      - CORS_ORIGINS=${CORS_ORIGINS:-http://localhost:8080,http://127.0.0.1:8080}
       - ADMIN_TOKEN=${ADMIN_TOKEN:-}
+      - AUTH_SECRET=${AUTH_SECRET:-}
       - CONFIDENCE_THRESHOLD=0.70
     volumes:
       - ./backend/weights:/srv/weights

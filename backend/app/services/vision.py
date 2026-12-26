@@ -125,6 +125,7 @@ class VisionService:
         self.threshold = DEFAULT_CONFIDENCE_THRESHOLD
         self.smoke = False
         self.meta: dict = {}
+        self.last_pooled: Optional[np.ndarray] = None
         self.tf = eval_transform()
         self.load()
 
@@ -161,7 +162,15 @@ class VisionService:
 
     @torch.no_grad()
     def logits(self, x: torch.Tensor) -> torch.Tensor:
-        return self.model(x)[0].cpu()
+        feats = []
+        h = gradcam_layer(self.model, self.backbone).register_forward_hook(lambda _m, _i, out: feats.append(out.detach()))
+        try:
+            out = self.model(x)[0].cpu()
+        finally:
+            h.remove()
+        if feats:
+            self.last_pooled = feats[0][0].mean(dim=(1, 2)).cpu().numpy()
+        return out
 
     def gradcam(self, x: torch.Tensor, class_idx: int):
         from .explain import GradCAM

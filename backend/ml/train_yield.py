@@ -19,7 +19,7 @@ import joblib
 import numpy as np
 import pandas as pd
 
-from app.config import METRICS_JSON, REPORTS_DIR, WEIGHTS_DIR, YIELD_BUNDLE
+from app.config import METRICS_JSON, REPORTS_DIR, YIELD_BUNDLE
 from app.knowledge import HA_PER_ACRE
 from app.services import yield_model as ym
 

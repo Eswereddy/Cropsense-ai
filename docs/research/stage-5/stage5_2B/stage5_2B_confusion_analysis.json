@@ -1,0 +1,2291 @@
+{
+  "stage": "Stage 5.2B External Failure & Preprocessing Audit",
+  "pd_test_images_accessed": 0,
+  "prediction_audits": {
+    "paddy_doctor_validation_748": {
+      "n": 748,
+      "accuracy": 0.91043,
+      "nll": 0.33055,
+      "multiclass_brier": 0.14803,
+      "ece_10bin": 0.04457,
+      "mean_confidence_all": 0.87185,
+      "mean_confidence_correct": 0.8954,
+      "mean_confidence_errors": 0.63245,
+      "mean_margin_all": 0.79018,
+      "high_conf_errors_ge_0_75": 17,
+      "high_conf_errors_ge_0_90": 6,
+      "predicted_class_totals": {
+        "bacterial_leaf_blight": 61,
+        "blast": 263,
+        "brown_spot": 132,
+        "normal": 292
+      },
+      "confidence_bins": [
+        {
+          "range": "[0.2,0.3]",
+          "count": 1,
+          "accuracy": 0.0,
+          "mean_confidence": 0.2694,
+          "gap_conf_minus_acc": 0.2694
+        },
+        {
+          "range": "[0.3,0.4]",
+          "count": 6,
+          "accuracy": 0.5,
+          "mean_confidence": 0.3721,
+          "gap_conf_minus_acc": -0.1279
+        },
+        {
+          "range": "[0.4,0.5]",
+          "count": 20,
+          "accuracy": 0.35,
+          "mean_confidence": 0.4487,
+          "gap_conf_minus_acc": 0.0987
+        },
+        {
+          "range": "[0.5,0.6]",
+          "count": 34,
+          "accuracy": 0.5882,
+          "mean_confidence": 0.5524,
+          "gap_conf_minus_acc": -0.0358
+        },
+        {
+          "range": "[0.6,0.7]",
+          "count": 46,
+          "accuracy": 0.7174,
+          "mean_confidence": 0.658,
+          "gap_conf_minus_acc": -0.0594
+        },
+        {
+          "range": "[0.7,0.8]",
+          "count": 66,
+          "accuracy": 0.803,
+          "mean_confidence": 0.7579,
+          "gap_conf_minus_acc": -0.0451
+        },
+        {
+          "range": "[0.8,0.9]",
+          "count": 95,
+          "accuracy": 0.9579,
+          "mean_confidence": 0.86,
+          "gap_conf_minus_acc": -0.0979
+        },
+        {
+          "range": "[0.9,1.0]",
+          "count": 480,
+          "accuracy": 0.9875,
+          "mean_confidence": 0.9581,
+          "gap_conf_minus_acc": -0.0294
+        }
+      ],
+      "per_true_class": {
+        "bacterial_leaf_blight": {
+          "support": 75,
+          "correct": 56,
+          "errors": 19,
+          "recall": 0.74667,
+          "predicted_distribution": {
+            "bacterial_leaf_blight": 56,
+            "blast": 1,
+            "brown_spot": 5,
+            "normal": 13
+          },
+          "mean_predicted_prob_vector": {
+            "bacterial_leaf_blight": 0.68456,
+            "blast": 0.07603,
+            "brown_spot": 0.10082,
+            "normal": 0.1386
+          },
+          "mean_confidence_all": 0.8165,
+          "mean_confidence_correct": 0.88721,
+          "mean_confidence_errors": 0.60808,
+          "high_conf_errors_ge_0_80": 2
+        },
+        "blast": {
+          "support": 267,
+          "correct": 244,
+          "errors": 23,
+          "recall": 0.91386,
+          "predicted_distribution": {
+            "bacterial_leaf_blight": 3,
+            "blast": 244,
+            "brown_spot": 5,
+            "normal": 15
+          },
+          "mean_predicted_prob_vector": {
+            "bacterial_leaf_blight": 0.04254,
+            "blast": 0.81331,
+            "brown_spot": 0.07858,
+            "normal": 0.06558
+          },
+          "mean_confidence_all": 0.86064,
+          "mean_confidence_correct": 0.87987,
+          "mean_confidence_errors": 0.65657,
+          "high_conf_errors_ge_0_80": 6
+        },
+        "brown_spot": {
+          "support": 143,
+          "correct": 121,
+          "errors": 22,
+          "recall": 0.84615,
+          "predicted_distribution": {
+            "bacterial_leaf_blight": 2,
+            "blast": 16,
+            "brown_spot": 121,
+            "normal": 4
+          },
+          "mean_predicted_prob_vector": {
+            "bacterial_leaf_blight": 0.06533,
+            "blast": 0.09616,
+            "brown_spot": 0.79189,
+            "normal": 0.04661
+          },
+          "mean_confidence_all": 0.8613,
+          "mean_confidence_correct": 0.90481,
+          "mean_confidence_errors": 0.62195,
+          "high_conf_errors_ge_0_80": 1
+        },
+        "normal": {
+          "support": 263,
+          "correct": 260,
+          "errors": 3,
+          "recall": 0.98859,
+          "predicted_distribution": {
+            "bacterial_leaf_blight": 0,
+            "blast": 2,
+            "brown_spot": 1,
+            "normal": 260
+          },
+          "mean_predicted_prob_vector": {
+            "bacterial_leaf_blight": 0.04196,
+            "blast": 0.02417,
+            "brown_spot": 0.03419,
+            "normal": 0.89967
+          },
+          "mean_confidence_all": 0.90476,
+          "mean_confidence_correct": 0.90736,
+          "mean_confidence_errors": 0.67889,
+          "high_conf_errors_ge_0_80": 1
+        }
+      },
+      "top_confusion_pairs": [
+        {
+          "true_class": "brown_spot",
+          "predicted_class": "blast",
+          "count": 16,
+          "rate_of_true_class": 0.11189,
+          "mean_assigned_prob": 0.64016,
+          "max_assigned_prob": 0.81976
+        },
+        {
+          "true_class": "blast",
+          "predicted_class": "normal",
+          "count": 15,
+          "rate_of_true_class": 0.05618,
+          "mean_assigned_prob": 0.61261,
+          "max_assigned_prob": 0.91461
+        },
+        {
+          "true_class": "bacterial_leaf_blight",
+          "predicted_class": "normal",
+          "count": 13,
+          "rate_of_true_class": 0.17333,
+          "mean_assigned_prob": 0.5996,
+          "max_assigned_prob": 0.84891
+        },
+        {
+          "true_class": "bacterial_leaf_blight",
+          "predicted_class": "brown_spot",
+          "count": 5,
+          "rate_of_true_class": 0.06667,
+          "mean_assigned_prob": 0.64927,
+          "max_assigned_prob": 0.84563
+        },
+        {
+          "true_class": "blast",
+          "predicted_class": "brown_spot",
+          "count": 5,
+          "rate_of_true_class": 0.01873,
+          "mean_assigned_prob": 0.92772,
+          "max_assigned_prob": 0.98044
+        },
+        {
+          "true_class": "brown_spot",
+          "predicted_class": "normal",
+          "count": 4,
+          "rate_of_true_class": 0.02797,
+          "mean_assigned_prob": 0.57605,
+          "max_assigned_prob": 0.66892
+        },
+        {
+          "true_class": "blast",
+          "predicted_class": "bacterial_leaf_blight",
+          "count": 3,
+          "rate_of_true_class": 0.01124,
+          "mean_assigned_prob": 0.42445,
+          "max_assigned_prob": 0.46924
+        },
+        {
+          "true_class": "brown_spot",
+          "predicted_class": "bacterial_leaf_blight",
+          "count": 2,
+          "rate_of_true_class": 0.01399,
+          "mean_assigned_prob": 0.56805,
+          "max_assigned_prob": 0.65804
+        },
+        {
+          "true_class": "normal",
+          "predicted_class": "blast",
+          "count": 2,
+          "rate_of_true_class": 0.0076,
+          "mean_assigned_prob": 0.72796,
+          "max_assigned_prob": 0.90136
+        },
+        {
+          "true_class": "bacterial_leaf_blight",
+          "predicted_class": "blast",
+          "count": 1,
+          "rate_of_true_class": 0.01333,
+          "mean_assigned_prob": 0.51239,
+          "max_assigned_prob": 0.51239
+        },
+        {
+          "true_class": "normal",
+          "predicted_class": "brown_spot",
+          "count": 1,
+          "rate_of_true_class": 0.0038,
+          "mean_assigned_prob": 0.58075,
+          "max_assigned_prob": 0.58075
+        }
+      ]
+    },
+    "track_a_sethy_odisha_683": {
+      "n": 683,
+      "accuracy": 0.29136,
+      "nll": 1.52456,
+      "multiclass_brier": 0.8935,
+      "ece_10bin": 0.3553,
+      "mean_confidence_all": 0.63741,
+      "mean_confidence_correct": 0.59203,
+      "mean_confidence_errors": 0.65606,
+      "mean_margin_all": 0.40305,
+      "high_conf_errors_ge_0_75": 146,
+      "high_conf_errors_ge_0_90": 24,
+      "predicted_class_totals": {
+        "bacterial_leaf_blight": 2,
+        "blast": 382,
+        "brown_spot": 276,
+        "normal": 23
+      },
+      "confidence_bins": [
+        {
+          "range": "[0.2,0.3]",
+          "count": 1,
+          "accuracy": 0.0,
+          "mean_confidence": 0.2995,
+          "gap_conf_minus_acc": 0.2995
+        },
+        {
+          "range": "[0.3,0.4]",
+          "count": 35,
+          "accuracy": 0.4571,
+          "mean_confidence": 0.3669,
+          "gap_conf_minus_acc": -0.0903
+        },
+        {
+          "range": "[0.4,0.5]",
+          "count": 118,
+          "accuracy": 0.3729,
+          "mean_confidence": 0.4545,
+          "gap_conf_minus_acc": 0.0816
+        },
+        {
+          "range": "[0.5,0.6]",
+          "count": 135,
+          "accuracy": 0.3407,
+          "mean_confidence": 0.5489,
+          "gap_conf_minus_acc": 0.2081
+        },
+        {
+          "range": "[0.6,0.7]",
+          "count": 138,
+          "accuracy": 0.3261,
+          "mean_confidence": 0.6504,
+          "gap_conf_minus_acc": 0.3243
+        },
+        {
+          "range": "[0.7,0.8]",
+          "count": 141,
+          "accuracy": 0.1844,
+          "mean_confidence": 0.7456,
+          "gap_conf_minus_acc": 0.5612
+        },
+        {
+          "range": "[0.8,0.9]",
+          "count": 89,
+          "accuracy": 0.2247,
+          "mean_confidence": 0.8488,
+          "gap_conf_minus_acc": 0.6241
+        },
+        {
+          "range": "[0.9,1.0]",
+          "count": 26,
+          "accuracy": 0.0769,
+          "mean_confidence": 0.9256,
+          "gap_conf_minus_acc": 0.8486
+        }
+      ],
+      "per_true_class": {
+        "bacterial_leaf_blight": {
+          "support": 96,
+          "correct": 1,
+          "errors": 95,
+          "recall": 0.01042,
+          "predicted_distribution": {
+            "bacterial_leaf_blight": 1,
+            "blast": 26,
+            "brown_spot": 60,
+            "normal": 9
+          },
+          "mean_predicted_prob_vector": {
+            "bacterial_leaf_blight": 0.09913,
+            "blast": 0.2373,
+            "brown_spot": 0.51255,
+            "normal": 0.15102
+          },
+          "mean_confidence_all": 0.65724,
+          "mean_confidence_correct": 0.65063,
+          "mean_confidence_errors": 0.65731,
+          "high_conf_errors_ge_0_80": 26
+        },
+        "blast": {
+          "support": 185,
+          "correct": 80,
+          "errors": 105,
+          "recall": 0.43243,
+          "predicted_distribution": {
+            "bacterial_leaf_blight": 1,
+            "blast": 80,
+            "brown_spot": 98,
+            "normal": 6
+          },
+          "mean_predicted_prob_vector": {
+            "bacterial_leaf_blight": 0.06231,
+            "blast": 0.38035,
+            "brown_spot": 0.45718,
+            "normal": 0.10016
+          },
+          "mean_confidence_all": 0.62966,
+          "mean_confidence_correct": 0.62349,
+          "mean_confidence_errors": 0.63435,
+          "high_conf_errors_ge_0_80": 19
+        },
+        "brown_spot": {
+          "support": 402,
+          "correct": 118,
+          "errors": 284,
+          "recall": 0.29353,
+          "predicted_distribution": {
+            "bacterial_leaf_blight": 0,
+            "blast": 276,
+            "brown_spot": 118,
+            "normal": 8
+          },
+          "mean_predicted_prob_vector": {
+            "bacterial_leaf_blight": 0.065,
+            "blast": 0.54154,
+            "brown_spot": 0.3245,
+            "normal": 0.06896
+          },
+          "mean_confidence_all": 0.63624,
+          "mean_confidence_correct": 0.5702,
+          "mean_confidence_errors": 0.66368,
+          "high_conf_errors_ge_0_80": 48
+        }
+      },
+      "top_confusion_pairs": [
+        {
+          "true_class": "brown_spot",
+          "predicted_class": "blast",
+          "count": 276,
+          "rate_of_true_class": 0.68657,
+          "mean_assigned_prob": 0.66965,
+          "max_assigned_prob": 0.92017
+        },
+        {
+          "true_class": "blast",
+          "predicted_class": "brown_spot",
+          "count": 98,
+          "rate_of_true_class": 0.52973,
+          "mean_assigned_prob": 0.64857,
+          "max_assigned_prob": 0.92838
+        },
+        {
+          "true_class": "bacterial_leaf_blight",
+          "predicted_class": "brown_spot",
+          "count": 60,
+          "rate_of_true_class": 0.625,
+          "mean_assigned_prob": 0.69842,
+          "max_assigned_prob": 0.98115
+        },
+        {
+          "true_class": "bacterial_leaf_blight",
+          "predicted_class": "blast",
+          "count": 26,
+          "rate_of_true_class": 0.27083,
+          "mean_assigned_prob": 0.57219,
+          "max_assigned_prob": 0.88114
+        },
+        {
+          "true_class": "bacterial_leaf_blight",
+          "predicted_class": "normal",
+          "count": 9,
+          "rate_of_true_class": 0.09375,
+          "mean_assigned_prob": 0.62912,
+          "max_assigned_prob": 0.94327
+        },
+        {
+          "true_class": "brown_spot",
+          "predicted_class": "normal",
+          "count": 8,
+          "rate_of_true_class": 0.0199,
+          "mean_assigned_prob": 0.45769,
+          "max_assigned_prob": 0.75792
+        },
+        {
+          "true_class": "blast",
+          "predicted_class": "normal",
+          "count": 6,
+          "rate_of_true_class": 0.03243,
+          "mean_assigned_prob": 0.44828,
+          "max_assigned_prob": 0.5319
+        },
+        {
+          "true_class": "blast",
+          "predicted_class": "bacterial_leaf_blight",
+          "count": 1,
+          "rate_of_true_class": 0.00541,
+          "mean_assigned_prob": 0.35745,
+          "max_assigned_prob": 0.35745
+        }
+      ]
+    },
+    "track_b_mendeley6a_bangladesh_118": {
+      "n": 118,
+      "accuracy": 0.51695,
+      "nll": 1.30084,
+      "multiclass_brier": 0.66249,
+      "ece_10bin": 0.18446,
+      "mean_confidence_all": 0.6205,
+      "mean_confidence_correct": 0.64926,
+      "mean_confidence_errors": 0.58973,
+      "mean_margin_all": 0.41349,
+      "high_conf_errors_ge_0_75": 14,
+      "high_conf_errors_ge_0_90": 5,
+      "predicted_class_totals": {
+        "bacterial_leaf_blight": 22,
+        "blast": 25,
+        "brown_spot": 16,
+        "normal": 55
+      },
+      "confidence_bins": [
+        {
+          "range": "[0.2,0.3]",
+          "count": 2,
+          "accuracy": 0.0,
+          "mean_confidence": 0.2753,
+          "gap_conf_minus_acc": 0.2753
+        },
+        {
+          "range": "[0.3,0.4]",
+          "count": 10,
+          "accuracy": 0.2,
+          "mean_confidence": 0.3585,
+          "gap_conf_minus_acc": 0.1585
+        },
+        {
+          "range": "[0.4,0.5]",
+          "count": 27,
+          "accuracy": 0.6296,
+          "mean_confidence": 0.4528,
+          "gap_conf_minus_acc": -0.1768
+        },
+        {
+          "range": "[0.5,0.6]",
+          "count": 19,
+          "accuracy": 0.4211,
+          "mean_confidence": 0.5355,
+          "gap_conf_minus_acc": 0.1144
+        },
+        {
+          "range": "[0.6,0.7]",
+          "count": 21,
+          "accuracy": 0.4762,
+          "mean_confidence": 0.6471,
+          "gap_conf_minus_acc": 0.1709
+        },
+        {
+          "range": "[0.7,0.8]",
+          "count": 12,
+          "accuracy": 0.6667,
+          "mean_confidence": 0.7607,
+          "gap_conf_minus_acc": 0.094
+        },
+        {
+          "range": "[0.8,0.9]",
+          "count": 14,
+          "accuracy": 0.5714,
+          "mean_confidence": 0.8416,
+          "gap_conf_minus_acc": 0.2701
+        },
+        {
+          "range": "[0.9,1.0]",
+          "count": 13,
+          "accuracy": 0.6154,
+          "mean_confidence": 0.9372,
+          "gap_conf_minus_acc": 0.3218
+        }
+      ],
+      "per_true_class": {
+        "blast": {
+          "support": 1,
+          "correct": 0,
+          "errors": 1,
+          "recall": 0.0,
+          "predicted_distribution": {
+            "bacterial_leaf_blight": 1,
+            "blast": 0,
+            "brown_spot": 0,
+            "normal": 0
+          },
+          "mean_predicted_prob_vector": {
+            "bacterial_leaf_blight": 0.90648,
+            "blast": 0.02058,
+            "brown_spot": 0.03703,
+            "normal": 0.03592
+          },
+          "mean_confidence_all": 0.90648,
+          "mean_confidence_correct": null,
+          "mean_confidence_errors": 0.90648,
+          "high_conf_errors_ge_0_80": 1
+        },
+        "brown_spot": {
+          "support": 22,
+          "correct": 7,
+          "errors": 15,
+          "recall": 0.31818,
+          "predicted_distribution": {
+            "bacterial_leaf_blight": 9,
+            "blast": 5,
+            "brown_spot": 7,
+            "normal": 1
+          },
+          "mean_predicted_prob_vector": {
+            "bacterial_leaf_blight": 0.41904,
+            "blast": 0.1915,
+            "brown_spot": 0.29241,
+            "normal": 0.09706
+          },
+          "mean_confidence_all": 0.6745,
+          "mean_confidence_correct": 0.62306,
+          "mean_confidence_errors": 0.69851,
+          "high_conf_errors_ge_0_80": 7
+        },
+        "normal": {
+          "support": 95,
+          "correct": 54,
+          "errors": 41,
+          "recall": 0.56842,
+          "predicted_distribution": {
+            "bacterial_leaf_blight": 12,
+            "blast": 20,
+            "brown_spot": 9,
+            "normal": 54
+          },
+          "mean_predicted_prob_vector": {
+            "bacterial_leaf_blight": 0.17258,
+            "blast": 0.20191,
+            "brown_spot": 0.17449,
+            "normal": 0.45102
+          },
+          "mean_confidence_all": 0.60499,
+          "mean_confidence_correct": 0.65266,
+          "mean_confidence_errors": 0.54221,
+          "high_conf_errors_ge_0_80": 3
+        }
+      },
+      "top_confusion_pairs": [
+        {
+          "true_class": "normal",
+          "predicted_class": "blast",
+          "count": 20,
+          "rate_of_true_class": 0.21053,
+          "mean_assigned_prob": 0.56068,
+          "max_assigned_prob": 0.84594
+        },
+        {
+          "true_class": "normal",
+          "predicted_class": "bacterial_leaf_blight",
+          "count": 12,
+          "rate_of_true_class": 0.12632,
+          "mean_assigned_prob": 0.50496,
+          "max_assigned_prob": 0.76203
+        },
+        {
+          "true_class": "brown_spot",
+          "predicted_class": "bacterial_leaf_blight",
+          "count": 9,
+          "rate_of_true_class": 0.40909,
+          "mean_assigned_prob": 0.82953,
+          "max_assigned_prob": 0.98115
+        },
+        {
+          "true_class": "normal",
+          "predicted_class": "brown_spot",
+          "count": 9,
+          "rate_of_true_class": 0.09474,
+          "mean_assigned_prob": 0.55082,
+          "max_assigned_prob": 0.83905
+        },
+        {
+          "true_class": "brown_spot",
+          "predicted_class": "blast",
+          "count": 5,
+          "rate_of_true_class": 0.22727,
+          "mean_assigned_prob": 0.54926,
+          "max_assigned_prob": 0.82699
+        },
+        {
+          "true_class": "blast",
+          "predicted_class": "bacterial_leaf_blight",
+          "count": 1,
+          "rate_of_true_class": 1.0,
+          "mean_assigned_prob": 0.90648,
+          "max_assigned_prob": 0.90648
+        },
+        {
+          "true_class": "brown_spot",
+          "predicted_class": "normal",
+          "count": 1,
+          "rate_of_true_class": 0.04545,
+          "mean_assigned_prob": 0.26556,
+          "max_assigned_prob": 0.26556
+        }
+      ]
+    }
+  },
+  "subgroup_audits": {
+    "pd_val_by_variety": {
+      "ADT45": {
+        "count": 518,
+        "correct": 464,
+        "accuracy": 0.89575
+      },
+      "KarnatakaPonni": {
+        "count": 90,
+        "correct": 90,
+        "accuracy": 1.0
+      },
+      "Ponni": {
+        "count": 65,
+        "correct": 52,
+        "accuracy": 0.8
+      },
+      "AndraPonni": {
+        "count": 59,
+        "correct": 59,
+        "accuracy": 1.0
+      },
+      "Zonal": {
+        "count": 11,
+        "correct": 11,
+        "accuracy": 1.0
+      },
+      "RR": {
+        "count": 4,
+        "correct": 4,
+        "accuracy": 1.0
+      },
+      "Onthanel": {
+        "count": 1,
+        "correct": 1,
+        "accuracy": 1.0
+      }
+    },
+    "track_a_by_series": {
+      "BACTERAILBLIGHT_3": {
+        "true_class": "bacterial_leaf_blight",
+        "count": 78,
+        "correct": 1,
+        "accuracy": 0.0128,
+        "pred_distribution": {
+          "blast": 24,
+          "normal": 9,
+          "brown_spot": 44,
+          "bacterial_leaf_blight": 1
+        }
+      },
+      "BACTERAILBLIGHT_4": {
+        "true_class": "bacterial_leaf_blight",
+        "count": 18,
+        "correct": 0,
+        "accuracy": 0.0,
+        "pred_distribution": {
+          "brown_spot": 16,
+          "blast": 2
+        }
+      },
+      "BLAST_1": {
+        "true_class": "blast",
+        "count": 80,
+        "correct": 26,
+        "accuracy": 0.325,
+        "pred_distribution": {
+          "brown_spot": 48,
+          "blast": 26,
+          "normal": 5,
+          "bacterial_leaf_blight": 1
+        }
+      },
+      "BLAST_2": {
+        "true_class": "blast",
+        "count": 12,
+        "correct": 11,
+        "accuracy": 0.9167,
+        "pred_distribution": {
+          "blast": 11,
+          "brown_spot": 1
+        }
+      },
+      "BLAST_3": {
+        "true_class": "blast",
+        "count": 13,
+        "correct": 4,
+        "accuracy": 0.3077,
+        "pred_distribution": {
+          "brown_spot": 9,
+          "blast": 4
+        }
+      },
+      "BLAST_4": {
+        "true_class": "blast",
+        "count": 12,
+        "correct": 11,
+        "accuracy": 0.9167,
+        "pred_distribution": {
+          "brown_spot": 1,
+          "blast": 11
+        }
+      },
+      "BLAST_8": {
+        "true_class": "blast",
+        "count": 56,
+        "correct": 23,
+        "accuracy": 0.4107,
+        "pred_distribution": {
+          "brown_spot": 32,
+          "blast": 23,
+          "normal": 1
+        }
+      },
+      "BLAST_9": {
+        "true_class": "blast",
+        "count": 12,
+        "correct": 5,
+        "accuracy": 0.4167,
+        "pred_distribution": {
+          "brown_spot": 7,
+          "blast": 5
+        }
+      },
+      "BROWNSPOT": {
+        "true_class": "brown_spot",
+        "count": 45,
+        "correct": 15,
+        "accuracy": 0.3333,
+        "pred_distribution": {
+          "blast": 30,
+          "brown_spot": 15
+        }
+      },
+      "BROWNSPOT_1": {
+        "true_class": "brown_spot",
+        "count": 117,
+        "correct": 41,
+        "accuracy": 0.3504,
+        "pred_distribution": {
+          "normal": 6,
+          "blast": 70,
+          "brown_spot": 41
+        }
+      },
+      "BROWNSPOT_2": {
+        "true_class": "brown_spot",
+        "count": 47,
+        "correct": 7,
+        "accuracy": 0.1489,
+        "pred_distribution": {
+          "blast": 40,
+          "brown_spot": 7
+        }
+      },
+      "BROWNSPOT_3": {
+        "true_class": "brown_spot",
+        "count": 48,
+        "correct": 6,
+        "accuracy": 0.125,
+        "pred_distribution": {
+          "blast": 42,
+          "brown_spot": 6
+        }
+      },
+      "BROWNSPOT_6": {
+        "true_class": "brown_spot",
+        "count": 95,
+        "correct": 35,
+        "accuracy": 0.3684,
+        "pred_distribution": {
+          "blast": 58,
+          "brown_spot": 35,
+          "normal": 2
+        }
+      },
+      "BROWNSPOT_7": {
+        "true_class": "brown_spot",
+        "count": 50,
+        "correct": 14,
+        "accuracy": 0.28,
+        "pred_distribution": {
+          "blast": 36,
+          "brown_spot": 14
+        }
+      }
+    },
+    "track_a_by_format_mode": {
+      "JPEG_RGB": {
+        "count": 623,
+        "correct": 182,
+        "accuracy": 0.2921
+      },
+      "PNG_RGB": {
+        "count": 48,
+        "correct": 17,
+        "accuracy": 0.3542
+      },
+      "PNG_RGBA": {
+        "count": 12,
+        "correct": 0,
+        "accuracy": 0.0
+      }
+    },
+    "track_b_by_provenance_region": {
+      "Co_Campaign_Smartphone_EXIF_No_GPS: Xiaomi M2101K7AG (); GPS coordinates absent in EXIF (Oct 2023 campaign window)": {
+        "count": 4,
+        "correct": 1,
+        "accuracy": 0.25,
+        "pred_distribution": {
+          "brown_spot": 2,
+          "normal": 1,
+          "blast": 1
+        },
+        "healthy_count": 4,
+        "healthy_specificity": 0.25
+      },
+      "Co_Campaign_Smartphone_EXIF_No_GPS: Xiaomi M2101K7AG (2023:10:02 17:04:32); GPS coordinates absent in EXIF (Oct 2023 campaign window)": {
+        "count": 1,
+        "correct": 0,
+        "accuracy": 0.0,
+        "pred_distribution": {
+          "bacterial_leaf_blight": 1
+        },
+        "healthy_count": 1,
+        "healthy_specificity": 0.0
+      },
+      "Co_Campaign_Smartphone_EXIF_No_GPS: Xiaomi M2101K7AG (2023:10:02 17:04:44); GPS coordinates absent in EXIF (Oct 2023 campaign window)": {
+        "count": 1,
+        "correct": 1,
+        "accuracy": 1.0,
+        "pred_distribution": {
+          "normal": 1
+        },
+        "healthy_count": 1,
+        "healthy_specificity": 1.0
+      },
+      "Co_Campaign_Smartphone_EXIF_No_GPS: Xiaomi M2101K7AG (2023:10:02 17:05:15); GPS coordinates absent in EXIF (Oct 2023 campaign window)": {
+        "count": 1,
+        "correct": 0,
+        "accuracy": 0.0,
+        "pred_distribution": {
+          "brown_spot": 1
+        },
+        "healthy_count": 1,
+        "healthy_specificity": 0.0
+      },
+      "Co_Campaign_Smartphone_EXIF_No_GPS: Xiaomi M2101K7AG (2023:10:02 17:05:21); GPS coordinates absent in EXIF (Oct 2023 campaign window)": {
+        "count": 1,
+        "correct": 1,
+        "accuracy": 1.0,
+        "pred_distribution": {
+          "normal": 1
+        },
+        "healthy_count": 1,
+        "healthy_specificity": 1.0
+      },
+      "Co_Campaign_Smartphone_EXIF_No_GPS: Xiaomi M2101K7AG (2023:10:02 17:05:26); GPS coordinates absent in EXIF (Oct 2023 campaign window)": {
+        "count": 1,
+        "correct": 1,
+        "accuracy": 1.0,
+        "pred_distribution": {
+          "normal": 1
+        },
+        "healthy_count": 1,
+        "healthy_specificity": 1.0
+      },
+      "Co_Campaign_Smartphone_EXIF_No_GPS: Xiaomi M2101K7AG (2023:10:02 17:06:59); GPS coordinates absent in EXIF (Oct 2023 campaign window)": {
+        "count": 1,
+        "correct": 0,
+        "accuracy": 0.0,
+        "pred_distribution": {
+          "brown_spot": 1
+        },
+        "healthy_count": 1,
+        "healthy_specificity": 0.0
+      },
+      "Co_Campaign_Smartphone_EXIF_No_GPS: Xiaomi M2101K7AG (2023:10:02 17:07:08); GPS coordinates absent in EXIF (Oct 2023 campaign window)": {
+        "count": 1,
+        "correct": 1,
+        "accuracy": 1.0,
+        "pred_distribution": {
+          "normal": 1
+        },
+        "healthy_count": 1,
+        "healthy_specificity": 1.0
+      },
+      "Co_Campaign_Smartphone_EXIF_No_GPS: Xiaomi M2101K7AG (2023:10:02 17:07:47); GPS coordinates absent in EXIF (Oct 2023 campaign window)": {
+        "count": 1,
+        "correct": 0,
+        "accuracy": 0.0,
+        "pred_distribution": {
+          "blast": 1
+        },
+        "healthy_count": 1,
+        "healthy_specificity": 0.0
+      },
+      "Co_Campaign_Smartphone_EXIF_No_GPS: Xiaomi M2101K7AG (2023:10:02 17:08:23); GPS coordinates absent in EXIF (Oct 2023 campaign window)": {
+        "count": 1,
+        "correct": 0,
+        "accuracy": 0.0,
+        "pred_distribution": {
+          "bacterial_leaf_blight": 1
+        },
+        "healthy_count": 1,
+        "healthy_specificity": 0.0
+      },
+      "Co_Campaign_Smartphone_EXIF_No_GPS: Xiaomi M2101K7AG (2023:10:02 17:12:55); GPS coordinates absent in EXIF (Oct 2023 campaign window)": {
+        "count": 1,
+        "correct": 0,
+        "accuracy": 0.0,
+        "pred_distribution": {
+          "bacterial_leaf_blight": 1
+        },
+        "healthy_count": 1,
+        "healthy_specificity": 0.0
+      },
+      "Co_Campaign_Smartphone_EXIF_No_GPS: Xiaomi M2101K7AG (2023:10:02 17:12:57); GPS coordinates absent in EXIF (Oct 2023 campaign window)": {
+        "count": 1,
+        "correct": 1,
+        "accuracy": 1.0,
+        "pred_distribution": {
+          "normal": 1
+        },
+        "healthy_count": 1,
+        "healthy_specificity": 1.0
+      },
+      "Co_Campaign_Smartphone_EXIF_No_GPS: Xiaomi M2101K7AG (2023:10:02 17:13:12); GPS coordinates absent in EXIF (Oct 2023 campaign window)": {
+        "count": 1,
+        "correct": 0,
+        "accuracy": 0.0,
+        "pred_distribution": {
+          "bacterial_leaf_blight": 1
+        },
+        "healthy_count": 1,
+        "healthy_specificity": 0.0
+      },
+      "Co_Campaign_Smartphone_EXIF_No_GPS: Xiaomi M2101K7AG (2023:10:02 17:13:15); GPS coordinates absent in EXIF (Oct 2023 campaign window)": {
+        "count": 1,
+        "correct": 0,
+        "accuracy": 0.0,
+        "pred_distribution": {
+          "bacterial_leaf_blight": 1
+        },
+        "healthy_count": 1,
+        "healthy_specificity": 0.0
+      },
+      "Co_Campaign_Smartphone_EXIF_No_GPS: Xiaomi M2101K7AG (2023:10:02 17:13:27); GPS coordinates absent in EXIF (Oct 2023 campaign window)": {
+        "count": 1,
+        "correct": 0,
+        "accuracy": 0.0,
+        "pred_distribution": {
+          "blast": 1
+        },
+        "healthy_count": 1,
+        "healthy_specificity": 0.0
+      },
+      "Co_Campaign_Smartphone_EXIF_No_GPS: Xiaomi M2101K7AG (2023:10:02 17:13:29); GPS coordinates absent in EXIF (Oct 2023 campaign window)": {
+        "count": 1,
+        "correct": 1,
+        "accuracy": 1.0,
+        "pred_distribution": {
+          "normal": 1
+        },
+        "healthy_count": 1,
+        "healthy_specificity": 1.0
+      },
+      "Co_Campaign_Smartphone_EXIF_No_GPS: Xiaomi M2101K7AG (2023:10:02 17:13:34); GPS coordinates absent in EXIF (Oct 2023 campaign window)": {
+        "count": 1,
+        "correct": 0,
+        "accuracy": 0.0,
+        "pred_distribution": {
+          "bacterial_leaf_blight": 1
+        },
+        "healthy_count": 1,
+        "healthy_specificity": 0.0
+      },
+      "Co_Campaign_Smartphone_EXIF_No_GPS: Xiaomi M2101K7AG (2023:10:02 17:13:40); GPS coordinates absent in EXIF (Oct 2023 campaign window)": {
+        "count": 1,
+        "correct": 0,
+        "accuracy": 0.0,
+        "pred_distribution": {
+          "bacterial_leaf_blight": 1
+        },
+        "healthy_count": 1,
+        "healthy_specificity": 0.0
+      },
+      "Co_Campaign_Smartphone_EXIF_No_GPS: Xiaomi M2101K7AG (2023:10:02 17:17:32); GPS coordinates absent in EXIF (Oct 2023 campaign window)": {
+        "count": 1,
+        "correct": 1,
+        "accuracy": 1.0,
+        "pred_distribution": {
+          "normal": 1
+        },
+        "healthy_count": 1,
+        "healthy_specificity": 1.0
+      },
+      "Co_Campaign_Smartphone_EXIF_No_GPS: Xiaomi M2101K7AG (2023:10:02 17:17:34); GPS coordinates absent in EXIF (Oct 2023 campaign window)": {
+        "count": 1,
+        "correct": 1,
+        "accuracy": 1.0,
+        "pred_distribution": {
+          "normal": 1
+        },
+        "healthy_count": 1,
+        "healthy_specificity": 1.0
+      },
+      "Co_Campaign_Smartphone_EXIF_No_GPS: Xiaomi M2101K7AG (2023:10:02 17:17:39); GPS coordinates absent in EXIF (Oct 2023 campaign window)": {
+        "count": 1,
+        "correct": 1,
+        "accuracy": 1.0,
+        "pred_distribution": {
+          "normal": 1
+        },
+        "healthy_count": 1,
+        "healthy_specificity": 1.0
+      },
+      "Co_Campaign_Smartphone_EXIF_No_GPS: Xiaomi M2101K7AG (2023:10:02 17:17:49); GPS coordinates absent in EXIF (Oct 2023 campaign window)": {
+        "count": 1,
+        "correct": 0,
+        "accuracy": 0.0,
+        "pred_distribution": {
+          "brown_spot": 1
+        },
+        "healthy_count": 1,
+        "healthy_specificity": 0.0
+      },
+      "Co_Campaign_Smartphone_EXIF_No_GPS: Xiaomi M2101K7AG (2023:10:02 17:17:50); GPS coordinates absent in EXIF (Oct 2023 campaign window)": {
+        "count": 1,
+        "correct": 0,
+        "accuracy": 0.0,
+        "pred_distribution": {
+          "brown_spot": 1
+        },
+        "healthy_count": 1,
+        "healthy_specificity": 0.0
+      },
+      "Co_Campaign_Smartphone_EXIF_No_GPS: Xiaomi M2101K7AG (2023:10:02 17:17:59); GPS coordinates absent in EXIF (Oct 2023 campaign window)": {
+        "count": 1,
+        "correct": 0,
+        "accuracy": 0.0,
+        "pred_distribution": {
+          "blast": 1
+        },
+        "healthy_count": 1,
+        "healthy_specificity": 0.0
+      },
+      "Co_Campaign_Smartphone_EXIF_No_GPS: Xiaomi M2101K7AG (2023:10:02 17:18:27); GPS coordinates absent in EXIF (Oct 2023 campaign window)": {
+        "count": 1,
+        "correct": 1,
+        "accuracy": 1.0,
+        "pred_distribution": {
+          "normal": 1
+        },
+        "healthy_count": 1,
+        "healthy_specificity": 1.0
+      },
+      "Co_Campaign_Smartphone_EXIF_No_GPS: Xiaomi M2101K7AG (2023:10:02 17:18:32); GPS coordinates absent in EXIF (Oct 2023 campaign window)": {
+        "count": 1,
+        "correct": 0,
+        "accuracy": 0.0,
+        "pred_distribution": {
+          "brown_spot": 1
+        },
+        "healthy_count": 1,
+        "healthy_specificity": 0.0
+      },
+      "Co_Campaign_Smartphone_EXIF_No_GPS: Xiaomi M2101K7AG (2023:10:02 17:18:39); GPS coordinates absent in EXIF (Oct 2023 campaign window)": {
+        "count": 1,
+        "correct": 1,
+        "accuracy": 1.0,
+        "pred_distribution": {
+          "normal": 1
+        },
+        "healthy_count": 1,
+        "healthy_specificity": 1.0
+      },
+      "Co_Campaign_Smartphone_EXIF_No_GPS: Xiaomi M2101K7AG (2023:10:02 17:18:42); GPS coordinates absent in EXIF (Oct 2023 campaign window)": {
+        "count": 1,
+        "correct": 1,
+        "accuracy": 1.0,
+        "pred_distribution": {
+          "normal": 1
+        },
+        "healthy_count": 1,
+        "healthy_specificity": 1.0
+      },
+      "Co_Campaign_Smartphone_EXIF_No_GPS: Xiaomi M2101K7AG (2023:10:02 17:18:48); GPS coordinates absent in EXIF (Oct 2023 campaign window)": {
+        "count": 1,
+        "correct": 1,
+        "accuracy": 1.0,
+        "pred_distribution": {
+          "normal": 1
+        },
+        "healthy_count": 1,
+        "healthy_specificity": 1.0
+      },
+      "Co_Campaign_Smartphone_EXIF_No_GPS: Xiaomi M2101K7AG (2023:10:02 17:18:51); GPS coordinates absent in EXIF (Oct 2023 campaign window)": {
+        "count": 1,
+        "correct": 1,
+        "accuracy": 1.0,
+        "pred_distribution": {
+          "normal": 1
+        },
+        "healthy_count": 1,
+        "healthy_specificity": 1.0
+      },
+      "Co_Campaign_Smartphone_EXIF_No_GPS: Xiaomi M2101K7AG (2023:10:02 17:18:58); GPS coordinates absent in EXIF (Oct 2023 campaign window)": {
+        "count": 1,
+        "correct": 1,
+        "accuracy": 1.0,
+        "pred_distribution": {
+          "normal": 1
+        },
+        "healthy_count": 1,
+        "healthy_specificity": 1.0
+      },
+      "Co_Campaign_Smartphone_EXIF_No_GPS: Xiaomi M2101K7AG (2023:10:02 17:19:13); GPS coordinates absent in EXIF (Oct 2023 campaign window)": {
+        "count": 1,
+        "correct": 0,
+        "accuracy": 0.0,
+        "pred_distribution": {
+          "blast": 1
+        },
+        "healthy_count": 1,
+        "healthy_specificity": 0.0
+      },
+      "Co_Campaign_Smartphone_EXIF_No_GPS: Xiaomi M2101K7AG (2023:10:02 17:21:11); GPS coordinates absent in EXIF (Oct 2023 campaign window)": {
+        "count": 1,
+        "correct": 0,
+        "accuracy": 0.0,
+        "pred_distribution": {
+          "blast": 1
+        },
+        "healthy_count": 1,
+        "healthy_specificity": 0.0
+      },
+      "Co_Campaign_Smartphone_EXIF_No_GPS: Xiaomi M2101K7AG (2023:10:02 17:21:21); GPS coordinates absent in EXIF (Oct 2023 campaign window)": {
+        "count": 1,
+        "correct": 0,
+        "accuracy": 0.0,
+        "pred_distribution": {
+          "bacterial_leaf_blight": 1
+        },
+        "healthy_count": 1,
+        "healthy_specificity": 0.0
+      },
+      "Co_Campaign_Smartphone_EXIF_No_GPS: Xiaomi M2101K7AG (2023:10:02 17:22:11); GPS coordinates absent in EXIF (Oct 2023 campaign window)": {
+        "count": 1,
+        "correct": 1,
+        "accuracy": 1.0,
+        "pred_distribution": {
+          "normal": 1
+        },
+        "healthy_count": 1,
+        "healthy_specificity": 1.0
+      },
+      "Co_Campaign_Smartphone_EXIF_No_GPS: Xiaomi M2101K7AG (2023:10:02 17:22:28); GPS coordinates absent in EXIF (Oct 2023 campaign window)": {
+        "count": 1,
+        "correct": 0,
+        "accuracy": 0.0,
+        "pred_distribution": {
+          "bacterial_leaf_blight": 1
+        },
+        "healthy_count": 1,
+        "healthy_specificity": 0.0
+      },
+      "Co_Campaign_Smartphone_EXIF_No_GPS: Xiaomi M2101K7AG (2023:10:02 17:22:53); GPS coordinates absent in EXIF (Oct 2023 campaign window)": {
+        "count": 1,
+        "correct": 0,
+        "accuracy": 0.0,
+        "pred_distribution": {
+          "bacterial_leaf_blight": 1
+        },
+        "healthy_count": 1,
+        "healthy_specificity": 0.0
+      },
+      "Co_Campaign_Smartphone_EXIF_No_GPS: Xiaomi M2101K7AG (2023:10:02 17:22:56); GPS coordinates absent in EXIF (Oct 2023 campaign window)": {
+        "count": 1,
+        "correct": 0,
+        "accuracy": 0.0,
+        "pred_distribution": {
+          "bacterial_leaf_blight": 1
+        },
+        "healthy_count": 1,
+        "healthy_specificity": 0.0
+      },
+      "Co_Campaign_Smartphone_EXIF_No_GPS: Xiaomi M2101K7AG (2023:10:02 17:23:03); GPS coordinates absent in EXIF (Oct 2023 campaign window)": {
+        "count": 1,
+        "correct": 0,
+        "accuracy": 0.0,
+        "pred_distribution": {
+          "bacterial_leaf_blight": 1
+        },
+        "healthy_count": 1,
+        "healthy_specificity": 0.0
+      },
+      "Co_Campaign_Smartphone_EXIF_No_GPS: Xiaomi M2101K7AG (2023:10:02 17:23:18); GPS coordinates absent in EXIF (Oct 2023 campaign window)": {
+        "count": 1,
+        "correct": 0,
+        "accuracy": 0.0,
+        "pred_distribution": {
+          "blast": 1
+        },
+        "healthy_count": 1,
+        "healthy_specificity": 0.0
+      },
+      "Co_Campaign_Smartphone_EXIF_No_GPS: Xiaomi M2101K7AG (2023:10:02 17:25:52); GPS coordinates absent in EXIF (Oct 2023 campaign window)": {
+        "count": 1,
+        "correct": 1,
+        "accuracy": 1.0,
+        "pred_distribution": {
+          "normal": 1
+        },
+        "healthy_count": 1,
+        "healthy_specificity": 1.0
+      },
+      "Co_Campaign_Smartphone_EXIF_No_GPS: Xiaomi M2101K7AG (2023:10:02 17:26:01); GPS coordinates absent in EXIF (Oct 2023 campaign window)": {
+        "count": 1,
+        "correct": 0,
+        "accuracy": 0.0,
+        "pred_distribution": {
+          "blast": 1
+        },
+        "healthy_count": 1,
+        "healthy_specificity": 0.0
+      },
+      "Co_Campaign_Smartphone_EXIF_No_GPS: Xiaomi M2101K7AG (2023:10:02 17:26:05); GPS coordinates absent in EXIF (Oct 2023 campaign window)": {
+        "count": 1,
+        "correct": 0,
+        "accuracy": 0.0,
+        "pred_distribution": {
+          "blast": 1
+        },
+        "healthy_count": 1,
+        "healthy_specificity": 0.0
+      },
+      "Co_Campaign_Smartphone_EXIF_No_GPS: Xiaomi M2101K7AG (2023:10:02 17:26:07); GPS coordinates absent in EXIF (Oct 2023 campaign window)": {
+        "count": 1,
+        "correct": 0,
+        "accuracy": 0.0,
+        "pred_distribution": {
+          "brown_spot": 1
+        },
+        "healthy_count": 1,
+        "healthy_specificity": 0.0
+      },
+      "Co_Campaign_Smartphone_EXIF_No_GPS: Xiaomi M2101K7AG (2023:10:02 17:26:08); GPS coordinates absent in EXIF (Oct 2023 campaign window)": {
+        "count": 1,
+        "correct": 1,
+        "accuracy": 1.0,
+        "pred_distribution": {
+          "normal": 1
+        },
+        "healthy_count": 1,
+        "healthy_specificity": 1.0
+      },
+      "Co_Campaign_Smartphone_EXIF_No_GPS: Xiaomi M2101K7AG (2023:10:02 17:26:20); GPS coordinates absent in EXIF (Oct 2023 campaign window)": {
+        "count": 1,
+        "correct": 0,
+        "accuracy": 0.0,
+        "pred_distribution": {
+          "blast": 1
+        },
+        "healthy_count": 1,
+        "healthy_specificity": 0.0
+      },
+      "Co_Campaign_Smartphone_EXIF_No_GPS: Xiaomi M2101K7AG (2023:10:02 17:26:28); GPS coordinates absent in EXIF (Oct 2023 campaign window)": {
+        "count": 1,
+        "correct": 1,
+        "accuracy": 1.0,
+        "pred_distribution": {
+          "normal": 1
+        },
+        "healthy_count": 1,
+        "healthy_specificity": 1.0
+      },
+      "Co_Campaign_Smartphone_EXIF_No_GPS: Xiaomi M2101K7AG (2023:10:02 17:26:29); GPS coordinates absent in EXIF (Oct 2023 campaign window)": {
+        "count": 1,
+        "correct": 1,
+        "accuracy": 1.0,
+        "pred_distribution": {
+          "normal": 1
+        },
+        "healthy_count": 1,
+        "healthy_specificity": 1.0
+      },
+      "Co_Campaign_Smartphone_EXIF_No_GPS: Xiaomi M2101K7AG (2023:10:02 17:26:35); GPS coordinates absent in EXIF (Oct 2023 campaign window)": {
+        "count": 1,
+        "correct": 1,
+        "accuracy": 1.0,
+        "pred_distribution": {
+          "normal": 1
+        },
+        "healthy_count": 1,
+        "healthy_specificity": 1.0
+      },
+      "Co_Campaign_Smartphone_EXIF_No_GPS: Xiaomi M2101K7AG (2023:10:02 17:26:41); GPS coordinates absent in EXIF (Oct 2023 campaign window)": {
+        "count": 1,
+        "correct": 1,
+        "accuracy": 1.0,
+        "pred_distribution": {
+          "normal": 1
+        },
+        "healthy_count": 1,
+        "healthy_specificity": 1.0
+      },
+      "Co_Campaign_Smartphone_EXIF_No_GPS: Xiaomi M2101K7AG (2023:10:02 17:26:44); GPS coordinates absent in EXIF (Oct 2023 campaign window)": {
+        "count": 1,
+        "correct": 1,
+        "accuracy": 1.0,
+        "pred_distribution": {
+          "normal": 1
+        },
+        "healthy_count": 1,
+        "healthy_specificity": 1.0
+      },
+      "Co_Campaign_Smartphone_EXIF_No_GPS: Xiaomi M2101K7AG (2023:10:02 17:26:46); GPS coordinates absent in EXIF (Oct 2023 campaign window)": {
+        "count": 1,
+        "correct": 0,
+        "accuracy": 0.0,
+        "pred_distribution": {
+          "brown_spot": 1
+        },
+        "healthy_count": 1,
+        "healthy_specificity": 0.0
+      },
+      "Co_Campaign_Smartphone_EXIF_No_GPS: Xiaomi M2101K7AG (2023:10:02 17:26:47); GPS coordinates absent in EXIF (Oct 2023 campaign window)": {
+        "count": 1,
+        "correct": 1,
+        "accuracy": 1.0,
+        "pred_distribution": {
+          "normal": 1
+        },
+        "healthy_count": 1,
+        "healthy_specificity": 1.0
+      },
+      "Co_Campaign_Smartphone_EXIF_No_GPS: Xiaomi M2101K7AG (2023:10:02 17:26:49); GPS coordinates absent in EXIF (Oct 2023 campaign window)": {
+        "count": 1,
+        "correct": 0,
+        "accuracy": 0.0,
+        "pred_distribution": {
+          "blast": 1
+        },
+        "healthy_count": 1,
+        "healthy_specificity": 0.0
+      },
+      "Co_Campaign_Smartphone_EXIF_No_GPS: Xiaomi M2101K7AG (2023:10:02 17:26:51); GPS coordinates absent in EXIF (Oct 2023 campaign window)": {
+        "count": 1,
+        "correct": 0,
+        "accuracy": 0.0,
+        "pred_distribution": {
+          "blast": 1
+        },
+        "healthy_count": 1,
+        "healthy_specificity": 0.0
+      },
+      "Co_Campaign_Smartphone_EXIF_No_GPS: Xiaomi M2101K7AG (2023:10:02 17:26:56); GPS coordinates absent in EXIF (Oct 2023 campaign window)": {
+        "count": 1,
+        "correct": 0,
+        "accuracy": 0.0,
+        "pred_distribution": {
+          "blast": 1
+        },
+        "healthy_count": 1,
+        "healthy_specificity": 0.0
+      },
+      "Co_Campaign_Smartphone_EXIF_No_GPS: Xiaomi M2101K7AG (2023:10:02 17:26:57); GPS coordinates absent in EXIF (Oct 2023 campaign window)": {
+        "count": 1,
+        "correct": 0,
+        "accuracy": 0.0,
+        "pred_distribution": {
+          "blast": 1
+        },
+        "healthy_count": 1,
+        "healthy_specificity": 0.0
+      },
+      "Co_Campaign_Smartphone_EXIF_No_GPS: Xiaomi M2101K7AG (2023:10:02 17:27:05); GPS coordinates absent in EXIF (Oct 2023 campaign window)": {
+        "count": 1,
+        "correct": 0,
+        "accuracy": 0.0,
+        "pred_distribution": {
+          "blast": 1
+        },
+        "healthy_count": 1,
+        "healthy_specificity": 0.0
+      },
+      "Co_Campaign_Smartphone_EXIF_No_GPS: Xiaomi M2101K7AG (2023:10:02 17:30:33); GPS coordinates absent in EXIF (Oct 2023 campaign window)": {
+        "count": 1,
+        "correct": 0,
+        "accuracy": 0.0,
+        "pred_distribution": {
+          "blast": 1
+        },
+        "healthy_count": 1,
+        "healthy_specificity": 0.0
+      },
+      "Co_Campaign_Smartphone_EXIF_No_GPS: Xiaomi M2101K7AG (2023:10:02 17:30:44); GPS coordinates absent in EXIF (Oct 2023 campaign window)": {
+        "count": 1,
+        "correct": 1,
+        "accuracy": 1.0,
+        "pred_distribution": {
+          "normal": 1
+        },
+        "healthy_count": 1,
+        "healthy_specificity": 1.0
+      },
+      "Co_Campaign_Smartphone_EXIF_No_GPS: Xiaomi M2101K7AG (2023:10:02 17:32:18); GPS coordinates absent in EXIF (Oct 2023 campaign window)": {
+        "count": 1,
+        "correct": 1,
+        "accuracy": 1.0,
+        "pred_distribution": {
+          "normal": 1
+        },
+        "healthy_count": 1,
+        "healthy_specificity": 1.0
+      },
+      "Co_Campaign_Smartphone_EXIF_No_GPS: Xiaomi M2101K7AG (2023:10:06 16:30:41); GPS coordinates absent in EXIF (Oct 2023 campaign window)": {
+        "count": 1,
+        "correct": 1,
+        "accuracy": 1.0,
+        "pred_distribution": {
+          "normal": 1
+        },
+        "healthy_count": 1,
+        "healthy_specificity": 1.0
+      },
+      "Co_Campaign_Smartphone_EXIF_No_GPS: Xiaomi M2101K7AG (2023:10:06 16:30:47); GPS coordinates absent in EXIF (Oct 2023 campaign window)": {
+        "count": 1,
+        "correct": 1,
+        "accuracy": 1.0,
+        "pred_distribution": {
+          "normal": 1
+        },
+        "healthy_count": 1,
+        "healthy_specificity": 1.0
+      },
+      "Co_Campaign_Smartphone_EXIF_No_GPS: Xiaomi M2101K7AG (2023:10:06 16:30:50); GPS coordinates absent in EXIF (Oct 2023 campaign window)": {
+        "count": 1,
+        "correct": 1,
+        "accuracy": 1.0,
+        "pred_distribution": {
+          "normal": 1
+        },
+        "healthy_count": 1,
+        "healthy_specificity": 1.0
+      },
+      "Co_Campaign_Smartphone_EXIF_No_GPS: Xiaomi M2101K7AG (2023:10:06 16:30:51); GPS coordinates absent in EXIF (Oct 2023 campaign window)": {
+        "count": 1,
+        "correct": 1,
+        "accuracy": 1.0,
+        "pred_distribution": {
+          "normal": 1
+        },
+        "healthy_count": 1,
+        "healthy_specificity": 1.0
+      },
+      "Co_Campaign_Smartphone_EXIF_No_GPS: Xiaomi M2101K7AG (2023:10:06 16:30:54); GPS coordinates absent in EXIF (Oct 2023 campaign window)": {
+        "count": 1,
+        "correct": 0,
+        "accuracy": 0.0,
+        "pred_distribution": {
+          "blast": 1
+        },
+        "healthy_count": 1,
+        "healthy_specificity": 0.0
+      },
+      "Co_Campaign_Smartphone_EXIF_No_GPS: Xiaomi M2101K7AG (2023:10:06 16:30:56); GPS coordinates absent in EXIF (Oct 2023 campaign window)": {
+        "count": 1,
+        "correct": 0,
+        "accuracy": 0.0,
+        "pred_distribution": {
+          "blast": 1
+        },
+        "healthy_count": 1,
+        "healthy_specificity": 0.0
+      },
+      "Co_Campaign_Smartphone_EXIF_No_GPS: Xiaomi M2101K7AG (2023:10:06 16:31:09); GPS coordinates absent in EXIF (Oct 2023 campaign window)": {
+        "count": 1,
+        "correct": 1,
+        "accuracy": 1.0,
+        "pred_distribution": {
+          "normal": 1
+        },
+        "healthy_count": 1,
+        "healthy_specificity": 1.0
+      },
+      "Co_Campaign_Smartphone_EXIF_No_GPS: Xiaomi M2101K7AG (2023:10:06 16:31:10); GPS coordinates absent in EXIF (Oct 2023 campaign window)": {
+        "count": 1,
+        "correct": 1,
+        "accuracy": 1.0,
+        "pred_distribution": {
+          "normal": 1
+        },
+        "healthy_count": 1,
+        "healthy_specificity": 1.0
+      },
+      "Co_Campaign_Smartphone_EXIF_No_GPS: Xiaomi M2101K7AG (2023:10:06 16:32:40); GPS coordinates absent in EXIF (Oct 2023 campaign window)": {
+        "count": 1,
+        "correct": 1,
+        "accuracy": 1.0,
+        "pred_distribution": {
+          "normal": 1
+        },
+        "healthy_count": 1,
+        "healthy_specificity": 1.0
+      },
+      "Co_Campaign_Smartphone_EXIF_No_GPS: Xiaomi M2101K7AG (2023:10:06 16:32:42); GPS coordinates absent in EXIF (Oct 2023 campaign window)": {
+        "count": 1,
+        "correct": 1,
+        "accuracy": 1.0,
+        "pred_distribution": {
+          "normal": 1
+        },
+        "healthy_count": 1,
+        "healthy_specificity": 1.0
+      },
+      "Co_Campaign_Smartphone_EXIF_No_GPS: Xiaomi M2101K7AG (2023:10:06 16:38:01); GPS coordinates absent in EXIF (Oct 2023 campaign window)": {
+        "count": 1,
+        "correct": 1,
+        "accuracy": 1.0,
+        "pred_distribution": {
+          "normal": 1
+        },
+        "healthy_count": 1,
+        "healthy_specificity": 1.0
+      },
+      "Co_Campaign_Smartphone_EXIF_No_GPS: Xiaomi M2101K7AG (2023:10:06 16:43:47); GPS coordinates absent in EXIF (Oct 2023 campaign window)": {
+        "count": 1,
+        "correct": 1,
+        "accuracy": 1.0,
+        "pred_distribution": {
+          "normal": 1
+        },
+        "healthy_count": 1,
+        "healthy_specificity": 1.0
+      },
+      "Co_Campaign_Smartphone_EXIF_No_GPS: Xiaomi M2101K7AG (2023:10:06 16:47:22); GPS coordinates absent in EXIF (Oct 2023 campaign window)": {
+        "count": 1,
+        "correct": 1,
+        "accuracy": 1.0,
+        "pred_distribution": {
+          "normal": 1
+        },
+        "healthy_count": 1,
+        "healthy_specificity": 1.0
+      },
+      "Co_Campaign_Smartphone_EXIF_No_GPS: Xiaomi M2101K7AG (2023:10:06 16:47:45); GPS coordinates absent in EXIF (Oct 2023 campaign window)": {
+        "count": 1,
+        "correct": 1,
+        "accuracy": 1.0,
+        "pred_distribution": {
+          "normal": 1
+        },
+        "healthy_count": 1,
+        "healthy_specificity": 1.0
+      },
+      "Co_Campaign_Smartphone_EXIF_No_GPS: Xiaomi M2101K7AG (2023:10:06 16:48:18); GPS coordinates absent in EXIF (Oct 2023 campaign window)": {
+        "count": 1,
+        "correct": 1,
+        "accuracy": 1.0,
+        "pred_distribution": {
+          "normal": 1
+        },
+        "healthy_count": 1,
+        "healthy_specificity": 1.0
+      },
+      "Co_Campaign_Smartphone_EXIF_No_GPS: Xiaomi M2101K7AG (2023:10:06 16:53:56); GPS coordinates absent in EXIF (Oct 2023 campaign window)": {
+        "count": 1,
+        "correct": 1,
+        "accuracy": 1.0,
+        "pred_distribution": {
+          "normal": 1
+        },
+        "healthy_count": 1,
+        "healthy_specificity": 1.0
+      },
+      "Co_Campaign_Smartphone_EXIF_No_GPS: Xiaomi M2101K7AG (2023:10:06 16:53:57); GPS coordinates absent in EXIF (Oct 2023 campaign window)": {
+        "count": 1,
+        "correct": 1,
+        "accuracy": 1.0,
+        "pred_distribution": {
+          "normal": 1
+        },
+        "healthy_count": 1,
+        "healthy_specificity": 1.0
+      },
+      "Co_Campaign_Smartphone_EXIF_No_GPS: Xiaomi M2101K7AG (2023:10:14 17:17:19); GPS coordinates absent in EXIF (Oct 2023 campaign window)": {
+        "count": 1,
+        "correct": 0,
+        "accuracy": 0.0,
+        "pred_distribution": {
+          "bacterial_leaf_blight": 1
+        },
+        "healthy_count": 0,
+        "healthy_specificity": null
+      },
+      "Co_Campaign_Smartphone_EXIF_No_GPS: Xiaomi M2101K7AG (2023:10:14 17:17:20); GPS coordinates absent in EXIF (Oct 2023 campaign window)": {
+        "count": 1,
+        "correct": 0,
+        "accuracy": 0.0,
+        "pred_distribution": {
+          "bacterial_leaf_blight": 1
+        },
+        "healthy_count": 0,
+        "healthy_specificity": null
+      },
+      "Co_Campaign_Smartphone_EXIF_No_GPS: Xiaomi M2101K7AG (2023:10:14 17:21:33); GPS coordinates absent in EXIF (Oct 2023 campaign window)": {
+        "count": 1,
+        "correct": 1,
+        "accuracy": 1.0,
+        "pred_distribution": {
+          "brown_spot": 1
+        },
+        "healthy_count": 0,
+        "healthy_specificity": null
+      },
+      "Co_Campaign_Smartphone_EXIF_No_GPS: Xiaomi M2101K7AG (2023:10:14 17:21:49); GPS coordinates absent in EXIF (Oct 2023 campaign window)": {
+        "count": 1,
+        "correct": 0,
+        "accuracy": 0.0,
+        "pred_distribution": {
+          "blast": 1
+        },
+        "healthy_count": 0,
+        "healthy_specificity": null
+      },
+      "Co_Campaign_Smartphone_EXIF_No_GPS: Xiaomi M2101K7AG (2023:10:14 17:24:22); GPS coordinates absent in EXIF (Oct 2023 campaign window)": {
+        "count": 1,
+        "correct": 0,
+        "accuracy": 0.0,
+        "pred_distribution": {
+          "bacterial_leaf_blight": 1
+        },
+        "healthy_count": 0,
+        "healthy_specificity": null
+      },
+      "Co_Campaign_Smartphone_EXIF_No_GPS: Xiaomi M2101K7AG (2023:10:14 17:24:23); GPS coordinates absent in EXIF (Oct 2023 campaign window)": {
+        "count": 1,
+        "correct": 0,
+        "accuracy": 0.0,
+        "pred_distribution": {
+          "bacterial_leaf_blight": 1
+        },
+        "healthy_count": 0,
+        "healthy_specificity": null
+      },
+      "Co_Campaign_Smartphone_EXIF_No_GPS: Xiaomi M2101K7AG (2023:10:14 17:32:37); GPS coordinates absent in EXIF (Oct 2023 campaign window)": {
+        "count": 1,
+        "correct": 0,
+        "accuracy": 0.0,
+        "pred_distribution": {
+          "bacterial_leaf_blight": 1
+        },
+        "healthy_count": 0,
+        "healthy_specificity": null
+      },
+      "Co_Campaign_Smartphone_EXIF_No_GPS: Xiaomi M2101K7AG (2023:10:14 17:32:42); GPS coordinates absent in EXIF (Oct 2023 campaign window)": {
+        "count": 1,
+        "correct": 0,
+        "accuracy": 0.0,
+        "pred_distribution": {
+          "bacterial_leaf_blight": 1
+        },
+        "healthy_count": 0,
+        "healthy_specificity": null
+      },
+      "Co_Campaign_Smartphone_EXIF_No_GPS: Xiaomi M2101K7AG (2023:10:14 17:32:43); GPS coordinates absent in EXIF (Oct 2023 campaign window)": {
+        "count": 1,
+        "correct": 0,
+        "accuracy": 0.0,
+        "pred_distribution": {
+          "bacterial_leaf_blight": 1
+        },
+        "healthy_count": 0,
+        "healthy_specificity": null
+      },
+      "Co_Campaign_Smartphone_EXIF_No_GPS: Xiaomi M2101K7AG (2023:10:14 17:33:04); GPS coordinates absent in EXIF (Oct 2023 campaign window)": {
+        "count": 1,
+        "correct": 0,
+        "accuracy": 0.0,
+        "pred_distribution": {
+          "bacterial_leaf_blight": 1
+        },
+        "healthy_count": 0,
+        "healthy_specificity": null
+      },
+      "Co_Campaign_Smartphone_EXIF_No_GPS: Xiaomi M2101K7AG (2023:10:14 17:33:06); GPS coordinates absent in EXIF (Oct 2023 campaign window)": {
+        "count": 1,
+        "correct": 0,
+        "accuracy": 0.0,
+        "pred_distribution": {
+          "bacterial_leaf_blight": 1
+        },
+        "healthy_count": 0,
+        "healthy_specificity": null
+      },
+      "Co_Campaign_Smartphone_EXIF_No_GPS: Xiaomi M2101K7AG (2023:10:18 14:29:42); GPS coordinates absent in EXIF (Oct 2023 campaign window)": {
+        "count": 1,
+        "correct": 1,
+        "accuracy": 1.0,
+        "pred_distribution": {
+          "brown_spot": 1
+        },
+        "healthy_count": 0,
+        "healthy_specificity": null
+      },
+      "Co_Campaign_Smartphone_EXIF_No_GPS: Xiaomi M2101K7AG (2023:10:18 14:29:45); GPS coordinates absent in EXIF (Oct 2023 campaign window)": {
+        "count": 1,
+        "correct": 1,
+        "accuracy": 1.0,
+        "pred_distribution": {
+          "brown_spot": 1
+        },
+        "healthy_count": 0,
+        "healthy_specificity": null
+      },
+      "Co_Campaign_Smartphone_EXIF_No_GPS: Xiaomi M2101K7AG (2023:10:18 14:29:49); GPS coordinates absent in EXIF (Oct 2023 campaign window)": {
+        "count": 1,
+        "correct": 1,
+        "accuracy": 1.0,
+        "pred_distribution": {
+          "brown_spot": 1
+        },
+        "healthy_count": 0,
+        "healthy_specificity": null
+      },
+      "Co_Campaign_Smartphone_EXIF_No_GPS: Xiaomi M2101K7AG (2023:10:18 14:29:50); GPS coordinates absent in EXIF (Oct 2023 campaign window)": {
+        "count": 1,
+        "correct": 0,
+        "accuracy": 0.0,
+        "pred_distribution": {
+          "blast": 1
+        },
+        "healthy_count": 0,
+        "healthy_specificity": null
+      },
+      "Co_Campaign_Smartphone_EXIF_No_GPS: Xiaomi M2101K7AG (2023:10:18 14:29:51); GPS coordinates absent in EXIF (Oct 2023 campaign window)": {
+        "count": 1,
+        "correct": 1,
+        "accuracy": 1.0,
+        "pred_distribution": {
+          "brown_spot": 1
+        },
+        "healthy_count": 0,
+        "healthy_specificity": null
+      },
+      "Co_Campaign_Smartphone_EXIF_No_GPS: Xiaomi M2101K7AG (2023:10:18 14:29:56); GPS coordinates absent in EXIF (Oct 2023 campaign window)": {
+        "count": 1,
+        "correct": 1,
+        "accuracy": 1.0,
+        "pred_distribution": {
+          "brown_spot": 1
+        },
+        "healthy_count": 0,
+        "healthy_specificity": null
+      },
+      "Co_Campaign_Smartphone_EXIF_No_GPS: Xiaomi M2101K7AG (2023:10:18 14:30:20); GPS coordinates absent in EXIF (Oct 2023 campaign window)": {
+        "count": 1,
+        "correct": 0,
+        "accuracy": 0.0,
+        "pred_distribution": {
+          "normal": 1
+        },
+        "healthy_count": 0,
+        "healthy_specificity": null
+      },
+      "Co_Campaign_Smartphone_EXIF_No_GPS: Xiaomi M2101K7AG (2023:10:18 14:37:11); GPS coordinates absent in EXIF (Oct 2023 campaign window)": {
+        "count": 1,
+        "correct": 0,
+        "accuracy": 0.0,
+        "pred_distribution": {
+          "blast": 1
+        },
+        "healthy_count": 0,
+        "healthy_specificity": null
+      },
+      "Co_Campaign_Smartphone_EXIF_No_GPS: Xiaomi M2101K7AG (2023:10:18 14:37:15); GPS coordinates absent in EXIF (Oct 2023 campaign window)": {
+        "count": 1,
+        "correct": 0,
+        "accuracy": 0.0,
+        "pred_distribution": {
+          "blast": 1
+        },
+        "healthy_count": 0,
+        "healthy_specificity": null
+      },
+      "Co_Campaign_Smartphone_EXIF_No_GPS: Xiaomi M2101K7AG (2023:10:18 14:39:32); GPS coordinates absent in EXIF (Oct 2023 campaign window)": {
+        "count": 1,
+        "correct": 1,
+        "accuracy": 1.0,
+        "pred_distribution": {
+          "brown_spot": 1
+        },
+        "healthy_count": 0,
+        "healthy_specificity": null
+      },
+      "Co_Campaign_Smartphone_EXIF_No_GPS: Xiaomi M2101K7AG (2023:10:18 14:42:02); GPS coordinates absent in EXIF (Oct 2023 campaign window)": {
+        "count": 1,
+        "correct": 0,
+        "accuracy": 0.0,
+        "pred_distribution": {
+          "blast": 1
+        },
+        "healthy_count": 0,
+        "healthy_specificity": null
+      },
+      "Documented_Bangladesh_GPS_Direct: EXIF GPS 24.26891, 89.69297 (Sirajganj/Rajshahi region, Bangladesh)": {
+        "count": 1,
+        "correct": 0,
+        "accuracy": 0.0,
+        "pred_distribution": {
+          "bacterial_leaf_blight": 1
+        },
+        "healthy_count": 0,
+        "healthy_specificity": null
+      },
+      "Documented_Bangladesh_GPS_Direct: EXIF GPS 24.26899, 89.69292 (Sirajganj/Rajshahi region, Bangladesh)": {
+        "count": 1,
+        "correct": 1,
+        "accuracy": 1.0,
+        "pred_distribution": {
+          "normal": 1
+        },
+        "healthy_count": 1,
+        "healthy_specificity": 1.0
+      },
+      "Documented_Bangladesh_GPS_Direct: EXIF GPS 24.26901, 89.69285 (Sirajganj/Rajshahi region, Bangladesh)": {
+        "count": 1,
+        "correct": 0,
+        "accuracy": 0.0,
+        "pred_distribution": {
+          "blast": 1
+        },
+        "healthy_count": 1,
+        "healthy_specificity": 0.0
+      },
+      "Documented_Bangladesh_GPS_Direct: EXIF GPS 24.26901, 89.69295 (Sirajganj/Rajshahi region, Bangladesh)": {
+        "count": 1,
+        "correct": 1,
+        "accuracy": 1.0,
+        "pred_distribution": {
+          "normal": 1
+        },
+        "healthy_count": 1,
+        "healthy_specificity": 1.0
+      },
+      "Documented_Bangladesh_GPS_Direct: EXIF GPS 24.26903, 89.69295 (Sirajganj/Rajshahi region, Bangladesh)": {
+        "count": 1,
+        "correct": 1,
+        "accuracy": 1.0,
+        "pred_distribution": {
+          "normal": 1
+        },
+        "healthy_count": 1,
+        "healthy_specificity": 1.0
+      },
+      "Documented_Bangladesh_GPS_Direct: EXIF GPS 24.26904, 89.69296 (Sirajganj/Rajshahi region, Bangladesh)": {
+        "count": 4,
+        "correct": 4,
+        "accuracy": 1.0,
+        "pred_distribution": {
+          "normal": 4
+        },
+        "healthy_count": 4,
+        "healthy_specificity": 1.0
+      },
+      "Documented_Bangladesh_GPS_Direct: EXIF GPS 24.26906, 89.69299 (Sirajganj/Rajshahi region, Bangladesh)": {
+        "count": 2,
+        "correct": 1,
+        "accuracy": 0.5,
+        "pred_distribution": {
+          "blast": 1,
+          "normal": 1
+        },
+        "healthy_count": 2,
+        "healthy_specificity": 0.5
+      },
+      "Documented_Bangladesh_GPS_Direct: EXIF GPS 24.26911, 89.69292 (Sirajganj/Rajshahi region, Bangladesh)": {
+        "count": 2,
+        "correct": 2,
+        "accuracy": 1.0,
+        "pred_distribution": {
+          "normal": 2
+        },
+        "healthy_count": 2,
+        "healthy_specificity": 1.0
+      },
+      "Documented_Bangladesh_GPS_Direct: EXIF GPS 24.26933, 89.6935 (Sirajganj/Rajshahi region, Bangladesh)": {
+        "count": 1,
+        "correct": 1,
+        "accuracy": 1.0,
+        "pred_distribution": {
+          "normal": 1
+        },
+        "healthy_count": 1,
+        "healthy_specificity": 1.0
+      },
+      "Documented_Bangladesh_GPS_Direct: EXIF GPS 24.2698, 89.69395 (Sirajganj/Rajshahi region, Bangladesh)": {
+        "count": 1,
+        "correct": 1,
+        "accuracy": 1.0,
+        "pred_distribution": {
+          "normal": 1
+        },
+        "healthy_count": 1,
+        "healthy_specificity": 1.0
+      }
+    }
+  },
+  "domain_geometry_and_pixel_audits": {
+    "paddy_doctor_train": {
+      "domain": "PaddyDoctor_Train_3379",
+      "count": 3379,
+      "file_formats": {
+        "JPEG": 3379
+      },
+      "pil_modes": {
+        "RGB": 3379
+      },
+      "top_dimensions": {
+        "480x640": 3375,
+        "640x480": 4
+      },
+      "orientations": {
+        "portrait": 3375,
+        "landscape": 4
+      },
+      "exif_orientation_adjusted_count": 0,
+      "rgba_non255_alpha_count": 0,
+      "rgba_min_alpha_observed": 255,
+      "letterbox_pad_fraction_224": {
+        "mean": 0.25,
+        "min": 0.25,
+        "max": 0.25
+      },
+      "rgb_mean_0_1": [
+        0.5003,
+        0.5915,
+        0.224
+      ],
+      "rgb_std_0_1": [
+        0.2069,
+        0.209,
+        0.1585
+      ],
+      "hsv_saturation_mean_0_255": 162.02,
+      "hsv_value_brightness_mean_0_255": 151.5,
+      "green_canopy_fraction_mean": 0.9319,
+      "border_mean_brightness_0_255": 112.59,
+      "border_near_white_fraction_mean": 0.0265,
+      "laplacian_sharpness_median": 2971.66,
+      "laplacian_sharpness_mean": 3082.95
+    },
+    "paddy_doctor_val": {
+      "domain": "PaddyDoctor_Val_748",
+      "count": 748,
+      "file_formats": {
+        "JPEG": 748
+      },
+      "pil_modes": {
+        "RGB": 748
+      },
+      "top_dimensions": {
+        "480x640": 748
+      },
+      "orientations": {
+        "portrait": 748
+      },
+      "exif_orientation_adjusted_count": 0,
+      "rgba_non255_alpha_count": 0,
+      "rgba_min_alpha_observed": 255,
+      "letterbox_pad_fraction_224": {
+        "mean": 0.25,
+        "min": 0.25,
+        "max": 0.25
+      },
+      "rgb_mean_0_1": [
+        0.5074,
+        0.6101,
+        0.2287
+      ],
+      "rgb_std_0_1": [
+        0.1997,
+        0.2008,
+        0.1512
+      ],
+      "hsv_saturation_mean_0_255": 163.79,
+      "hsv_value_brightness_mean_0_255": 156.08,
+      "green_canopy_fraction_mean": 0.9453,
+      "border_mean_brightness_0_255": 115.76,
+      "border_near_white_fraction_mean": 0.0261,
+      "laplacian_sharpness_median": 2963.16,
+      "laplacian_sharpness_mean": 2878.54
+    },
+    "track_a_odisha": {
+      "domain": "TrackA_Sethy_Odisha_683",
+      "count": 683,
+      "file_formats": {
+        "JPEG": 623,
+        "PNG": 60
+      },
+      "pil_modes": {
+        "RGB": 671,
+        "RGBA": 12
+      },
+      "top_dimensions": {
+        "300x300": 683
+      },
+      "orientations": {
+        "square": 683
+      },
+      "exif_orientation_adjusted_count": 0,
+      "rgba_non255_alpha_count": 0,
+      "rgba_min_alpha_observed": 255,
+      "letterbox_pad_fraction_224": {
+        "mean": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "rgb_mean_0_1": [
+        0.4496,
+        0.5676,
+        0.3148
+      ],
+      "rgb_std_0_1": [
+        0.1444,
+        0.12,
+        0.1573
+      ],
+      "hsv_saturation_mean_0_255": 120.87,
+      "hsv_value_brightness_mean_0_255": 147.09,
+      "green_canopy_fraction_mean": 0.79,
+      "border_mean_brightness_0_255": 122.39,
+      "border_near_white_fraction_mean": 0.0243,
+      "laplacian_sharpness_median": 50.86,
+      "laplacian_sharpness_mean": 205.35
+    },
+    "track_b_bangladesh": {
+      "domain": "TrackB_Mendeley6A_Bangladesh_118",
+      "count": 118,
+      "file_formats": {
+        "JPEG": 118
+      },
+      "pil_modes": {
+        "RGB": 118
+      },
+      "top_dimensions": {
+        "1200x1600": 73,
+        "3000x4000": 15,
+        "2160x3840": 12,
+        "3840x2160": 9,
+        "2448x3264": 2,
+        "1600x1200": 1,
+        "900x1600": 1,
+        "4000x1800": 1,
+        "619x1600": 1,
+        "4000x3000": 1
+      },
+      "orientations": {
+        "landscape": 13,
+        "portrait": 105
+      },
+      "exif_orientation_adjusted_count": 88,
+      "rgba_non255_alpha_count": 0,
+      "rgba_min_alpha_observed": 255,
+      "letterbox_pad_fraction_224": {
+        "mean": 0.29532,
+        "min": 0.25,
+        "max": 0.63393
+      },
+      "rgb_mean_0_1": [
+        0.3685,
+        0.5447,
+        0.2176
+      ],
+      "rgb_std_0_1": [
+        0.154,
+        0.1661,
+        0.1244
+      ],
+      "hsv_saturation_mean_0_255": 156.65,
+      "hsv_value_brightness_mean_0_255": 139.63,
+      "green_canopy_fraction_mean": 0.9512,
+      "border_mean_brightness_0_255": 97.95,
+      "border_near_white_fraction_mean": 0.0273,
+      "laplacian_sharpness_median": 915.84,
+      "laplacian_sharpness_mean": 1053.21
+    },
+    "pd_train_per_class": {
+      "bacterial_leaf_blight": {
+        "count": 318,
+        "rgb_mean_0_1": [
+          0.5029,
+          0.6031,
+          0.2202
+        ],
+        "hsv_v": 154.19,
+        "green_frac": 0.9584,
+        "border_white_frac": 0.0058
+      },
+      "blast": {
+        "count": 1179,
+        "rgb_mean_0_1": [
+          0.4868,
+          0.5674,
+          0.2041
+        ],
+        "hsv_v": 145.85,
+        "green_frac": 0.9053,
+        "border_white_frac": 0.0116
+      },
+      "brown_spot": {
+        "count": 667,
+        "rgb_mean_0_1": [
+          0.5135,
+          0.5934,
+          0.2608
+        ],
+        "hsv_v": 152.03,
+        "green_frac": 0.9286,
+        "border_white_frac": 0.0207
+      },
+      "normal": {
+        "count": 1215,
+        "rgb_mean_0_1": [
+          0.5054,
+          0.6107,
+          0.2241
+        ],
+        "hsv_v": 156.0,
+        "green_frac": 0.9527,
+        "border_white_frac": 0.0496
+      }
+    },
+    "track_a_per_class": {
+      "bacterial_leaf_blight": {
+        "count": 96,
+        "pil_modes": {
+          "RGB": 86,
+          "RGBA": 10
+        },
+        "rgb_mean_0_1": [
+          0.4602,
+          0.5176,
+          0.2916
+        ],
+        "hsv_v": 137.62,
+        "green_frac": 0.7034,
+        "border_white_frac": 0.0147
+      },
+      "blast": {
+        "count": 185,
+        "pil_modes": {
+          "RGB": 185
+        },
+        "rgb_mean_0_1": [
+          0.4313,
+          0.5136,
+          0.3328
+        ],
+        "hsv_v": 135.6,
+        "green_frac": 0.7097,
+        "border_white_frac": 0.0316
+      },
+      "brown_spot": {
+        "count": 402,
+        "pil_modes": {
+          "RGBA": 2,
+          "RGB": 400
+        },
+        "rgb_mean_0_1": [
+          0.4554,
+          0.6044,
+          0.312
+        ],
+        "hsv_v": 154.64,
+        "green_frac": 0.8477,
+        "border_white_frac": 0.0232
+      }
+    }
+  },
+  "external_label_mapping_pairs_verified": [
+    {
+      "eval_track": "Track_A_Sethy_Odisha_Disease_3Class",
+      "original_class": "Bacterialblight",
+      "canonical_class": "bacterial_leaf_blight"
+    },
+    {
+      "eval_track": "Track_A_Sethy_Odisha_Disease_3Class",
+      "original_class": "Blast",
+      "canonical_class": "blast"
+    },
+    {
+      "eval_track": "Track_A_Sethy_Odisha_Disease_3Class",
+      "original_class": "Brownspot",
+      "canonical_class": "brown_spot"
+    },
+    {
+      "eval_track": "Track_B_Mendeley6A_Bangladesh_Outdoor",
+      "original_class": "Healthy",
+      "canonical_class": "normal"
+    },
+    {
+      "eval_track": "Track_B_Mendeley6A_Bangladesh_Outdoor",
+      "original_class": "brown_spot",
+      "canonical_class": "brown_spot"
+    },
+    {
+      "eval_track": "Track_B_Mendeley6A_Bangladesh_Outdoor",
+      "original_class": "leaf_blast",
+      "canonical_class": "blast"
+    }
+  ]
+}

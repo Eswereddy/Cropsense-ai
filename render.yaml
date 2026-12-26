@@ -1,5 +1,5 @@
 # Render blueprint for the FREE tier.
-#  - API: Docker web service, free plan, torch-free image (Dockerfile.serve, ONNX Runtime, ~300 MB RAM measured).
+#  - API: Docker web service, free plan, torch-free image (Dockerfile.serve, Python 3.13 + ONNX Runtime, ~300 MB RAM measured).
 #  - Web: free static site.
 # Free web services sleep after ~15 min idle; the first request then takes ~30-60 s to wake up.
 services:
@@ -11,10 +11,20 @@ services:
     dockerfilePath: ./Dockerfile.serve
     healthCheckPath: /api/health
     envVars:
+      # Set to your deployed static site URL after Blueprint creation (e.g. https://cropsense-xai-web.onrender.com).
+      # Kept as sync: false to avoid a circular fromService dependency with cropsense-xai-web's VITE_API_URL.
       - key: CORS_ORIGINS
-        value: "*"
+        sync: false
+      - key: TRUST_PROXY
+        value: "1"
       - key: ADMIN_TOKEN
         generateValue: true
+      - key: AUTH_SECRET
+        generateValue: true
+      # Provide a managed PostgreSQL connection string (e.g. Neon, Supabase, or Render Postgres)
+      # so user accounts, scan history, outbreak reports, and consented feedback persist across restarts.
+      - key: DATABASE_URL
+        sync: false
   - type: web
     name: cropsense-xai-web
     runtime: static

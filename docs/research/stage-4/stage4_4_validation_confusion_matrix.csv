@@ -1,0 +1,5 @@
+split,true\pred,bacterial_leaf_blight,blast,brown_spot,normal
+validation,bacterial_leaf_blight,56,1,5,13
+validation,blast,3,244,5,15
+validation,brown_spot,2,16,121,4
+validation,normal,0,2,1,260

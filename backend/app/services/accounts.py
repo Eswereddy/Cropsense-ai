@@ -11,9 +11,11 @@ Storage: SQLite (ephemeral on Render free) or PostgreSQL via DATABASE_URL, same 
 from __future__ import annotations
 
 import base64
+from contextlib import closing
 import hashlib
 import hmac
 import json
+import logging
 import os
 import re
 import secrets
@@ -28,6 +30,7 @@ from ..knowledge import DISTRICTS
 K_ANON = int(os.getenv("OUTBREAK_K", "3"))
 TOKEN_TTL = 30 * 86400
 USERNAME_RE = re.compile(r"^[A-Za-z0-9_.-]{3,32}$")
+log = logging.getLogger("cropsense.accounts")
 
 _SCHEMA = [
     "CREATE TABLE IF NOT EXISTS users (id {pk}, username TEXT UNIQUE, pw_hash TEXT, salt TEXT, district TEXT, created_at TEXT)",
@@ -50,8 +53,10 @@ class AccountStore:
         self.url = url if url is not None else os.getenv("DATABASE_URL", "")
         self.path = path or (config.LOG_DIR / "accounts.db")
         self.pg = self.url.startswith(("postgres://", "postgresql://"))
-        sec = secret or os.getenv("AUTH_SECRET")
+        sec = secret or config.AUTH_SECRET or os.getenv("AUTH_SECRET", "")
         self.persistent_secret = bool(sec)
+        if not sec:
+            log.warning("AUTH_SECRET is not set; using an ephemeral secret (user sessions reset on restart).")
         self.secret = (sec or secrets.token_hex(32)).encode()      # without AUTH_SECRET, logins reset at every restart
         self._lock = threading.Lock()
         self.ok = False
@@ -60,6 +65,14 @@ class AccountStore:
             self.ok = True
         except Exception as e:
             self.error = str(e)
+
+    def status(self) -> dict:
+        return {
+            "ok": self.ok,
+            "backend": "postgres" if self.pg else "sqlite",
+            "persistent": self.pg,
+            "persistent_auth_secret": self.persistent_secret,
+        }
 
     # -- db plumbing ----------------------------------------------------------
     def _conn(self):
@@ -74,22 +87,29 @@ class AccountStore:
 
     def _init(self):
         pk = "SERIAL PRIMARY KEY" if self.pg else "INTEGER PRIMARY KEY AUTOINCREMENT"
-        with self._lock, self._conn() as c:
+        with self._lock, closing(self._conn()) as c, c:
             for stmt in _SCHEMA:
                 c.execute(stmt.format(pk=pk))
 
     def _one(self, sql, args=()):
-        with self._lock, self._conn() as c:
+        with self._lock, closing(self._conn()) as c, c:
             return c.execute(self._q(sql), args).fetchone()
 
     def _all(self, sql, args=()):
-        with self._lock, self._conn() as c:
+        with self._lock, closing(self._conn()) as c, c:
             return c.execute(self._q(sql), args).fetchall()
 
     def _run(self, sql, args=()):
-        with self._lock, self._conn() as c:
+        with self._lock, closing(self._conn()) as c, c:
             cur = c.execute(self._q(sql), args)
             return cur.rowcount
+
+    def _insert_id(self, sql, args=()) -> int:
+        with self._lock, closing(self._conn()) as c, c:
+            if self.pg:
+                return int(c.execute(self._q(sql) + " RETURNING id", args).fetchone()[0])
+            cur = c.execute(sql, args)
+            return int(cur.lastrowid)
 
     # -- tokens ---------------------------------------------------------------
     def make_token(self, uid: int) -> str:
@@ -119,9 +139,15 @@ class AccountStore:
         if self._one("SELECT id FROM users WHERE username = ?", (username.lower(),)):
             raise AuthError("Username already taken")
         salt = secrets.token_bytes(16)
-        self._run("INSERT INTO users (username, pw_hash, salt, district, created_at) VALUES (?,?,?,?,?)",
-                  (username.lower(), _hash(password, salt), salt.hex(), district, time.strftime("%Y-%m-%dT%H:%M:%S%z")))
-        uid = self._one("SELECT id FROM users WHERE username = ?", (username.lower(),))[0]
+        try:
+            uid = self._insert_id(
+                "INSERT INTO users (username, pw_hash, salt, district, created_at) VALUES (?,?,?,?,?)",
+                (username.lower(), _hash(password, salt), salt.hex(), district, time.strftime("%Y-%m-%dT%H:%M:%S%z")),
+            )
+        except Exception as e:
+            if isinstance(e, sqlite3.IntegrityError) or "unique" in str(e).lower() or "duplicate" in str(e).lower():
+                raise AuthError("Username already taken")
+            raise
         return {"token": self.make_token(uid), "username": username.lower(), "district": district}
 
     def login(self, username: str, password: str) -> dict:
@@ -147,11 +173,12 @@ class AccountStore:
     def add_scan(self, uid: int, rec: dict) -> int:
         d, y = rec.get("disease") or {}, rec.get("yield") or {}
         sev = (rec.get("severity") or {}).get("percent")
-        self._run("INSERT INTO scans (user_id, created_at, record_id, crop, disease_key, disease_name, disease_name_te, confidence, "
-                  "withheld, severity_pct, yield_t_ha) VALUES (?,?,?,?,?,?,?,?,?,?,?)",
-                  (uid, rec.get("created_at"), rec.get("id"), d.get("crop_label") or y.get("crop"), d.get("key"), d.get("name"),
-                   d.get("name_te"), d.get("confidence"), None if not d else int(bool(d.get("withheld"))), sev, y.get("t_ha")))
-        return int(self._one("SELECT MAX(id) FROM scans WHERE user_id = ?", (uid,))[0])
+        return self._insert_id(
+            "INSERT INTO scans (user_id, created_at, record_id, crop, disease_key, disease_name, disease_name_te, confidence, "
+            "withheld, severity_pct, yield_t_ha) VALUES (?,?,?,?,?,?,?,?,?,?,?)",
+            (uid, rec.get("created_at"), rec.get("id"), d.get("crop_label") or y.get("crop"), d.get("key"), d.get("name"),
+             d.get("name_te"), d.get("confidence"), None if not d else int(bool(d.get("withheld"))), sev, y.get("t_ha")),
+        )
 
     def scans(self, uid: int, limit: int = 100) -> list[dict]:
         cols = "id, created_at, crop, disease_key, disease_name, disease_name_te, confidence, withheld, severity_pct, yield_t_ha, reported"
@@ -191,7 +218,7 @@ class AccountStore:
             shown = [{"disease_key": k, "reports": v["n"], "last_7_days": v["last7"],
                       "rising": v["last7"] >= K_ANON and v["last7"] >= 0.5 * v["n"]}
                      for k, v in dd.items() if v["n"] >= K_ANON]            # k-anonymity: hide small counts
-            if shown:
+            if shown and dist in DISTRICTS:
                 out.append({"district": dist, "lat": DISTRICTS[dist][0], "lon": DISTRICTS[dist][1],
                             "total": sum(s["reports"] for s in shown), "diseases": sorted(shown, key=lambda s: -s["reports"])})
         return {"days": days, "min_reports_shown": K_ANON, "districts": sorted(out, key=lambda d: -d["total"]),

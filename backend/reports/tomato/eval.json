@@ -1,0 +1,112 @@
+{
+  "threshold": 0.5999999999999999,
+  "classes": 15,
+  "by_source": {
+    "PlantVillage (lab)": {
+      "n": 854,
+      "accuracy": 0.9765807962529274,
+      "macro_f1": 0.9774548339393487,
+      "answered": 0.9882903981264637,
+      "accuracy_when_answered": 0.9786729857819905,
+      "leaf_gate_accepts": 0.9976580796252927,
+      "shared_classes_n": 854,
+      "shared_classes_new_accuracy": 0.9765807962529274,
+      "shared_classes_old47_accuracy": 0.9133489461358314
+    },
+    "Tomato-Village (India field)": {
+      "n": 461,
+      "accuracy": 0.9219088937093276,
+      "macro_f1": 0.9224543179757008,
+      "answered": 0.9501084598698482,
+      "accuracy_when_answered": 0.9452054794520548,
+      "leaf_gate_accepts": 0.9088937093275488,
+      "shared_classes_n": 164,
+      "shared_classes_new_accuracy": 0.8780487804878049,
+      "shared_classes_old47_accuracy": 0.45121951219512196
+    },
+    "PlantDoc (web field)": {
+      "n": 69,
+      "accuracy": 0.5362318840579711,
+      "macro_f1": 0.528293648964288,
+      "answered": 0.6666666666666666,
+      "accuracy_when_answered": 0.6304347826086957,
+      "leaf_gate_accepts": 0.9710144927536232,
+      "shared_classes_n": 69,
+      "shared_classes_new_accuracy": 0.5362318840579711,
+      "shared_classes_old47_accuracy": 0.42028985507246375
+    },
+    "All test photos": {
+      "n": 1384,
+      "accuracy": 0.9364161849710982,
+      "macro_f1": 0.9390309577396548,
+      "answered": 0.9595375722543352,
+      "accuracy_when_answered": 0.9555722891566265,
+      "leaf_gate_accepts": 0.9667630057803468,
+      "shared_classes_n": 1087,
+      "shared_classes_new_accuracy": 0.9337626494940202,
+      "shared_classes_old47_accuracy": 0.812327506899724
+    }
+  },
+  "per_class_recall": {
+    "Tomato___Bacterial_spot": {
+      "recall": 0.9484536082474226,
+      "n": 97
+    },
+    "Tomato___Early_blight": {
+      "recall": 0.891156462585034,
+      "n": 147
+    },
+    "Tomato___Late_blight": {
+      "recall": 0.9153439153439153,
+      "n": 189
+    },
+    "Tomato___Leaf_Mold": {
+      "recall": 0.9574468085106383,
+      "n": 94
+    },
+    "Tomato___Leaf_miner": {
+      "recall": 0.9326923076923077,
+      "n": 104
+    },
+    "Tomato___Magnesium_deficiency": {
+      "recall": 0.9894736842105263,
+      "n": 95
+    },
+    "Tomato___Nitrogen_deficiency": {
+      "recall": 1.0,
+      "n": 37
+    },
+    "Tomato___Potassium_deficiency": {
+      "recall": 1.0,
+      "n": 8
+    },
+    "Tomato___Septoria_leaf_spot": {
+      "recall": 0.9108910891089109,
+      "n": 101
+    },
+    "Tomato___Spider_mites Two-spotted_spider_mite": {
+      "recall": 1.0,
+      "n": 88
+    },
+    "Tomato___Spotted_wilt_virus": {
+      "recall": 0.8490566037735849,
+      "n": 53
+    },
+    "Tomato___Target_Spot": {
+      "recall": 0.9444444444444444,
+      "n": 90
+    },
+    "Tomato___Tomato_Yellow_Leaf_Curl_Virus": {
+      "recall": 0.9791666666666666,
+      "n": 96
+    },
+    "Tomato___Tomato_mosaic_virus": {
+      "recall": 0.8615384615384616,
+      "n": 65
+    },
+    "Tomato___healthy": {
+      "recall": 0.95,
+      "n": 120
+    }
+  }
+}

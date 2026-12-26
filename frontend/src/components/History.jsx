@@ -1,15 +1,23 @@
 import React, { useEffect, useState } from "react";
-import { getRecords } from "../api.js";
 
-export default function History({ t, lang }) {
+export default function History({ t, lang, onClear }) {
   const [rows, setRows] = useState(null);
   useEffect(() => {
-    getRecords().then(setRows).catch(() => setRows([]));
+    try {
+      const parsed = JSON.parse(localStorage.getItem("cs_history") || "[]");
+      setRows(Array.isArray(parsed) ? parsed : []);
+    } catch (_) {
+      setRows([]);
+    }
   }, []);
   if (rows === null) return <div className="card muted">…</div>;
   if (!rows.length) return <div className="card muted">{t.historyEmpty}</div>;
   return (
     <div className="card" style={{ overflowX: "auto" }}>
+      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 8 }}>
+        <h3 style={{ margin: 0 }}>{t.localHistoryTitle}</h3>
+        {onClear && <button className="btn ghost small" onClick={onClear}>{t.clearHistory}</button>}
+      </div>
       <table className="t">
         <thead>
           <tr><th>{t.time}</th><th>{t.mode}</th><th>{t.disease_}</th><th>{t.yield_}</th></tr>

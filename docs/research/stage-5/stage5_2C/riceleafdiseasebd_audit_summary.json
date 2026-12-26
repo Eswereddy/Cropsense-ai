@@ -1,0 +1,1267 @@
+{
+  "dataset": "RiceLeafDiseaseBD (10.17632/86s4jzj2m4.3)",
+  "raw_target_count": 5079,
+  "exact_sha_unique_count": 5075,
+  "intra_sha_dup_groups": 4,
+  "reconstructed_families": 4024,
+  "sift_links": 1926,
+  "cross_class_families": 14,
+  "studio_gt35_count": 0,
+  "dims": {
+    "1024x1024": 5079
+  },
+  "modes": {
+    "RGB": 5079
+  },
+  "counts_raw_by_class": {
+    "blast": 1326,
+    "brown_spot": 2178,
+    "normal": 1575
+  },
+  "counts_sha_unique_by_class": {
+    "blast": 1324,
+    "brown_spot": 2178,
+    "normal": 1573
+  },
+  "counts_families_by_class": {
+    "blast": 1001,
+    "brown_spot": 1624,
+    "normal": 1413
+  },
+  "cross_dataset_exact_sha_hits": [],
+  "cross_dataset_phash_le6_count": 176,
+  "cross_dataset_sift_confirmed": [
+    {
+      "rldbd": "blast/blast_106.jpg",
+      "ref": "AgML:blast\\0141_leaf_blast(53).jpg",
+      "d4": 0,
+      "inliers": 413,
+      "ncc": 0.9928
+    },
+    {
+      "rldbd": "blast/blast_107.jpg",
+      "ref": "AgML:blast\\0197_leaf_blast(54).jpg",
+      "d4": 0,
+      "inliers": 386,
+      "ncc": 0.9973
+    },
+    {
+      "rldbd": "blast/blast_115.jpg",
+      "ref": "AgML:blast\\0248_leaf_blast(55).jpg",
+      "d4": 0,
+      "inliers": 456,
+      "ncc": 0.9988
+    },
+    {
+      "rldbd": "blast/blast_116.jpg",
+      "ref": "AgML:blast\\0163_leaf_blast(56).jpg",
+      "d4": 0,
+      "inliers": 459,
+      "ncc": 0.9971
+    },
+    {
+      "rldbd": "blast/blast_117.jpg",
+      "ref": "AgML:blast\\0148_leaf_blast(57).jpg",
+      "d4": 0,
+      "inliers": 478,
+      "ncc": 0.9989
+    },
+    {
+      "rldbd": "blast/blast_118.jpg",
+      "ref": "AgML:blast\\0202_leaf_blast(58).jpg",
+      "d4": 0,
+      "inliers": 424,
+      "ncc": 0.9987
+    },
+    {
+      "rldbd": "blast/blast_119.jpg",
+      "ref": "AgML:blast\\0221_leaf_blast(59).jpg",
+      "d4": 2,
+      "inliers": 440,
+      "ncc": 0.9987
+    },
+    {
+      "rldbd": "blast/blast_12.jpg",
+      "ref": "AgML:blast\\0241_leaf_blast(60).jpg",
+      "d4": 0,
+      "inliers": 385,
+      "ncc": 0.9974
+    },
+    {
+      "rldbd": "blast/blast_128.jpg",
+      "ref": "AgML:blast\\0140_leaf_blast(62).jpg",
+      "d4": 0,
+      "inliers": 499,
+      "ncc": 0.9986
+    },
+    {
+      "rldbd": "blast/blast_133.jpg",
+      "ref": "AgML:blast\\0154_leaf_blast(63).jpg",
+      "d4": 6,
+      "inliers": 420,
+      "ncc": 0.9987
+    },
+    {
+      "rldbd": "blast/blast_14.jpg",
+      "ref": "AgML:blast\\0218_leaf_blast(68).jpg",
+      "d4": 0,
+      "inliers": 307,
+      "ncc": 0.9959
+    },
+    {
+      "rldbd": "blast/blast_147.jpg",
+      "ref": "AgML:blast\\0223_leaf_blast(70).jpg",
+      "d4": 0,
+      "inliers": 420,
+      "ncc": 0.9983
+    },
+    {
+      "rldbd": "blast/blast_150.jpg",
+      "ref": "AgML:blast\\0122_leaf_blast(72).jpg",
+      "d4": 0,
+      "inliers": 434,
+      "ncc": 0.9976
+    },
+    {
+      "rldbd": "blast/blast_156.jpg",
+      "ref": "AgML:blast\\0232_leaf_blast(74).jpg",
+      "d4": 0,
+      "inliers": 503,
+      "ncc": 0.9975
+    },
+    {
+      "rldbd": "blast/blast_166.jpg",
+      "ref": "AgML:blast\\0134_leaf_blast(76).jpg",
+      "d4": 0,
+      "inliers": 490,
+      "ncc": 0.9985
+    },
+    {
+      "rldbd": "blast/blast_17.jpg",
+      "ref": "AgML:blast\\0183_leaf_blast(79).jpg",
+      "d4": 0,
+      "inliers": 356,
+      "ncc": 0.9971
+    },
+    {
+      "rldbd": "blast/blast_170.jpg",
+      "ref": "AgML:blast\\0199_leaf_blast(80).jpg",
+      "d4": 0,
+      "inliers": 432,
+      "ncc": 0.9981
+    },
+    {
+      "rldbd": "blast/blast_177.jpg",
+      "ref": "AgML:blast\\0217_leaf_blast(81).jpg",
+      "d4": 0,
+      "inliers": 443,
+      "ncc": 0.9986
+    },
+    {
+      "rldbd": "blast/blast_178.jpg",
+      "ref": "AgML:blast\\0166_leaf_blast(82).jpg",
+      "d4": 0,
+      "inliers": 425,
+      "ncc": 0.9986
+    },
+    {
+      "rldbd": "blast/blast_182.jpg",
+      "ref": "AgML:blast\\0211_leaf_blast(84).jpg",
+      "d4": 0,
+      "inliers": 430,
+      "ncc": 0.9973
+    },
+    {
+      "rldbd": "blast/blast_183.jpg",
+      "ref": "AgML:blast\\0229_leaf_blast(85).jpg",
+      "d4": 0,
+      "inliers": 466,
+      "ncc": 0.999
+    },
+    {
+      "rldbd": "blast/blast_19.jpg",
+      "ref": "AgML:blast\\0177_leaf_blast(86).jpg",
+      "d4": 0,
+      "inliers": 354,
+      "ncc": 0.9986
+    },
+    {
+      "rldbd": "blast/blast_20.jpg",
+      "ref": "AgML:blast\\0189_leaf_blast(88).jpg",
+      "d4": 0,
+      "inliers": 385,
+      "ncc": 0.9987
+    },
+    {
+      "rldbd": "blast/blast_21.jpg",
+      "ref": "AgML:blast\\0240_leaf_blast(89).jpg",
+      "d4": 0,
+      "inliers": 425,
+      "ncc": 0.9983
+    },
+    {
+      "rldbd": "blast/blast_212.jpg",
+      "ref": "AgML:blast\\0185_leaf_blast(90).jpg",
+      "d4": 0,
+      "inliers": 350,
+      "ncc": 0.9966
+    },
+    {
+      "rldbd": "blast/blast_22.jpg",
+      "ref": "AgML:blast\\0236_leaf_blast(91).jpg",
+      "d4": 0,
+      "inliers": 447,
+      "ncc": 0.9969
+    },
+    {
+      "rldbd": "blast/blast_235.jpg",
+      "ref": "AgML:blast\\0151_leaf_blast(92).jpg",
+      "d4": 0,
+      "inliers": 443,
+      "ncc": 0.9984
+    },
+    {
+      "rldbd": "blast/blast_236.jpg",
+      "ref": "AgML:blast\\0136_leaf_blast(93).jpg",
+      "d4": 0,
+      "inliers": 352,
+      "ncc": 0.9984
+    },
+    {
+      "rldbd": "blast/blast_238.jpg",
+      "ref": "AgML:blast\\0246_leaf_blast(95).jpg",
+      "d4": 0,
+      "inliers": 476,
+      "ncc": 0.9987
+    },
+    {
+      "rldbd": "blast/blast_24.jpg",
+      "ref": "AgML:blast\\0159_leaf_blast(96).jpg",
+      "d4": 0,
+      "inliers": 425,
+      "ncc": 0.9965
+    },
+    {
+      "rldbd": "blast/blast_246.jpg",
+      "ref": "AgML:blast\\0144_leaf_blast(97).jpg",
+      "d4": 0,
+      "inliers": 467,
+      "ncc": 0.9981
+    },
+    {
+      "rldbd": "blast/blast_26.jpg",
+      "ref": "AgML:blast\\0207_leaf_blast(98).jpg",
+      "d4": 0,
+      "inliers": 395,
+      "ncc": 0.9981
+    },
+    {
+      "rldbd": "blast/blast_27.jpg",
+      "ref": "AgML:blast\\0225_leaf_blast(99).jpg",
+      "d4": 0,
+      "inliers": 460,
+      "ncc": 0.9982
+    },
+    {
+      "rldbd": "blast/blast_31.jpg",
+      "ref": "AgML:blast\\0125_leaf_blast(100).jpg",
+      "d4": 0,
+      "inliers": 425,
+      "ncc": 0.9924
+    },
+    {
+      "rldbd": "blast/blast_32.jpg",
+      "ref": "AgML:blast\\0173_leaf_blast(101).jpg",
+      "d4": 0,
+      "inliers": 412,
+      "ncc": 0.9972
+    },
+    {
+      "rldbd": "blast/blast_33.jpg",
+      "ref": "AgML:blast\\0228_leaf_blast(102).jpg",
+      "d4": 0,
+      "inliers": 401,
+      "ncc": 0.9968
+    },
+    {
+      "rldbd": "blast/blast_333.jpg",
+      "ref": "AgML:blast\\0210_leaf_blast(103).jpg",
+      "d4": 0,
+      "inliers": 429,
+      "ncc": 0.9985
+    },
+    {
+      "rldbd": "blast/blast_334.jpg",
+      "ref": "AgML:blast\\0119_leaf_blast(104).jpg",
+      "d4": 0,
+      "inliers": 397,
+      "ncc": 0.9991
+    },
+    {
+      "rldbd": "blast/blast_338.jpg",
+      "ref": "AgML:blast\\0167_leaf_blast(105).jpg",
+      "d4": 0,
+      "inliers": 399,
+      "ncc": 0.9986
+    },
+    {
+      "rldbd": "blast/blast_339.jpg",
+      "ref": "AgML:blast\\0222_leaf_blast(106).jpg",
+      "d4": 0,
+      "inliers": 387,
+      "ncc": 0.9981
+    },
+    {
+      "rldbd": "blast/blast_34.jpg",
+      "ref": "AgML:blast\\0204_leaf_blast(107).jpg",
+      "d4": 0,
+      "inliers": 418,
+      "ncc": 0.9987
+    },
+    {
+      "rldbd": "blast/blast_340.jpg",
+      "ref": "AgML:blast\\0147_leaf_blast(108).jpg",
+      "d4": 0,
+      "inliers": 389,
+      "ncc": 0.9993
+    },
+    {
+      "rldbd": "blast/blast_344.jpg",
+      "ref": "AgML:blast\\0162_leaf_blast(109).jpg",
+      "d4": 0,
+      "inliers": 444,
+      "ncc": 0.998
+    },
+    {
+      "rldbd": "blast/blast_345.jpg",
+      "ref": "AgML:blast\\0143_leaf_blast(110).jpg",
+      "d4": 0,
+      "inliers": 428,
+      "ncc": 0.9958
+    },
+    {
+      "rldbd": "blast/blast_351.jpg",
+      "ref": "AgML:blast\\0158_leaf_blast(111).jpg",
+      "d4": 0,
+      "inliers": 485,
+      "ncc": 0.9985
+    },
+    {
+      "rldbd": "blast/blast_356.jpg",
+      "ref": "AgML:blast\\0243_leaf_blast(112).jpg",
+      "d4": 0,
+      "inliers": 467,
+      "ncc": 0.9991
+    },
+    {
+      "rldbd": "blast/blast_40.jpg",
+      "ref": "AgML:blast\\0238_leaf_blast(116).jpg",
+      "d4": 0,
+      "inliers": 348,
+      "ncc": 0.9966
+    },
+    {
+      "rldbd": "blast/blast_41.jpg",
+      "ref": "AgML:blast\\0187_leaf_blast(117).jpg",
+      "d4": 0,
+      "inliers": 365,
+      "ncc": 0.9974
+    },
+    {
+      "rldbd": "blast/blast_422.jpg",
+      "ref": "AgML:blast\\0179_leaf_blast(119).jpg",
+      "d4": 0,
+      "inliers": 406,
+      "ncc": 0.9988
+    },
+    {
+      "rldbd": "blast/blast_43.jpg",
+      "ref": "AgML:blast\\0160_leaf_blast(120).jpg",
+      "d4": 0,
+      "inliers": 409,
+      "ncc": 0.9965
+    },
+    {
+      "rldbd": "blast/blast_431.jpg",
+      "ref": "AgML:blast\\0145_leaf_blast(121).jpg",
+      "d4": 0,
+      "inliers": 425,
+      "ncc": 0.9982
+    },
+    {
+      "rldbd": "blast/blast_44.jpg",
+      "ref": "AgML:blast\\0194_leaf_blast(122).jpg",
+      "d4": 0,
+      "inliers": 275,
+      "ncc": 0.9961
+    },
+    {
+      "rldbd": "blast/blast_46.jpg",
+      "ref": "AgML:blast\\0245_leaf_blast(123).jpg",
+      "d4": 0,
+      "inliers": 415,
+      "ncc": 0.9962
+    },
+    {
+      "rldbd": "blast/blast_47.jpg",
+      "ref": "AgML:blast\\0150_leaf_blast(124).jpg",
+      "d4": 0,
+      "inliers": 426,
+      "ncc": 0.9975
+    },
+    {
+      "rldbd": "blast/blast_57.jpg",
+      "ref": "AgML:blast\\0186_leaf_blast(126).jpg",
+      "d4": 0,
+      "inliers": 426,
+      "ncc": 0.9985
+    },
+    {
+      "rldbd": "blast/blast_65.jpg",
+      "ref": "AgML:blast\\0180_leaf_blast(128).jpg",
+      "d4": 0,
+      "inliers": 434,
+      "ncc": 0.9967
+    },
+    {
+      "rldbd": "blast/blast_651.jpg",
+      "ref": "AgML:blast\\0132_leaf_blast(129).jpg",
+      "d4": 0,
+      "inliers": 424,
+      "ncc": 0.9984
+    },
+    {
+      "rldbd": "blast/blast_66.jpg",
+      "ref": "AgML:blast\\0176_leaf_blast(130).jpg",
+      "d4": 6,
+      "inliers": 440,
+      "ncc": 0.997
+    },
+    {
+      "rldbd": "blast/blast_664.jpg",
+      "ref": "AgML:blast\\0128_leaf_blast(131).jpg",
+      "d4": 0,
+      "inliers": 447,
+      "ncc": 0.9967
+    },
+    {
+      "rldbd": "blast/blast_67.jpg",
+      "ref": "AgML:blast\\0212_leaf_blast(132).jpg",
+      "d4": 0,
+      "inliers": 433,
+      "ncc": 0.9976
+    },
+    {
+      "rldbd": "blast/blast_684.jpg",
+      "ref": "AgML:brown_spot\\0511_brown_spot(142).jpg",
+      "d4": 6,
+      "inliers": 261,
+      "ncc": 0.8393
+    },
+    {
+      "rldbd": "blast/blast_685.jpg",
+      "ref": "AgML:brown_spot\\0511_brown_spot(142).jpg",
+      "d4": 6,
+      "inliers": 344,
+      "ncc": 0.8971
+    },
+    {
+      "rldbd": "brown_spot/brown spot_1.jpg",
+      "ref": "AgML:brown_spot\\0398_brown_spot(80).jpg",
+      "d4": 0,
+      "inliers": 477,
+      "ncc": 0.9981
+    },
+    {
+      "rldbd": "brown_spot/brown spot_104.jpg",
+      "ref": "AgML:brown_spot\\0421_brown_spot(81).jpg",
+      "d4": 0,
+      "inliers": 446,
+      "ncc": 0.9978
+    },
+    {
+      "rldbd": "brown_spot/brown spot_1042.jpg",
+      "ref": "AgML:brown_spot\\0540_brown_spot(82).jpg",
+      "d4": 0,
+      "inliers": 401,
+      "ncc": 0.9993
+    },
+    {
+      "rldbd": "brown_spot/brown spot_1089.jpg",
+      "ref": "AgML:brown_spot\\0471_brown_spot(83).jpg",
+      "d4": 6,
+      "inliers": 177,
+      "ncc": 0.8772
+    },
+    {
+      "rldbd": "brown_spot/brown spot_1091.jpg",
+      "ref": "AgML:brown_spot\\0471_brown_spot(83).jpg",
+      "d4": 4,
+      "inliers": 90,
+      "ncc": 0.7705
+    },
+    {
+      "rldbd": "brown_spot/brown spot_1092.jpg",
+      "ref": "AgML:brown_spot\\0471_brown_spot(83).jpg",
+      "d4": 2,
+      "inliers": 166,
+      "ncc": 0.8759
+    },
+    {
+      "rldbd": "brown_spot/brown spot_1093.jpg",
+      "ref": "AgML:brown_spot\\0471_brown_spot(83).jpg",
+      "d4": 4,
+      "inliers": 144,
+      "ncc": 0.8461
+    },
+    {
+      "rldbd": "brown_spot/brown spot_1094.jpg",
+      "ref": "AgML:brown_spot\\0471_brown_spot(83).jpg",
+      "d4": 0,
+      "inliers": 347,
+      "ncc": 0.9983
+    },
+    {
+      "rldbd": "brown_spot/brown spot_1096.jpg",
+      "ref": "AgML:brown_spot\\0471_brown_spot(83).jpg",
+      "d4": 4,
+      "inliers": 137,
+      "ncc": 0.8322
+    },
+    {
+      "rldbd": "brown_spot/brown spot_1100.jpg",
+      "ref": "AgML:brown_spot\\0384_brown_spot(84).jpg",
+      "d4": 4,
+      "inliers": 361,
+      "ncc": 0.9138
+    },
+    {
+      "rldbd": "brown_spot/brown spot_1101.jpg",
+      "ref": "AgML:brown_spot\\0384_brown_spot(84).jpg",
+      "d4": 0,
+      "inliers": 510,
+      "ncc": 0.9989
+    },
+    {
+      "rldbd": "brown_spot/brown spot_1102.jpg",
+      "ref": "AgML:brown_spot\\0384_brown_spot(84).jpg",
+      "d4": 4,
+      "inliers": 282,
+      "ncc": 0.8566
+    },
+    {
+      "rldbd": "brown_spot/brown spot_1103.jpg",
+      "ref": "AgML:brown_spot\\0384_brown_spot(84).jpg",
+      "d4": 4,
+      "inliers": 242,
+      "ncc": 0.7911
+    },
+    {
+      "rldbd": "brown_spot/brown spot_1105.jpg",
+      "ref": "AgML:brown_spot\\0384_brown_spot(84).jpg",
+      "d4": 4,
+      "inliers": 295,
+      "ncc": 0.8884
+    },
+    {
+      "rldbd": "brown_spot/brown spot_1106.jpg",
+      "ref": "AgML:brown_spot\\0384_brown_spot(84).jpg",
+      "d4": 4,
+      "inliers": 317,
+      "ncc": 0.8899
+    },
+    {
+      "rldbd": "brown_spot/brown spot_1111.jpg",
+      "ref": "AgML:brown_spot\\0384_brown_spot(84).jpg",
+      "d4": 4,
+      "inliers": 274,
+      "ncc": 0.8379
+    },
+    {
+      "rldbd": "brown_spot/brown spot_1180.jpg",
+      "ref": "AgML:brown_spot\\0406_brown_spot(85).jpg",
+      "d4": 0,
+      "inliers": 426,
+      "ncc": 0.9978
+    },
+    {
+      "rldbd": "brown_spot/brown spot_1216.jpg",
+      "ref": "AgML:brown_spot\\0526_brown_spot(86).jpg",
+      "d4": 0,
+      "inliers": 488,
+      "ncc": 0.9981
+    },
+    {
+      "rldbd": "brown_spot/brown spot_1217.jpg",
+      "ref": "AgML:brown_spot\\0526_brown_spot(86).jpg",
+      "d4": 6,
+      "inliers": 381,
+      "ncc": 0.9082
+    },
+    {
+      "rldbd": "brown_spot/brown spot_1218.jpg",
+      "ref": "AgML:brown_spot\\0526_brown_spot(86).jpg",
+      "d4": 6,
+      "inliers": 371,
+      "ncc": 0.8824
+    },
+    {
+      "rldbd": "brown_spot/brown spot_1220.jpg",
+      "ref": "AgML:brown_spot\\0526_brown_spot(86).jpg",
+      "d4": 6,
+      "inliers": 364,
+      "ncc": 0.8796
+    },
+    {
+      "rldbd": "brown_spot/brown spot_1221.jpg",
+      "ref": "AgML:brown_spot\\0526_brown_spot(86).jpg",
+      "d4": 4,
+      "inliers": 361,
+      "ncc": 0.9225
+    },
+    {
+      "rldbd": "brown_spot/brown spot_1222.jpg",
+      "ref": "AgML:brown_spot\\0526_brown_spot(86).jpg",
+      "d4": 6,
+      "inliers": 343,
+      "ncc": 0.9103
+    },
+    {
+      "rldbd": "brown_spot/brown spot_1233.jpg",
+      "ref": "AgML:brown_spot\\0457_brown_spot(87).jpg",
+      "d4": 0,
+      "inliers": 344,
+      "ncc": 0.9953
+    },
+    {
+      "rldbd": "brown_spot/brown spot_1316.jpg",
+      "ref": "AgML:brown_spot\\0378_brown_spot(88).jpg",
+      "d4": 0,
+      "inliers": 389,
+      "ncc": 0.9291
+    },
+    {
+      "rldbd": "brown_spot/brown spot_1317.jpg",
+      "ref": "AgML:brown_spot\\0378_brown_spot(88).jpg",
+      "d4": 0,
+      "inliers": 480,
+      "ncc": 0.9988
+    },
+    {
+      "rldbd": "brown_spot/brown spot_1329.jpg",
+      "ref": "AgML:brown_spot\\0452_brown_spot(89).jpg",
+      "d4": 0,
+      "inliers": 497,
+      "ncc": 0.9975
+    },
+    {
+      "rldbd": "brown_spot/brown spot_1329.jpg",
+      "ref": "AgML:brown_spot\\0506_brown_spot(67).jpg",
+      "d4": 0,
+      "inliers": 497,
+      "ncc": 0.9975
+    },
+    {
+      "rldbd": "brown_spot/brown spot_1431.jpg",
+      "ref": "AgML:brown_spot\\0375_brown_spot(90).jpg",
+      "d4": 0,
+      "inliers": 496,
+      "ncc": 0.9961
+    },
+    {
+      "rldbd": "brown_spot/brown spot_1563.jpg",
+      "ref": "AgML:brown_spot\\0447_brown_spot(91).jpg",
+      "d4": 0,
+      "inliers": 504,
+      "ncc": 0.9973
+    },
+    {
+      "rldbd": "brown_spot/brown spot_162.jpg",
+      "ref": "AgML:brown_spot\\0514_brown_spot(92).jpg",
+      "d4": 0,
+      "inliers": 422,
+      "ncc": 0.9979
+    },
+    {
+      "rldbd": "brown_spot/brown spot_1647.jpg",
+      "ref": "AgML:brown_spot\\0491_brown_spot(93).jpg",
+      "d4": 0,
+      "inliers": 492,
+      "ncc": 0.9993
+    },
+    {
+      "rldbd": "brown_spot/brown spot_172.jpg",
+      "ref": "AgML:brown_spot\\0501_brown_spot(96).jpg",
+      "d4": 0,
+      "inliers": 467,
+      "ncc": 0.9991
+    },
+    {
+      "rldbd": "brown_spot/brown spot_173.jpg",
+      "ref": "AgML:brown_spot\\0478_brown_spot(97).jpg",
+      "d4": 0,
+      "inliers": 430,
+      "ncc": 0.9979
+    },
+    {
+      "rldbd": "brown_spot/brown spot_1774.jpg",
+      "ref": "AgML:brown_spot\\0404_brown_spot(98).jpg",
+      "d4": 4,
+      "inliers": 358,
+      "ncc": 0.8873
+    },
+    {
+      "rldbd": "brown_spot/brown spot_1775.jpg",
+      "ref": "AgML:brown_spot\\0404_brown_spot(98).jpg",
+      "d4": 0,
+      "inliers": 485,
+      "ncc": 0.9988
+    },
+    {
+      "rldbd": "brown_spot/brown spot_1776.jpg",
+      "ref": "AgML:brown_spot\\0404_brown_spot(98).jpg",
+      "d4": 2,
+      "inliers": 388,
+      "ncc": 0.9281
+    },
+    {
+      "rldbd": "brown_spot/brown spot_1846.jpg",
+      "ref": "AgML:brown_spot\\0429_brown_spot(99).jpg",
+      "d4": 0,
+      "inliers": 388,
+      "ncc": 0.9971
+    },
+    {
+      "rldbd": "brown_spot/brown spot_2.jpg",
+      "ref": "AgML:brown_spot\\0458_brown_spot(100).jpg",
+      "d4": 0,
+      "inliers": 506,
+      "ncc": 0.9977
+    },
+    {
+      "rldbd": "brown_spot/brown spot_21.jpg",
+      "ref": "AgML:brown_spot\\0528_brown_spot(101).jpg",
+      "d4": 0,
+      "inliers": 365,
+      "ncc": 0.9953
+    },
+    {
+      "rldbd": "brown_spot/brown spot_2107.jpg",
+      "ref": "AgML:brown_spot\\0411_brown_spot(102).jpg",
+      "d4": 4,
+      "inliers": 357,
+      "ncc": 0.8607
+    },
+    {
+      "rldbd": "brown_spot/brown spot_2108.jpg",
+      "ref": "AgML:brown_spot\\0411_brown_spot(102).jpg",
+      "d4": 0,
+      "inliers": 495,
+      "ncc": 0.9964
+    },
+    {
+      "rldbd": "brown_spot/brown spot_2109.jpg",
+      "ref": "AgML:brown_spot\\0411_brown_spot(102).jpg",
+      "d4": 4,
+      "inliers": 373,
+      "ncc": 0.8701
+    },
+    {
+      "rldbd": "brown_spot/brown spot_2110.jpg",
+      "ref": "AgML:brown_spot\\0411_brown_spot(102).jpg",
+      "d4": 6,
+      "inliers": 319,
+      "ncc": 0.7786
+    },
+    {
+      "rldbd": "brown_spot/brown spot_2111.jpg",
+      "ref": "AgML:brown_spot\\0411_brown_spot(102).jpg",
+      "d4": 4,
+      "inliers": 332,
+      "ncc": 0.8566
+    },
+    {
+      "rldbd": "brown_spot/brown spot_2112.jpg",
+      "ref": "AgML:brown_spot\\0411_brown_spot(102).jpg",
+      "d4": 6,
+      "inliers": 306,
+      "ncc": 0.769
+    },
+    {
+      "rldbd": "brown_spot/brown spot_2113.jpg",
+      "ref": "AgML:brown_spot\\0411_brown_spot(102).jpg",
+      "d4": 4,
+      "inliers": 315,
+      "ncc": 0.8009
+    },
+    {
+      "rldbd": "brown_spot/brown spot_2114.jpg",
+      "ref": "AgML:brown_spot\\0411_brown_spot(102).jpg",
+      "d4": 6,
+      "inliers": 297,
+      "ncc": 0.7916
+    },
+    {
+      "rldbd": "brown_spot/brown spot_2115.jpg",
+      "ref": "AgML:brown_spot\\0388_brown_spot(103).jpg",
+      "d4": 0,
+      "inliers": 462,
+      "ncc": 0.9699
+    },
+    {
+      "rldbd": "brown_spot/brown spot_2116.jpg",
+      "ref": "AgML:brown_spot\\0388_brown_spot(103).jpg",
+      "d4": 0,
+      "inliers": 491,
+      "ncc": 0.9989
+    },
+    {
+      "rldbd": "brown_spot/brown spot_2117.jpg",
+      "ref": "AgML:brown_spot\\0388_brown_spot(103).jpg",
+      "d4": 4,
+      "inliers": 370,
+      "ncc": 0.9162
+    },
+    {
+      "rldbd": "brown_spot/brown spot_2118.jpg",
+      "ref": "AgML:brown_spot\\0388_brown_spot(103).jpg",
+      "d4": 6,
+      "inliers": 400,
+      "ncc": 0.9566
+    },
+    {
+      "rldbd": "brown_spot/brown spot_2119.jpg",
+      "ref": "AgML:brown_spot\\0388_brown_spot(103).jpg",
+      "d4": 0,
+      "inliers": 387,
+      "ncc": 0.9487
+    },
+    {
+      "rldbd": "brown_spot/brown spot_2120.jpg",
+      "ref": "AgML:brown_spot\\0388_brown_spot(103).jpg",
+      "d4": 6,
+      "inliers": 341,
+      "ncc": 0.8737
+    },
+    {
+      "rldbd": "brown_spot/brown spot_2121.jpg",
+      "ref": "AgML:brown_spot\\0388_brown_spot(103).jpg",
+      "d4": 2,
+      "inliers": 345,
+      "ncc": 0.9081
+    },
+    {
+      "rldbd": "brown_spot/brown spot_2122.jpg",
+      "ref": "AgML:brown_spot\\0388_brown_spot(103).jpg",
+      "d4": 4,
+      "inliers": 321,
+      "ncc": 0.8889
+    },
+    {
+      "rldbd": "brown_spot/brown spot_2123.jpg",
+      "ref": "AgML:brown_spot\\0388_brown_spot(103).jpg",
+      "d4": 6,
+      "inliers": 305,
+      "ncc": 0.8661
+    },
+    {
+      "rldbd": "brown_spot/brown spot_2139.jpg",
+      "ref": "AgML:brown_spot\\0466_brown_spot(104).jpg",
+      "d4": 4,
+      "inliers": 132,
+      "ncc": 0.7526
+    },
+    {
+      "rldbd": "brown_spot/brown spot_2140.jpg",
+      "ref": "AgML:brown_spot\\0466_brown_spot(104).jpg",
+      "d4": 0,
+      "inliers": 506,
+      "ncc": 0.9987
+    },
+    {
+      "rldbd": "brown_spot/brown spot_2145.jpg",
+      "ref": "AgML:brown_spot\\0536_brown_spot(105).jpg",
+      "d4": 0,
+      "inliers": 514,
+      "ncc": 0.9988
+    },
+    {
+      "rldbd": "brown_spot/brown spot_2169.jpg",
+      "ref": "AgML:brown_spot\\0420_brown_spot(106).jpg",
+      "d4": 0,
+      "inliers": 506,
+      "ncc": 0.9986
+    },
+    {
+      "rldbd": "brown_spot/brown spot_2170.jpg",
+      "ref": "AgML:brown_spot\\0420_brown_spot(106).jpg",
+      "d4": 4,
+      "inliers": 276,
+      "ncc": 0.8344
+    },
+    {
+      "rldbd": "brown_spot/brown spot_237.jpg",
+      "ref": "AgML:brown_spot\\0396_brown_spot(107).jpg",
+      "d4": 0,
+      "inliers": 410,
+      "ncc": 0.9979
+    },
+    {
+      "rldbd": "brown_spot/brown spot_250.jpg",
+      "ref": "AgML:brown_spot\\0487_brown_spot(108).jpg",
+      "d4": 0,
+      "inliers": 441,
+      "ncc": 0.9971
+    },
+    {
+      "rldbd": "brown_spot/brown spot_251.jpg",
+      "ref": "AgML:brown_spot\\0487_brown_spot(108).jpg",
+      "d4": 6,
+      "inliers": 13,
+      "ncc": 0.4601
+    },
+    {
+      "rldbd": "brown_spot/brown spot_275.jpg",
+      "ref": "AgML:brown_spot\\0481_brown_spot(110).jpg",
+      "d4": 0,
+      "inliers": 434,
+      "ncc": 0.9984
+    },
+    {
+      "rldbd": "brown_spot/brown spot_281.jpg",
+      "ref": "AgML:brown_spot\\0505_brown_spot(111).jpg",
+      "d4": 0,
+      "inliers": 442,
+      "ncc": 0.9986
+    },
+    {
+      "rldbd": "brown_spot/brown spot_32.jpg",
+      "ref": "AgML:brown_spot\\0436_brown_spot(112).jpg",
+      "d4": 0,
+      "inliers": 444,
+      "ncc": 0.9987
+    },
+    {
+      "rldbd": "brown_spot/brown spot_320.jpg",
+      "ref": "AgML:brown_spot\\0362_brown_spot(113).jpg",
+      "d4": 0,
+      "inliers": 332,
+      "ncc": 0.9974
+    },
+    {
+      "rldbd": "brown_spot/brown spot_334.jpg",
+      "ref": "AgML:brown_spot\\0489_brown_spot(114).jpg",
+      "d4": 0,
+      "inliers": 474,
+      "ncc": 0.9985
+    },
+    {
+      "rldbd": "brown_spot/brown spot_363.jpg",
+      "ref": "AgML:brown_spot\\0513_brown_spot(115).jpg",
+      "d4": 0,
+      "inliers": 440,
+      "ncc": 0.9983
+    },
+    {
+      "rldbd": "brown_spot/brown spot_365.jpg",
+      "ref": "AgML:brown_spot\\0442_brown_spot(116).jpg",
+      "d4": 0,
+      "inliers": 469,
+      "ncc": 0.9988
+    },
+    {
+      "rldbd": "brown_spot/brown spot_366.jpg",
+      "ref": "AgML:brown_spot\\0369_brown_spot(117).jpg",
+      "d4": 0,
+      "inliers": 495,
+      "ncc": 0.9986
+    },
+    {
+      "rldbd": "brown_spot/brown spot_374.jpg",
+      "ref": "AgML:brown_spot\\0464_brown_spot(118).jpg",
+      "d4": 0,
+      "inliers": 434,
+      "ncc": 0.9964
+    },
+    {
+      "rldbd": "brown_spot/brown spot_375.jpg",
+      "ref": "AgML:brown_spot\\0535_brown_spot(119).jpg",
+      "d4": 0,
+      "inliers": 388,
+      "ncc": 0.9952
+    },
+    {
+      "rldbd": "brown_spot/brown spot_376.jpg",
+      "ref": "AgML:brown_spot\\0502_brown_spot(120).jpg",
+      "d4": 0,
+      "inliers": 444,
+      "ncc": 0.9981
+    },
+    {
+      "rldbd": "brown_spot/brown spot_377.jpg",
+      "ref": "AgML:brown_spot\\0477_brown_spot(121).jpg",
+      "d4": 0,
+      "inliers": 430,
+      "ncc": 0.9979
+    },
+    {
+      "rldbd": "brown_spot/brown spot_391.jpg",
+      "ref": "AgML:brown_spot\\0360_brown_spot(122).jpg",
+      "d4": 0,
+      "inliers": 432,
+      "ncc": 0.9978
+    },
+    {
+      "rldbd": "brown_spot/brown spot_392.jpg",
+      "ref": "AgML:brown_spot\\0515_brown_spot(124).jpg",
+      "d4": 0,
+      "inliers": 442,
+      "ncc": 0.9986
+    },
+    {
+      "rldbd": "brown_spot/brown spot_393.jpg",
+      "ref": "AgML:brown_spot\\0490_brown_spot(125).jpg",
+      "d4": 0,
+      "inliers": 455,
+      "ncc": 0.998
+    },
+    {
+      "rldbd": "brown_spot/brown spot_4.jpg",
+      "ref": "AgML:brown_spot\\0374_brown_spot(126).jpg",
+      "d4": 0,
+      "inliers": 426,
+      "ncc": 0.998
+    },
+    {
+      "rldbd": "brown_spot/brown spot_440.jpg",
+      "ref": "AgML:brown_spot\\0448_brown_spot(127).jpg",
+      "d4": 0,
+      "inliers": 432,
+      "ncc": 0.9974
+    },
+    {
+      "rldbd": "brown_spot/brown spot_446.jpg",
+      "ref": "AgML:brown_spot\\0530_brown_spot(128).jpg",
+      "d4": 0,
+      "inliers": 451,
+      "ncc": 0.998
+    },
+    {
+      "rldbd": "brown_spot/brown spot_45.jpg",
+      "ref": "AgML:brown_spot\\0461_brown_spot(129).jpg",
+      "d4": 0,
+      "inliers": 439,
+      "ncc": 0.9978
+    },
+    {
+      "rldbd": "brown_spot/brown spot_453.jpg",
+      "ref": "AgML:brown_spot\\0527_brown_spot(130).jpg",
+      "d4": 0,
+      "inliers": 474,
+      "ncc": 0.9986
+    },
+    {
+      "rldbd": "brown_spot/brown spot_459.jpg",
+      "ref": "AgML:brown_spot\\0456_brown_spot(131).jpg",
+      "d4": 0,
+      "inliers": 465,
+      "ncc": 0.9987
+    },
+    {
+      "rldbd": "brown_spot/brown spot_462.jpg",
+      "ref": "AgML:brown_spot\\0382_brown_spot(132).jpg",
+      "d4": 0,
+      "inliers": 425,
+      "ncc": 0.9922
+    },
+    {
+      "rldbd": "brown_spot/brown spot_48.jpg",
+      "ref": "AgML:brown_spot\\0408_brown_spot(133).jpg",
+      "d4": 0,
+      "inliers": 454,
+      "ncc": 0.9978
+    },
+    {
+      "rldbd": "brown_spot/brown spot_5.jpg",
+      "ref": "AgML:brown_spot\\0541_brown_spot(134).jpg",
+      "d4": 0,
+      "inliers": 460,
+      "ncc": 0.998
+    },
+    {
+      "rldbd": "brown_spot/brown spot_505.jpg",
+      "ref": "AgML:brown_spot\\0470_brown_spot(135).jpg",
+      "d4": 2,
+      "inliers": 424,
+      "ncc": 0.9978
+    },
+    {
+      "rldbd": "brown_spot/brown spot_508.jpg",
+      "ref": "AgML:brown_spot\\0397_brown_spot(136).jpg",
+      "d4": 0,
+      "inliers": 457,
+      "ncc": 0.9968
+    },
+    {
+      "rldbd": "brown_spot/brown spot_527.jpg",
+      "ref": "AgML:brown_spot\\0422_brown_spot(137).jpg",
+      "d4": 0,
+      "inliers": 424,
+      "ncc": 0.9952
+    },
+    {
+      "rldbd": "brown_spot/brown spot_557.jpg",
+      "ref": "AgML:brown_spot\\0509_brown_spot(138).jpg",
+      "d4": 0,
+      "inliers": 371,
+      "ncc": 0.9977
+    },
+    {
+      "rldbd": "brown_spot/brown spot_655.jpg",
+      "ref": "AgML:brown_spot\\0484_brown_spot(139).jpg",
+      "d4": 0,
+      "inliers": 515,
+      "ncc": 0.999
+    },
+    {
+      "rldbd": "brown_spot/brown spot_656.jpg",
+      "ref": "AgML:brown_spot\\0368_brown_spot(140).jpg",
+      "d4": 0,
+      "inliers": 527,
+      "ncc": 0.999
+    },
+    {
+      "rldbd": "brown_spot/brown spot_665.jpg",
+      "ref": "AgML:brown_spot\\0441_brown_spot(141).jpg",
+      "d4": 0,
+      "inliers": 472,
+      "ncc": 0.9983
+    },
+    {
+      "rldbd": "brown_spot/brown spot_686.jpg",
+      "ref": "AgML:brown_spot\\0511_brown_spot(142).jpg",
+      "d4": 0,
+      "inliers": 502,
+      "ncc": 0.9989
+    },
+    {
+      "rldbd": "brown_spot/brown spot_687.jpg",
+      "ref": "AgML:brown_spot\\0511_brown_spot(142).jpg",
+      "d4": 6,
+      "inliers": 418,
+      "ncc": 0.9746
+    },
+    {
+      "rldbd": "brown_spot/brown spot_688.jpg",
+      "ref": "AgML:brown_spot\\0511_brown_spot(142).jpg",
+      "d4": 6,
+      "inliers": 326,
+      "ncc": 0.8572
+    },
+    {
+      "rldbd": "brown_spot/brown spot_7.jpg",
+      "ref": "AgML:brown_spot\\0486_brown_spot(143).jpg",
+      "d4": 0,
+      "inliers": 351,
+      "ncc": 0.996
+    },
+    {
+      "rldbd": "brown_spot/brown spot_71.jpg",
+      "ref": "AgML:brown_spot\\0377_brown_spot(144).jpg",
+      "d4": 0,
+      "inliers": 459,
+      "ncc": 0.9971
+    },
+    {
+      "rldbd": "brown_spot/brown spot_716.jpg",
+      "ref": "AgML:brown_spot\\0450_brown_spot(145).jpg",
+      "d4": 0,
+      "inliers": 527,
+      "ncc": 0.9994
+    },
+    {
+      "rldbd": "brown_spot/brown spot_72.jpg",
+      "ref": "AgML:brown_spot\\0518_brown_spot(146).jpg",
+      "d4": 0,
+      "inliers": 428,
+      "ncc": 0.9983
+    },
+    {
+      "rldbd": "brown_spot/brown spot_738.jpg",
+      "ref": "AgML:brown_spot\\0494_brown_spot(147).jpg",
+      "d4": 6,
+      "inliers": 257,
+      "ncc": 0.7159
+    },
+    {
+      "rldbd": "brown_spot/brown spot_739.jpg",
+      "ref": "AgML:brown_spot\\0494_brown_spot(147).jpg",
+      "d4": 0,
+      "inliers": 556,
+      "ncc": 0.9991
+    },
+    {
+      "rldbd": "brown_spot/brown spot_747.jpg",
+      "ref": "AgML:brown_spot\\0387_brown_spot(148).jpg",
+      "d4": 0,
+      "inliers": 511,
+      "ncc": 0.9986
+    },
+    {
+      "rldbd": "brown_spot/brown spot_75.jpg",
+      "ref": "AgML:brown_spot\\0412_brown_spot(149).jpg",
+      "d4": 0,
+      "inliers": 442,
+      "ncc": 0.9987
+    },
+    {
+      "rldbd": "brown_spot/brown spot_77.jpg",
+      "ref": "AgML:brown_spot\\0392_brown_spot(150).jpg",
+      "d4": 0,
+      "inliers": 422,
+      "ncc": 0.9979
+    },
+    {
+      "rldbd": "brown_spot/brown spot_80.jpg",
+      "ref": "AgML:brown_spot\\0534_brown_spot(152).jpg",
+      "d4": 0,
+      "inliers": 413,
+      "ncc": 0.9973
+    },
+    {
+      "rldbd": "brown_spot/brown spot_821.jpg",
+      "ref": "AgML:brown_spot\\0465_brown_spot(153).jpg",
+      "d4": 0,
+      "inliers": 482,
+      "ncc": 0.9986
+    },
+    {
+      "rldbd": "brown_spot/brown spot_891.jpg",
+      "ref": "AgML:brown_spot\\0401_brown_spot(154).jpg",
+      "d4": 0,
+      "inliers": 523,
+      "ncc": 0.9994
+    },
+    {
+      "rldbd": "brown_spot/brown spot_945.jpg",
+      "ref": "AgML:brown_spot\\0425_brown_spot(155).jpg",
+      "d4": 0,
+      "inliers": 445,
+      "ncc": 0.9982
+    },
+    {
+      "rldbd": "brown_spot/brown spot_961.jpg",
+      "ref": "AgML:brown_spot\\0543_brown_spot(156).jpg",
+      "d4": 0,
+      "inliers": 516,
+      "ncc": 0.9994
+    },
+    {
+      "rldbd": "brown_spot/brown spot_963.jpg",
+      "ref": "AgML:brown_spot\\0473_brown_spot(157).jpg",
+      "d4": 0,
+      "inliers": 493,
+      "ncc": 0.9992
+    }
+  ]
+}

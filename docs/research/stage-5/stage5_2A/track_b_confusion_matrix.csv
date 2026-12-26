@@ -1,0 +1,5 @@
+true\pred,bacterial_leaf_blight,blast,brown_spot,normal
+bacterial_leaf_blight,0,0,0,0
+blast,1,0,0,0
+brown_spot,9,5,7,1
+normal,12,20,9,54

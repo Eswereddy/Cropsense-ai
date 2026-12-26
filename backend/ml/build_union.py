@@ -40,7 +40,7 @@ def main():
 
     for p in sorted((pv / "color").rglob("*")):
         if p.suffix.lower() == ".jpg":
-            rel_old = str(p.relative_to(pv / "color"))
+            rel_old = p.relative_to(pv / "color").as_posix()
             cls = p.parent.name
             rel = f"{cls}/pv__{p.name}"
             link(p, color / rel)

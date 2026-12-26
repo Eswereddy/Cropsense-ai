@@ -1,0 +1,98 @@
+{
+  "dataset": "RiceLeafBD (10.17632/kx9rx8p2mz.1)",
+  "raw_target_count": 1030,
+  "exact_sha_unique_count": 956,
+  "intra_sha_dup_groups": 63,
+  "reconstructed_families": 938,
+  "sift_links": 18,
+  "cross_class_families": 0,
+  "counts_raw_by_class": {
+    "bacterial_leaf_blight": 422,
+    "brown_spot": 356,
+    "normal": 252
+  },
+  "counts_sha_unique_by_class": {
+    "bacterial_leaf_blight": 356,
+    "brown_spot": 348,
+    "normal": 252
+  },
+  "counts_families_by_class": {
+    "bacterial_leaf_blight": 342,
+    "brown_spot": 345,
+    "normal": 251
+  },
+  "cross_dataset_exact_sha_hits": [],
+  "cross_dataset_phash_le6_count": 10,
+  "cross_dataset_sift_confirmed": [
+    {
+      "rlbd": "brown_spot/308278744_606334647906871_7109375032890807056_n.jpg",
+      "ref": "AgML:brown_spot\\0482_brown_spot(5).jpg",
+      "d4": 0,
+      "inliers": 707,
+      "ncc": 0.9991
+    },
+    {
+      "rlbd": "brown_spot/309914653_1176550713259738_1105670629556489780_n.jpg",
+      "ref": "AgML:brown_spot\\0365_brown_spot(6).jpg",
+      "d4": 0,
+      "inliers": 544,
+      "ncc": 0.9997
+    },
+    {
+      "rlbd": "brown_spot/309933374_813227523318866_5419753912257273000_n.jpg",
+      "ref": "AgML:brown_spot\\0439_brown_spot(7).jpg",
+      "d4": 0,
+      "inliers": 641,
+      "ncc": 0.9993
+    },
+    {
+      "rlbd": "brown_spot/310062871_1876024519400996_8219913860789849669_n.jpg",
+      "ref": "AgML:brown_spot\\0467_brown_spot(10).jpg",
+      "d4": 0,
+      "inliers": 499,
+      "ncc": 0.9998
+    },
+    {
+      "rlbd": "brown_spot/310070338_1221984858350826_7709976709562904139_n.jpg",
+      "ref": "AgML:brown_spot\\0427_brown_spot(70).jpg",
+      "d4": 0,
+      "inliers": 339,
+      "ncc": 0.9995
+    },
+    {
+      "rlbd": "brown_spot/310070338_1221984858350826_7709976709562904139_n.jpg",
+      "ref": "AgML:brown_spot\\0537_brown_spot(11).jpg",
+      "d4": 0,
+      "inliers": 339,
+      "ncc": 0.9995
+    },
+    {
+      "rlbd": "brown_spot/310818069_530673785156674_5674307323228277295_n.jpg",
+      "ref": "AgML:brown_spot\\0419_brown_spot(12).jpg",
+      "d4": 0,
+      "inliers": 86,
+      "ncc": 0.999
+    },
+    {
+      "rlbd": "brown_spot/310997509_578806160671820_2590837107383300728_n.jpg",
+      "ref": "AgML:brown_spot\\0394_brown_spot(13).jpg",
+      "d4": 0,
+      "inliers": 710,
+      "ncc": 0.9998
+    },
+    {
+      "rlbd": "brown_spot/312473726_1347140749453800_8586112422622010727_n.jpg",
+      "ref": "AgML:brown_spot\\0459_brown_spot(14).jpg",
+      "d4": 2,
+      "inliers": 15,
+      "ncc": 0.9896
+    },
+    {
+      "rlbd": "brown_spot/313037588_1389630804901347_61214276780093632_n.jpg",
+      "ref": "AgML:brown_spot\\0529_brown_spot(15).jpg",
+      "d4": 0,
+      "inliers": 11,
+      "ncc": 0.9908
+    }
+  ]
+}

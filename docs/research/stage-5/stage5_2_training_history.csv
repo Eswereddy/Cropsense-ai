@@ -1,0 +1,2 @@
+status,note
+BLOCKED_STAGE_5_0_5_1,"No Stage 5.2 training executed because Stage 5.0 Kaggle Sec 7(B) clearance and Stage 5.1 compatible CC-BY-4.0 4-class dataset freeze are blocked. Prior RAM-only Paddy Doctor histories reside intact in CropSense_Rice_Stage4_1_Baseline_Training/training_history.csv and CropSense_Rice_Stage4_4_EXP_4_3_P1_Training/training_history.csv."

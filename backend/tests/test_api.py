@@ -49,14 +49,16 @@ def test_image_and_farm_multipart(client):
 
 def test_low_confidence_is_withheld(client):
     from app.main import pipe
-    old = pipe().vision.threshold
-    pipe().vision.threshold = 0.999
+    old, old_smoke = pipe().vision.threshold, pipe().vision.smoke
+    pipe().vision.threshold, pipe().vision.smoke = 0.999, False
     try:
-        r = client.post("/api/predict", files={"image": ("leaf.jpg", _jpeg(), "image/jpeg")}).json()
+        r = client.post("/api/predict", files={"image": ("leaf.jpg", _jpeg(), "image/jpeg")},
+                        data={"farm": json.dumps(SAMPLE_FARM)}).json()
     finally:
-        pipe().vision.threshold = old
+        pipe().vision.threshold, pipe().vision.smoke = old, old_smoke
     d = r["disease"]
     assert d["withheld"] and d["review_recommended"] and d["advice"] is None
+    assert r["yield"]["used_disease_evidence"] is False
     assert any(n["code"] == "low_confidence" for n in r["notes"])
 
 
@@ -87,10 +89,45 @@ def test_farm_schema_has_no_personal_fields():
     assert not banned & set(FarmInput.model_fields)
 
 
-def test_records_log_has_no_image_data(client):
-    recs = client.get("/api/records").json()
+def test_records_log_has_no_image_data(client, monkeypatch):
+    assert client.get("/api/records").status_code == 403
+    monkeypatch.setenv("ADMIN_TOKEN", "tok")
+    assert client.get("/api/records", headers={"X-Admin-Token": "wrong"}).status_code == 403
+    recs = client.get("/api/records", headers={"X-Admin-Token": "tok"}).json()
     assert recs and all(r["explanation"].get("gradcam_png_b64") is None for r in recs)
 
 
-def test_admin_reload_requires_token(client):
+def test_rate_limiting(client, monkeypatch):
+    from app import config
+    from app.main import RateLimiter, state
+    monkeypatch.setattr(config, "AUTH_RATE_PER_MIN", 2)
+    monkeypatch.setattr(config, "TRUST_PROXY", False)
+    old_rl = state["rl"]
+    state["rl"] = RateLimiter()
+    try:
+        # When TRUST_PROXY=False, spoofed X-Forwarded-For headers must be ignored
+        assert client.post("/api/auth/login", json={"username": "nobody", "password": "wrong"},
+                           headers={"X-Forwarded-For": "1.1.1.1"}).status_code == 401
+        assert client.post("/api/auth/login", json={"username": "nobody", "password": "wrong"},
+                           headers={"X-Forwarded-For": "2.2.2.2"}).status_code == 401
+        assert client.post("/api/auth/login", json={"username": "nobody", "password": "wrong"},
+                           headers={"X-Forwarded-For": "3.3.3.3"}).status_code == 429
+
+        # When TRUST_PROXY=True (1 hop), rightmost proxy-appended IP is used, ignoring spoofed prefix
+        monkeypatch.setattr(config, "TRUST_PROXY", True)
+        state["rl"] = RateLimiter()
+        assert client.post("/api/auth/login", json={"username": "nobody", "password": "wrong"},
+                           headers={"X-Forwarded-For": "9.9.9.9, 203.0.113.5"}).status_code == 401
+        assert client.post("/api/auth/login", json={"username": "nobody", "password": "wrong"},
+                           headers={"X-Forwarded-For": "8.8.8.8, 203.0.113.5"}).status_code == 401
+        assert client.post("/api/auth/login", json={"username": "nobody", "password": "wrong"},
+                           headers={"X-Forwarded-For": "7.7.7.7, 203.0.113.5"}).status_code == 429
+    finally:
+        state["rl"] = old_rl
+
+
+def test_admin_reload_requires_token(client, monkeypatch):
     assert client.post("/api/admin/reload").status_code == 403
+    monkeypatch.setenv("ADMIN_TOKEN", "tok")
+    assert client.post("/api/admin/reload", headers={"X-Admin-Token": "wrong"}).status_code == 403
+    assert client.post("/api/admin/reload", headers={"X-Admin-Token": "tok"}).status_code == 200

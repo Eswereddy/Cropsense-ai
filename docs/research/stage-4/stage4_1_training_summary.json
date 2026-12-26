@@ -1,0 +1,220 @@
+{
+  "best_epoch": 6,
+  "best_val_macro_f1": 0.85678,
+  "best_val_loss": 0.687053,
+  "final_test_metrics": {
+    "n": 756,
+    "metrics_backend": "numpy_fallback",
+    "accuracy": 0.89021,
+    "macro_precision": 0.85542,
+    "macro_recall": 0.86556,
+    "macro_f1": 0.85994,
+    "macro_roc_auc_ovr": 0.96873,
+    "confusion_matrix": [
+      [
+        55,
+        13,
+        5,
+        2
+      ],
+      [
+        20,
+        235,
+        9,
+        12
+      ],
+      [
+        0,
+        6,
+        130,
+        6
+      ],
+      [
+        4,
+        3,
+        3,
+        253
+      ]
+    ],
+    "per_class": {
+      "bacterial_leaf_blight": {
+        "support": 75,
+        "accuracy": 0.73333,
+        "precision": 0.6962,
+        "recall": 0.73333,
+        "f1_score": 0.71429,
+        "roc_auc_ovr": 0.92993
+      },
+      "blast": {
+        "support": 276,
+        "accuracy": 0.85145,
+        "precision": 0.9144,
+        "recall": 0.85145,
+        "f1_score": 0.8818,
+        "roc_auc_ovr": 0.96529
+      },
+      "brown_spot": {
+        "support": 142,
+        "accuracy": 0.91549,
+        "precision": 0.88435,
+        "recall": 0.91549,
+        "f1_score": 0.89965,
+        "roc_auc_ovr": 0.9905
+      },
+      "normal": {
+        "support": 263,
+        "accuracy": 0.96198,
+        "precision": 0.92674,
+        "recall": 0.96198,
+        "f1_score": 0.94403,
+        "roc_auc_ovr": 0.98921
+      }
+    },
+    "loss": 0.50323,
+    "weighted_precision": 0.8914,
+    "weighted_recall": 0.89021,
+    "weighted_f1": 0.89018
+  },
+  "variety_summary": {
+    "ADT45": {
+      "n": 517,
+      "correct": 461,
+      "accuracy": 0.89168
+    },
+    "AndraPonni": {
+      "n": 19,
+      "correct": 9,
+      "accuracy": 0.47368
+    },
+    "AtchayaPonni": {
+      "n": 3,
+      "correct": 3,
+      "accuracy": 1.0
+    },
+    "IR20": {
+      "n": 10,
+      "correct": 0,
+      "accuracy": 0.0
+    },
+    "KarnatakaPonni": {
+      "n": 95,
+      "correct": 94,
+      "accuracy": 0.98947
+    },
+    "Onthanel": {
+      "n": 10,
+      "correct": 4,
+      "accuracy": 0.4
+    },
+    "Ponni": {
+      "n": 75,
+      "correct": 75,
+      "accuracy": 1.0
+    },
+    "RR": {
+      "n": 2,
+      "correct": 2,
+      "accuracy": 1.0
+    },
+    "Zonal": {
+      "n": 25,
+      "correct": 25,
+      "accuracy": 1.0
+    }
+  },
+  "qa_flag_summary": {
+    "AMBIGUOUS_SYMPTOM_EXPERT_REVIEW": {
+      "n": 4,
+      "correct": 1,
+      "accuracy": 0.25
+    },
+    "CLEAN_NO_FLAG": {
+      "n": 752,
+      "correct": 672,
+      "accuracy": 0.89362
+    }
+  },
+  "gradcam_summary": {
+    "samples_exported": 12,
+    "classes_covered": [
+      "bacterial_leaf_blight",
+      "blast",
+      "brown_spot",
+      "normal"
+    ],
+    "correct_examples": 8,
+    "misclassified_examples": 4,
+    "gradcam_examples_dir": "C:\\Users\\guruc\\Downloads\\CropSense_Rice_Stage4_1_Baseline_Training\\gradcam_examples",
+    "metadata_csv": "C:\\Users\\guruc\\Downloads\\CropSense_Rice_Stage4_1_Baseline_Training\\gradcam_metadata.csv"
+  },
+  "metrics_backend": "numpy_fallback",
+  "sklearn_metrics_available": false,
+  "sklearn_import_error": "ImportError: DLL load failed while importing _dist_metrics: An Application Control policy has blocked this file.",
+  "weight_files_created": 0,
+  "ephemeral_ram_policy": "Best-epoch model state was held strictly in CPU RAM, evaluated once on test, and discarded cleanly on exit without writing persistent weight files.",
+  "stage": "Stage 4.1 Real Local Baseline Training",
+  "config_path": "C:\\Users\\guruc\\Downloads\\CropSense_Rice_Stage3_0_Training_Design\\training_configuration.yaml",
+  "config_sha256": "D9624A7C2AEFF6A81814BB834241B077FB03AE3454BA287DD006EAD1E89CC956",
+  "parser_used": "stdlib_yaml_fallback",
+  "manifest_sha256": "D29BF9E8A2107B794A3209378593744732CA175DA03968ECD33D6218E03589C5",
+  "pre_training_decode_check": {
+    "checked": 4883,
+    "corrupt": 0
+  },
+  "pretrained_download": {
+    "filename": "mobilenet_v3_small-047dcff4.pth",
+    "size_bytes": 10306551,
+    "size_mb": 9.829,
+    "sha256": "047DCFF4ADDEF86EA5BC2EFF13C9614DC11F47AB1160D0A71A25E7DB994F4E1F",
+    "hash_prefix_verified": "047dcff4",
+    "official_url": "https://download.pytorch.org/models/mobilenet_v3_small-047dcff4.pth",
+    "weight_id": "MobileNet_V3_Small_Weights.IMAGENET1K_V1 (https://download.pytorch.org/models/mobilenet_v3_small-047dcff4.pth)",
+    "download_wall_sec": 3.44,
+    "license": "BSD 3-Clause License (torchvision 0.29.2+cpu)",
+    "temp_cache_removed": true
+  },
+  "model_params": {
+    "total": 1521956,
+    "trainable": 1521956
+  },
+  "reproducibility": {
+    "seed": 42,
+    "pythonhashseed": "42",
+    "cudnn_deterministic": true,
+    "cudnn_benchmark": false,
+    "torch_deterministic_algorithms": true,
+    "cuda_available": false
+  },
+  "epochs_completed": 11,
+  "early_stopped": true,
+  "early_stopping_epoch": 11,
+  "snapshot_ram_mb": 5.8523,
+  "timings": {
+    "total_train_val_wall_sec": 1748.394,
+    "total_train_val_cpu_sec": 14801.078,
+    "single_pass_test_wall_sec": 10.09
+  },
+  "resources": {
+    "start": {
+      "process_rss_mb": 371.53,
+      "process_peak_rss_mb": 371.53,
+      "sys_total_ram_gb": 15.68,
+      "sys_avail_ram_gb": 8.39,
+      "sys_memory_load_pct": 46.0
+    },
+    "post_train": {
+      "process_rss_mb": 490.62,
+      "process_peak_rss_mb": 766.17,
+      "sys_total_ram_gb": 15.68,
+      "sys_avail_ram_gb": 8.76,
+      "sys_memory_load_pct": 44.0
+    },
+    "end": {
+      "process_rss_mb": 461.9,
+      "process_peak_rss_mb": 766.17,
+      "sys_total_ram_gb": 15.68,
+      "sys_avail_ram_gb": 8.76,
+      "sys_memory_load_pct": 44.0
+    }
+  }
+}

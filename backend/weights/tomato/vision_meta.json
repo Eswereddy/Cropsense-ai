@@ -1,0 +1,29 @@
+{
+  "backbone": "efficientnet_b0_timm",
+  "class_names": [
+    "Tomato___Bacterial_spot",
+    "Tomato___Early_blight",
+    "Tomato___Late_blight",
+    "Tomato___Leaf_Mold",
+    "Tomato___Leaf_miner",
+    "Tomato___Magnesium_deficiency",
+    "Tomato___Nitrogen_deficiency",
+    "Tomato___Potassium_deficiency",
+    "Tomato___Septoria_leaf_spot",
+    "Tomato___Spider_mites Two-spotted_spider_mite",
+    "Tomato___Spotted_wilt_virus",
+    "Tomato___Target_Spot",
+    "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
+    "Tomato___Tomato_mosaic_virus",
+    "Tomato___healthy"
+  ],
+  "temperature": 0.7881079912185669,
+  "threshold": 0.5999999999999999,
+  "smoke": false,
+  "val_acc": 0.9329430548163917,
+  "ece_before": 0.04147081173056298,
+  "ece_after": 0.010739724169137843,
+  "epochs": 6,
+  "trained_at": "2026-12-26T08:44:29",
+  "seed": 0
+}

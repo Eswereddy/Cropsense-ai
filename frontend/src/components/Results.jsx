@@ -49,7 +49,7 @@ function ShapChart({ items, t }) {
 
 function ShareOutbreak({ t, rec }) {
   const [st, setSt] = React.useState({ done: false, err: "" });
-  if (!rec.scan_id || !getToken() || st.done === "x") return null;
+  if (!rec.scan_id || !getToken()) return null;
   if (st.done) return <div className="banner info">{t.shared}</div>;
   return (
     <div>
@@ -76,10 +76,12 @@ export default function Results({ t, lang, rec, previewUrl, file, classes = [], 
 
   const download = () => {
     const slim = { ...rec, explanation: { ...ex, gradcam_png_b64: ex.gradcam_png_b64 ? "(omitted)" : null } };
+    const url = URL.createObjectURL(new Blob([JSON.stringify(slim, null, 2)], { type: "application/json" }));
     const a = document.createElement("a");
-    a.href = URL.createObjectURL(new Blob([JSON.stringify(slim, null, 2)], { type: "application/json" }));
+    a.href = url;
     a.download = `cropsense-${rec.id}.json`;
     a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
   };
 
   return (
@@ -129,7 +131,12 @@ export default function Results({ t, lang, rec, previewUrl, file, classes = [], 
                   : d.healthy ? <span className="badge good">{t.healthy}</span>
                   : <span className="badge bad">{d.kind}</span>}
               </p>
-              <div className="dsub">{te ? d.crop_label_te : d.crop_label} · {t.confidence}{d.experimental && <span className="badge warn">{t.expBanner}</span>}</div>
+              <div className="dsub">
+                {te ? d.crop_label_te : d.crop_label} · {t.confidence}: <span className="mono">{pct(d.confidence)}</span>
+                {d.raw_confidence != null && <> · {t.rawConfidence}: <span className="mono">{pct(d.raw_confidence)}</span></>}
+                {d.threshold != null && <> · {t.thresholdLabel}: <span className="mono">{pct(d.threshold)}</span></>}
+                {d.experimental && <span className="badge warn">{t.expBanner}</span>}
+              </div>
             </div>
           </div>
           {d.withheld && <div className="banner warn" style={{ marginTop: 12 }}>{t.withheldBody}</div>}
@@ -159,7 +166,7 @@ export default function Results({ t, lang, rec, previewUrl, file, classes = [], 
         <div className="card">
           <h2>{t.gradcam}</h2>
           <div className="cams">
-            <figure><img src={previewUrl} alt={t.original} /><figcaption>{t.original}</figcaption></figure>
+            {previewUrl && <figure><img src={previewUrl} alt={t.original} /><figcaption>{t.original}</figcaption></figure>}
             <figure><img src={`data:image/png;base64,${ex.gradcam_png_b64}`} alt={t.heat} /><figcaption>{t.heat}</figcaption></figure>
           </div>
           <div className="legend" />
@@ -194,7 +201,7 @@ export default function Results({ t, lang, rec, previewUrl, file, classes = [], 
 
       {rec.guidance?.length > 0 && <Guidance t={t} lang={lang} passages={rec.guidance} />}
 
-      <ShareOutbreak t={t} rec={rec} />
+      <ShareOutbreak key={`share-${rec.id}`} t={t} rec={rec} />
 
       {y && <Revenue t={t} y={y} meta={meta} />}
 
@@ -207,7 +214,7 @@ export default function Results({ t, lang, rec, previewUrl, file, classes = [], 
       )}
 
       <div className="disc">{te ? rec.disclaimer_te : rec.disclaimer_en}</div>
-      <Feedback t={t} lang={lang} rec={rec} file={file} classes={classes} />
+      <Feedback key={`fb-${rec.id}`} t={t} lang={lang} rec={rec} file={file} classes={classes} />
     </div>
   );
 }

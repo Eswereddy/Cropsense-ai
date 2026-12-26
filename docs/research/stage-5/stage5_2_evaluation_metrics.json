@@ -1,0 +1,22 @@
+{
+  "stage": "Stage 5.2",
+  "status": "BLOCKED",
+  "reason": "Prerequisites Stage 5.0 (Paddy Doctor Sec 7(B) weight release restriction) and Stage 5.1 (no compatible leak-free CC-BY-4.0 4-class outdoor alternative) remain unresolved.",
+  "checkpoint_created": false,
+  "prior_ram_only_experiments": {
+    "stage_4_1_baseline": {
+      "val_accuracy": 0.87834,
+      "val_macro_f1": 0.85678,
+      "test_accuracy_n756": 0.89021,
+      "test_macro_f1_n756": 0.85994,
+      "persisted": false
+    },
+    "stage_4_4_exp_4_3_p1": {
+      "val_accuracy_n748": 0.91043,
+      "val_macro_f1_n748": 0.89031,
+      "val_macro_roc_auc": 0.97407,
+      "persisted": false,
+      "test_split_sealed": true
+    }
+  }
+}

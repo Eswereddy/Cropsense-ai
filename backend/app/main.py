@@ -1,14 +1,21 @@
 """CropSense-XAI API.   uvicorn app.main:app --host 0.0.0.0 --port 8000"""
 from __future__ import annotations
 
+import hmac
+import ipaddress
 import json
+import logging
 import os
+import threading
+import time
+from collections import defaultdict, deque
 from contextlib import asynccontextmanager
 from typing import Optional
 
 from fastapi import BackgroundTasks, Body, FastAPI, File, Form, Header, HTTPException, Request, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, PlainTextResponse, Response
+from PIL import Image
 from pydantic import ValidationError
 
 from . import config
@@ -21,6 +28,51 @@ from .services.pipeline import CropSensePipeline
 from .services.whatsapp import WhatsAppBot, extract_messages, verify_signature
 
 state: dict = {}
+log = logging.getLogger("cropsense.api")
+
+
+class RateLimiter:
+    """In-memory per-IP sliding-window rate limiter."""
+
+    def __init__(self):
+        self._hits: dict[str, deque] = defaultdict(deque)
+        self._lock = threading.Lock()
+
+    def allow(self, key: str, limit: int, window: float = 60.0, now: Optional[float] = None) -> bool:
+        if limit <= 0:
+            return True
+        now = time.monotonic() if now is None else now
+        with self._lock:
+            q = self._hits[key]
+            while q and q[0] <= now - window:
+                q.popleft()
+            if len(q) >= limit:
+                return False
+            q.append(now)
+            if len(self._hits) > 10000:
+                stale = [k for k, v in self._hits.items() if not v or v[-1] <= now - window]
+                for k in stale:
+                    del self._hits[k]
+            return True
+
+
+def _client_ip(request: Request) -> str:
+    if config.TRUST_PROXY:
+        xff = request.headers.get("x-forwarded-for", "")
+        parts = [p.strip() for p in xff.split(",") if p.strip()]
+        if parts:
+            cand = parts[-min(len(parts), config.TRUST_PROXY_HOPS)]
+            try:
+                return str(ipaddress.ip_address(cand))
+            except ValueError:
+                pass
+    return request.client.host if request.client else "unknown"
+
+
+def _limit(request: Request, bucket: str, limit: int):
+    rl: Optional[RateLimiter] = state.get("rl")
+    if rl is not None and not rl.allow(f"{bucket}:{_client_ip(request)}", limit):
+        raise HTTPException(429, "Too many requests. Please try again in a minute.")
 
 SAMPLE_FARM = dict(crop="tomato", soil_ph=7.2, nitrogen=240, phosphorus=28, potassium=310, rainfall_mm=520,
                    temperature_c=28, humidity_pct=72, irrigation="borewell", area_acres=2, sowing_month=7,
@@ -29,10 +81,13 @@ SAMPLE_FARM = dict(crop="tomato", soil_ph=7.2, nitrogen=240, phosphorus=28, pota
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
+    if "*" in config.CORS_ORIGINS:
+        log.warning("CORS_ORIGINS allows '*'; restrict it to your frontend origin in production.")
     state["pipe"] = CropSensePipeline()
     state["fb"] = FeedbackStore()
     state["acc"] = AccountStore()
     state["wa"] = WhatsAppBot(pipe)
+    state["rl"] = RateLimiter()
     yield
 
 
@@ -46,7 +101,16 @@ def pipe() -> CropSensePipeline:
 
 @app.get("/api/health")
 def health():
-    return {"ok": True, **pipe().status()}
+    acc = state.get("acc")
+    fb = state.get("fb")
+    return {
+        "ok": True,
+        **pipe().status(),
+        "storage": {
+            "accounts": acc.status() if acc else {"ok": False},
+            "feedback": fb.status() if fb else {"ok": False},
+        },
+    }
 
 
 @app.get("/api/meta")
@@ -66,10 +130,11 @@ def meta():
 
 
 @app.post("/api/predict")
-async def predict(image: Optional[UploadFile] = File(None), farm: Optional[str] = Form(None),
+async def predict(request: Request, image: Optional[UploadFile] = File(None), farm: Optional[str] = Form(None),
                   lang: str = Form("en"), explain: bool = Form(True), save_history: bool = Form(False),
                   authorization: Optional[str] = Header(None)):
     """Multipart: optional leaf `image`, optional `farm` (JSON string). At least one is required."""
+    _limit(request, "predict", config.PREDICT_RATE_PER_MIN)
     lang = "te" if lang == "te" else "en"
     data = None
     if image is not None and image.filename:
@@ -100,12 +165,14 @@ async def predict(image: Optional[UploadFile] = File(None), farm: Optional[str] 
 
 
 @app.post("/api/predict/structured")
-def predict_structured(req: PredictRequest):
+def predict_structured(request: Request, req: PredictRequest):
+    _limit(request, "predict", config.PREDICT_RATE_PER_MIN)
     return pipe().run(None, req.farm.model_dump(), lang=req.lang, explain=req.explain)
 
 
 @app.get("/api/records")
-def records(limit: int = 50):
+def records(limit: int = 50, x_admin_token: Optional[str] = Header(None)):
+    _admin(x_admin_token)
     return list(pipe().history)[: max(1, min(limit, 100))]
 
 
@@ -127,9 +194,7 @@ def reliability_figure():
 
 @app.post("/api/admin/reload")
 def reload_models(x_admin_token: Optional[str] = Header(None)):
-    token = os.getenv("ADMIN_TOKEN")
-    if not token or x_admin_token != token:
-        raise HTTPException(403, "ADMIN_TOKEN not set or wrong")
+    _admin(x_admin_token)
     pipe().reload()
     return pipe().status()
 
@@ -137,16 +202,17 @@ def reload_models(x_admin_token: Optional[str] = Header(None)):
 # ---------------------------------------------------------------- feedback loop (consent-based field data)
 def _admin(token: Optional[str]):
     expected = os.getenv("ADMIN_TOKEN")
-    if not expected or token != expected:
+    if not expected or not token or not hmac.compare_digest(token, expected):
         raise HTTPException(403, "ADMIN_TOKEN not set or wrong")
 
 
 @app.post("/api/feedback")
-async def feedback(record_id: str = Form(...), verdict: str = Form(...), true_label: Optional[str] = Form(None),
+async def feedback(request: Request, record_id: str = Form(...), verdict: str = Form(...), true_label: Optional[str] = Form(None),
                    predicted: Optional[str] = Form(None), confidence: Optional[float] = Form(None),
                    withheld: Optional[bool] = Form(None), lang: str = Form("en"), consent: bool = Form(False),
                    image: Optional[UploadFile] = File(None)):
     """'Was this correct?'. The photo is kept ONLY when consent=true. No names, phone numbers, locations or free text."""
+    _limit(request, "feedback", config.FEEDBACK_RATE_PER_MIN)
     fb: FeedbackStore = state["fb"]
     if not fb.ok:
         raise HTTPException(503, "Feedback storage is unavailable right now")
@@ -163,7 +229,7 @@ async def feedback(record_id: str = Form(...), verdict: str = Form(...), true_la
                       lang="te" if lang == "te" else "en", consent=consent, photo=data)
     except ValueError as e:
         raise HTTPException(422, str(e))
-    except OSError:
+    except (OSError, Image.DecompressionBombError):
         raise HTTPException(422, "Photo could not be read")
 
 
@@ -176,7 +242,7 @@ def feedback_stats():
 @app.get("/api/admin/feedback")
 def feedback_export(x_admin_token: Optional[str] = Header(None), limit: int = 5000):
     _admin(x_admin_token)
-    return state["fb"].export(limit=limit)
+    return state["fb"].export(limit=max(1, min(limit, 5000)))
 
 
 @app.get("/api/admin/feedback/{fid}/photo")
@@ -205,7 +271,8 @@ def _uid(authorization: Optional[str], required: bool = True) -> Optional[int]:
 
 
 @app.post("/api/auth/register")
-def register(body: dict = Body(...)):
+def register(request: Request, body: dict = Body(...)):
+    _limit(request, "auth", config.AUTH_RATE_PER_MIN)
     try:
         return _acc().register(str(body.get("username", "")), str(body.get("password", "")), body.get("district") or None)
     except AuthError as e:
@@ -213,7 +280,8 @@ def register(body: dict = Body(...)):
 
 
 @app.post("/api/auth/login")
-def login(body: dict = Body(...)):
+def login(request: Request, body: dict = Body(...)):
+    _limit(request, "auth", config.AUTH_RATE_PER_MIN)
     try:
         return _acc().login(str(body.get("username", "")), str(body.get("password", "")))
     except AuthError as e:
@@ -232,11 +300,12 @@ def me(authorization: Optional[str] = Header(None)):
 @app.put("/api/me/district")
 def set_district(body: dict = Body(...), authorization: Optional[str] = Header(None)):
     uid = _uid(authorization)
+    district = str(body.get("district", ""))
     try:
-        _acc().set_district(uid, str(body.get("district", "")))
+        _acc().set_district(uid, district)
     except AuthError as e:
         raise HTTPException(422, str(e))
-    return {"district": body["district"]}
+    return {"district": district}
 
 
 @app.delete("/api/me")
@@ -260,8 +329,13 @@ def delete_scan(sid: int, authorization: Optional[str] = Header(None)):
 @app.post("/api/outbreak/report")
 def outbreak_report(body: dict = Body(...), authorization: Optional[str] = Header(None)):
     """Share ONE of your scans anonymously (district + disease only) with the outbreak map."""
+    uid = _uid(authorization)
     try:
-        return _acc().report(_uid(authorization), int(body.get("scan_id", 0)))
+        sid = int(body.get("scan_id"))
+    except (TypeError, ValueError):
+        raise HTTPException(422, "scan_id must be an integer")
+    try:
+        return _acc().report(uid, sid)
     except AuthError as e:
         raise HTTPException(422, str(e))
 
@@ -300,6 +374,16 @@ async def wa_receive(request: Request, tasks: BackgroundTasks):
     raw = await request.body()
     if not verify_signature(raw, request.headers.get("x-hub-signature-256"), bot.app_secret):
         raise HTTPException(403, "Bad signature")
-    for m in extract_messages(json.loads(raw or b"{}")):
+    try:
+        payload = json.loads(raw or b"{}")
+    except json.JSONDecodeError:
+        raise HTTPException(400, "Invalid JSON payload")
+    for m in extract_messages(payload):
         tasks.add_task(bot.handle, m)          # answer Meta immediately; analysis runs after the 200
     return {"ok": True}
+
+
+# ---------------------------------------------------------------- tomato specialist (15 classes + early warning)
+from .tomato_api import build_router as _tomato_router  # noqa: E402
+
+app.include_router(_tomato_router(pipe, _limit))

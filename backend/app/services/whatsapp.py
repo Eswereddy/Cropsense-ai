@@ -16,6 +16,7 @@ import json
 import os
 import re
 import secrets
+import threading
 import time
 import urllib.request
 from collections import defaultdict, deque
@@ -78,8 +79,14 @@ def format_reply(rec: dict, lang: str) -> str:
             lines.append(t["sources"] + ": " + ", ".join(s["url"] for s in g[0]["sources"][:2]))
     else:
         codes = {n["code"] for n in rec.get("notes", [])}
-        note = next((n for n in rec.get("notes", []) if n["code"] in ("not_leaf", "poor_photo")), None)
-        lines.append(("⚠️ " + (note["te"] if te else note["en"])) if note else "⚠️ " + t["hold"])
+        if "bad_image" in codes:
+            lines.append("⚠️ " + t["err"])
+        elif "vision_untrained" in codes:
+            note = next((n for n in rec.get("notes", []) if n["code"] == "vision_untrained"), None)
+            lines.append("⚠️ " + (note["te"] if te else note["en"]))
+        else:
+            note = next((n for n in rec.get("notes", []) if n["code"] in ("not_leaf", "poor_photo")), None)
+            lines.append(("⚠️ " + (note["te"] if te else note["en"])) if note else "⚠️ " + t["hold"])
     q = (rec.get("quality") or {}).get("issues") or []
     if q:
         lines.append(f"📷 {t['tips']}: " + " ".join(i["message"] for i in q[:2]))
@@ -99,6 +106,7 @@ class WhatsAppBot:
         self._salt = secrets.token_bytes(8)
         self.lang: dict[str, str] = {}
         self.hits: dict[str, deque] = defaultdict(deque)
+        self._lock = threading.Lock()
         self._fetch_media, self._send = fetch_media or self._graph_media, send or self._graph_send
 
     def _who(self, phone: str) -> str:
@@ -118,27 +126,37 @@ class WhatsAppBot:
 
     # -- logic ---------------------------------------------------------------------
     def allowed(self, who: str, now: Optional[float] = None) -> bool:
-        now = now or time.time()
-        q = self.hits[who]
-        while q and q[0] < now - 3600:
-            q.popleft()
-        if len(q) >= RATE_PER_HOUR:
-            return False
-        q.append(now)
-        return True
+        now = time.time() if now is None else now
+        with self._lock:
+            q = self.hits[who]
+            while q and q[0] < now - 3600:
+                q.popleft()
+            if len(q) >= RATE_PER_HOUR:
+                return False
+            q.append(now)
+            if len(self.hits) > 10000:
+                stale = [k for k, v in self.hits.items() if not v or v[-1] < now - 3600]
+                for k in stale:
+                    del self.hits[k]
+            return True
 
     def handle(self, m: dict):
         phone, who = m.get("from", ""), self._who(m.get("from", ""))
         kind = m.get("type")
         if kind == "text":
-            body = m["text"]["body"].strip().lower()
-            if body in ("english", "en"):
-                self.lang[who] = "en"
-            elif body in ("తెలుగు", "telugu", "te") or TE_SCRIPT.search(body):
-                self.lang[who] = "te"
-            self._send(phone, HELP[self.lang.get(who, "en")])
+            body = ((m.get("text") or {}).get("body") or "").strip().lower()
+            with self._lock:
+                if body in ("english", "en"):
+                    self.lang[who] = "en"
+                elif body in ("తెలుగు", "telugu", "te") or TE_SCRIPT.search(body):
+                    self.lang[who] = "te"
+                if len(self.lang) > 10000:
+                    self.lang.pop(next(iter(self.lang)))
+                lang = self.lang.get(who, "en")
+            self._send(phone, HELP[lang])
             return
-        lang = self.lang.get(who, "en")
+        with self._lock:
+            lang = self.lang.get(who, "en")
         if kind != "image":
             self._send(phone, HELP[lang])
             return
@@ -146,7 +164,7 @@ class WhatsAppBot:
             self._send(phone, TXT[lang]["busy"])
             return
         try:
-            data = self._fetch_media(m["image"]["id"])
+            data = self._fetch_media((m.get("image") or {})["id"])
             rec = self.pipe().run(data, None, lang=lang, explain=False)
             self._send(phone, format_reply(rec, lang))
         except Exception:

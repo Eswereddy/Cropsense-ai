@@ -25,7 +25,29 @@ DEVICE = os.getenv("DEVICE", "cpu")  # "cuda" if available on your server
 # "auto": use ONNX Runtime when weights/vision.onnx exists (small servers, no torch), else PyTorch.
 VISION_BACKEND = os.getenv("VISION_BACKEND", "auto")  # auto | onnx | torch
 
-CORS_ORIGINS = [o.strip() for o in os.getenv("CORS_ORIGINS", "*").split(",") if o.strip()]
+CORS_DEFAULT = "http://localhost:5173,http://127.0.0.1:5173,http://localhost:8080,http://127.0.0.1:8080"
+
+
+def _parse_cors(raw: str) -> list[str]:
+    origins: list[str] = []
+    for item in raw.split(","):
+        o = item.strip().rstrip("/")
+        if not o:
+            continue
+        if o != "*" and not o.startswith(("http://", "https://")):
+            o = f"https://{o}"
+        origins.append(o)
+    return origins
+
+
+CORS_ORIGINS = _parse_cors(os.getenv("CORS_ORIGINS", CORS_DEFAULT))
+AUTH_SECRET = os.getenv("AUTH_SECRET", "")
+
+TRUST_PROXY = os.getenv("TRUST_PROXY", "0") == "1"
+TRUST_PROXY_HOPS = max(1, int(os.getenv("TRUST_PROXY_HOPS", "1")))
+AUTH_RATE_PER_MIN = int(os.getenv("AUTH_RATE_PER_MIN", "20"))
+PREDICT_RATE_PER_MIN = int(os.getenv("PREDICT_RATE_PER_MIN", "30"))
+FEEDBACK_RATE_PER_MIN = int(os.getenv("FEEDBACK_RATE_PER_MIN", "20"))
 
 # Privacy (paper Sec. V-C): images are processed in memory and never written to disk.
 # Request log keeps only metadata (no image, no name, no address).

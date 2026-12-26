@@ -7,7 +7,6 @@ from __future__ import annotations
 
 import json
 from pathlib import Path
-from typing import Optional
 
 DATA = Path(__file__).resolve().parent.parent / "data" / "guidance.json"
 MIN_SIM = 0.12

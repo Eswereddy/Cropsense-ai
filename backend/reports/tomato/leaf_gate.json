@@ -1,0 +1,11 @@
+{
+ "threshold": 0.8799999999999999,
+ "n_train": 5546,
+ "n_val": 1313,
+ "n_test": 834,
+ "test_leaf_accepted": 0.962,
+ "test_nonleaf_rejected": 1.0,
+ "test_leaf_n": 684,
+ "test_nonleaf_n": 150,
+ "note": "negatives are ImageNet photos; blank walls, screenshots and documents are not covered"
+}

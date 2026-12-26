@@ -31,13 +31,13 @@ def main():
     splits = json.loads((union / "splits.json").read_text())
     imgs = sorted((union / "color").rglob("*.jpg")) + sorted((union / "color").rglob("*.JPG"))
     items = []   # (path, label 1=leaf/0=not, slice)
-    pv = [p for p in imgs if "/pv__" in str(p)]
+    pv = [p for p in imgs if "/pv__" in p.as_posix()]
     for p in rng.sample(pv, min(a.pv_n, len(pv))):
         items.append((p, 1, rng.choice(["train"] * 8 + ["val"] + ["test"])))
     for p in imgs:
-        if "/pv__" in str(p):
+        if "/pv__" in p.as_posix():
             continue
-        rel = str(p.relative_to(union / "color"))
+        rel = p.relative_to(union / "color").as_posix()
         sp = splits.get(rel, "train")
         items.append((p, 1, sp))
     neg = sorted((extra / "nonleaf").glob("*.jpg"))
@@ -66,7 +66,7 @@ def main():
            "test_nonleaf_rejected": round(float((pt[yt == 0] < thr).mean()), 4),
            "test_leaf_n": int((yt == 1).sum()), "test_nonleaf_n": int((yt == 0).sum()),
            "note": "negatives are ImageNet photos; blank walls, screenshots and documents are not covered"}
-    pdt = [i for i in np.where(sl == "test")[0] if "/pd__test" in str(items[i][0])]
+    pdt = [i for i in np.where(sl == "test")[0] if "/pd__test" in items[i][0].as_posix()]
     if pdt:
         res["plantdoc_test_leaf_accepted"] = round(float((np.array([z(np.arange(len(sl)) == i)[0] for i in pdt]) >= thr).mean()), 4)
     print(json.dumps(res, indent=1))

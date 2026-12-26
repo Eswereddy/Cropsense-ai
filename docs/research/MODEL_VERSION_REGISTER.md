@@ -1,0 +1,10 @@
+# Model Version Register
+
+| Version ID | Component | Architecture & Classes | Training Data & License | Persistence & Location | Verification State |
+|---|---|---|---|---|---|
+| **`cropsense-xai-0.1.0` (`vision.onnx`)** | **Shipping App Vision Model** | `efficientnet_b0_timm` ONNX + analytical NumPy head/Grad-CAM (`47` classes; includes `3` experimental rice disease classes, `0` healthy rice) | PlantVillage (`CC0`) + PlantDoc (`CC BY 4.0`) + small cotton/rice (`7,818` imgs) | **ACTIVE**: `backend/weights/{vision.onnx, vision_head.npz, vision_meta.json, ood.npz}` | **VERIFIED** (`PlantVillage 94.82%`, `PlantDoc 57.63%`, live ONNX + Grad-CAM PASS) |
+| **`cropsense-xai-0.1.0` (`yield.joblib`)** | **Shipping App Yield Model** | Structured + Fused `XGBoost` + `TreeSHAP` | `12,600` synthetic simulation rows (`synthetic_training_data: true`) | **ACTIVE**: `backend/weights/yield.joblib` | **VERIFIED** (pipeline & SHAP PASS; synthetic disclaimer enforced) |
+| **`PD-MNV3S-Stage4.1`** | Research Baseline | `MobileNetV3-Small` (`4` rice classes) | Paddy Doctor (`4,883` Stage 2.7 clean; Kaggle `Sec 7(B)`) | **RAM-ONLY (0 saved)** | **AUDITED (`Stage 4.2`)**: `val_macro_f1=85.68%`, `test_acc=89.02%` |
+| **`PD-MNV3S-Stage4.4-EXP4.3-P1`** | Research Improved Model | `MobileNetV3-Small` (`4` rice classes, `dropout=0.35`) | Paddy Doctor `train(3,379)/val(748)` (`756` test sealed) | **RAM-ONLY (0 saved)** | **AUDITED (`Stage 4.5`)**: `val_acc=91.04%`, `val_macro_f1=89.03%`, `AUC=0.97407` |
+| **`Rice-V1-Mendeley-Stage4`** | Exploratory Mendeley Artifact | `MobileNetV3-Small` (`4` rice classes) | Mendeley `n8jpkpfz5p.1` Stage 3 (`76%` studio) | `backend/data/audit_workspace/Rice_V1_Mendeley_Stage4_MobileNetV3Small/*.pth` *(excluded from app & submission)* | **EXCLUDED** (`Stage 6B` studio domain shift documented) |
+| **`Stage 5.2 Target Rice 4-Class`** | Planned Release Model | `MobileNetV3-Small` (`4` classes) | Pending licensed compatible 4-class dataset / Sec 7(B) clearance | **NOT CREATED (`BLOCKED`)** | **BLOCKED** (`Stage 4.9 / 5.0 / 5.1 / 5.2`) |

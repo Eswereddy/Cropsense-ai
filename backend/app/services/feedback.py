@@ -7,6 +7,7 @@ Storage: SQLite file by default (LOG_DIR/feedback.db; ephemeral on Render free t
 """
 from __future__ import annotations
 
+from contextlib import closing
 import io
 import os
 import sqlite3
@@ -63,13 +64,16 @@ class FeedbackStore:
 
     def _init(self):
         pk, blob = ("SERIAL PRIMARY KEY", "BYTEA") if self.pg else ("INTEGER PRIMARY KEY AUTOINCREMENT", "BLOB")
-        with self._lock, self._conn() as c:
+        with self._lock, closing(self._conn()) as c, c:
             c.execute(_SCHEMA.format(pk=pk, blob=blob))
 
     # -- API -----------------------------------------------------------------
     @property
     def backend(self) -> str:
         return "postgres" if self.pg else "sqlite"
+
+    def status(self) -> dict:
+        return {"ok": self.ok, "backend": self.backend, "persistent": self.pg}
 
     def add(self, *, record_id: str, verdict: str, true_label: Optional[str], predicted: Optional[str],
             confidence: Optional[float], withheld: Optional[bool], model_version: str, lang: str,
@@ -85,17 +89,17 @@ class FeedbackStore:
         stored_photo = blob is not None
         row = (record_id[:32], time.strftime("%Y-%m-%dT%H:%M:%S%z"), model_version, lang, predicted, confidence,
                None if withheld is None else int(withheld), verdict, true_label, int(bool(consent)), blob)
-        with self._lock, self._conn() as c:
+        with self._lock, closing(self._conn()) as c, c:
             c.execute(self._q("INSERT INTO feedback (record_id, created_at, model_version, lang, predicted, confidence, "
                               "withheld, verdict, true_label, consent, photo) VALUES (?,?,?,?,?,?,?,?,?,?,?)"), row)
         return {"stored": True, "photo_stored": stored_photo}
 
     def count_photos(self) -> int:
-        with self._lock, self._conn() as c:
+        with self._lock, closing(self._conn()) as c, c:
             return int(c.execute("SELECT COUNT(*) FROM feedback WHERE photo IS NOT NULL").fetchone()[0])
 
     def stats(self) -> dict:
-        with self._lock, self._conn() as c:
+        with self._lock, closing(self._conn()) as c, c:
             rows = c.execute("SELECT verdict, COUNT(*) FROM feedback GROUP BY verdict").fetchall()
             photos = c.execute("SELECT COUNT(*) FROM feedback WHERE photo IS NOT NULL").fetchone()[0]
         by = {k: int(v) for k, v in rows}
@@ -106,13 +110,13 @@ class FeedbackStore:
 
     def export(self, with_photos: bool = False, limit: int = 5000) -> list[dict]:
         cols = "id, record_id, created_at, model_version, lang, predicted, confidence, withheld, verdict, true_label, consent"
-        with self._lock, self._conn() as c:
+        with self._lock, closing(self._conn()) as c, c:
             rows = c.execute(self._q(f"SELECT {cols}{', photo' if with_photos else ''} FROM feedback ORDER BY id DESC LIMIT ?"),
                              (limit,)).fetchall()
         names = cols.split(", ") + (["photo"] if with_photos else [])
         return [dict(zip(names, r)) for r in rows]
 
     def photo(self, fid: int) -> Optional[bytes]:
-        with self._lock, self._conn() as c:
+        with self._lock, closing(self._conn()) as c, c:
             r = c.execute(self._q("SELECT photo FROM feedback WHERE id = ?"), (fid,)).fetchone()
         return bytes(r[0]) if r and r[0] is not None else None

@@ -1,0 +1,5 @@
+class,support,predicted_count,tp,precision,recall,f1
+bacterial_leaf_blight,0,22,0,0.0,N/A,N/A
+blast,1,25,0,0.0,0.0,0.0
+brown_spot,22,16,7,0.4375,0.31818,0.36842
+normal,95,55,54,0.98182,0.56842,0.72

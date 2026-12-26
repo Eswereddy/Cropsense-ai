@@ -1,5 +1,4 @@
 """The torch-free serving path (ONNX Runtime + numpy Grad-CAM) must reproduce the PyTorch model exactly."""
-import json
 import sys
 
 import numpy as np

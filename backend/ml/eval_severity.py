@@ -25,7 +25,7 @@ def main():
     out = {}
     for src, tag in (("pv", "/pv__"), ("pd", "/pd__test")):
         grp = {"healthy": [], "diseased": []}
-        pool = [f for f in files if tag in str(f)]
+        pool = [f for f in files if tag in f.as_posix()]
         for k in ("healthy", "diseased"):
             cand = [f for f in pool if (f.parent.name.lower().endswith("healthy")) == (k == "healthy")]
             for f in rng.sample(cand, min(a.n, len(cand))):

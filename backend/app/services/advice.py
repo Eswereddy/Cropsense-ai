@@ -8,7 +8,7 @@ from __future__ import annotations
 
 import re
 
-from ..knowledge import CROP_PARAMS, DISEASE_CROP_MAP
+from ..knowledge import DISEASE_CROP_MAP
 
 # PlantVillage default class list (38). Used until a checkpoint provides its own labels.
 DEFAULT_CLASSES = sorted([

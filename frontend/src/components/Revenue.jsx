@@ -5,8 +5,9 @@ export default function Revenue({ t, y, meta }) {
   const msp = meta?.msp?.prices_rs_per_quintal || {};
   const key = `cs_price_${y.crop}`;
   const read = () => { try { return localStorage.getItem(key) || ""; } catch (_) { return ""; } };
-  const [price, setPrice] = useState(read() || (msp[y.crop] ? String(msp[y.crop]) : ""));
-  useEffect(() => { setPrice(read() || (msp[y.crop] ? String(msp[y.crop]) : "")); }, [y.crop]);   // eslint-disable-line
+  const mspPrice = msp[y.crop] ? String(msp[y.crop]) : "";
+  const [price, setPrice] = useState(read() || mspPrice);
+  useEffect(() => { setPrice(read() || mspPrice); }, [y.crop, mspPrice]);   // eslint-disable-line
   const onChange = (e) => { setPrice(e.target.value); try { localStorage.setItem(key, e.target.value); } catch (_) {} };
   const r = revenue(y, price);
   return (

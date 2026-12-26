@@ -1,0 +1,270 @@
+{
+  "stage": "Stage 5.2A Controlled Retrain + External Evaluation",
+  "completed_epochs": 30,
+  "best_epoch": 24,
+  "best_val_macro_f1": 0.89031,
+  "best_val_loss": 0.499191,
+  "best_val_accuracy": 0.91043,
+  "best_val_roc_auc_macro_ovr": 0.97406,
+  "val_per_class": {
+    "bacterial_leaf_blight": {
+      "support": 75,
+      "accuracy": 0.74667,
+      "precision": 0.91803,
+      "recall": 0.74667,
+      "f1_score": 0.82353,
+      "roc_auc_ovr": 0.94696
+    },
+    "blast": {
+      "support": 267,
+      "accuracy": 0.91386,
+      "precision": 0.92776,
+      "recall": 0.91386,
+      "f1_score": 0.92075,
+      "roc_auc_ovr": 0.97859
+    },
+    "brown_spot": {
+      "support": 143,
+      "accuracy": 0.84615,
+      "precision": 0.91667,
+      "recall": 0.84615,
+      "f1_score": 0.88,
+      "roc_auc_ovr": 0.97548
+    },
+    "normal": {
+      "support": 263,
+      "accuracy": 0.98859,
+      "precision": 0.89041,
+      "recall": 0.98859,
+      "f1_score": 0.93694,
+      "roc_auc_ovr": 0.99523
+    }
+  },
+  "ram_state_mb": 5.8523,
+  "persistent_weight_files_created": 0,
+  "pd_test_images_accessed": 0,
+  "pretrained_meta": {
+    "weights_enum": "MobileNet_V3_Small_Weights.IMAGENET1K_V1",
+    "url": "https://download.pytorch.org/models/mobilenet_v3_small-047dcff4.pth",
+    "sha256": "047DCFF4ADDEF86EA5BC2EFF13C9614DC11F47AB1160D0A71A25E7DB994F4E1F",
+    "size_bytes": 10306551,
+    "download_sec": 3.079,
+    "temp_cache_removed": true,
+    "classifier_dropout_p": 0.35,
+    "trainable_params": 1521956
+  },
+  "total_wall_sec": 4420.27,
+  "track_a_summary": {
+    "track": "Track_A_Sethy_Odisha_Disease_3Class",
+    "n_samples": 683,
+    "n_correct": 199,
+    "n_errors": 484,
+    "n_families": 683,
+    "families_all_correct": 199,
+    "families_majority_correct": 199,
+    "overall_accuracy_4class_head": 0.29136,
+    "present_classes": [
+      "bacterial_leaf_blight",
+      "blast",
+      "brown_spot"
+    ],
+    "macro_precision_present_classes": 0.37899,
+    "macro_recall_present_classes": 0.24546,
+    "macro_f1_present_classes": 0.21689,
+    "confusion_matrix_4x4": [
+      [
+        1,
+        26,
+        60,
+        9
+      ],
+      [
+        1,
+        80,
+        98,
+        6
+      ],
+      [
+        0,
+        276,
+        118,
+        8
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "predicted_class_counts": {
+      "bacterial_leaf_blight": 2,
+      "blast": 382,
+      "brown_spot": 276,
+      "normal": 23
+    },
+    "false_normal_on_diseased_count": 23,
+    "diseased_support": 683,
+    "mean_confidence": 0.63741,
+    "mean_confidence_correct": 0.59203,
+    "mean_confidence_error": 0.65606,
+    "mean_margin": 0.40305,
+    "per_class": {
+      "bacterial_leaf_blight": {
+        "support": 96,
+        "predicted_count": 2,
+        "tp": 1,
+        "precision": 0.5,
+        "recall": 0.01042,
+        "f1": 0.02041
+      },
+      "blast": {
+        "support": 185,
+        "predicted_count": 382,
+        "tp": 80,
+        "precision": 0.20942,
+        "recall": 0.43243,
+        "f1": 0.28219
+      },
+      "brown_spot": {
+        "support": 402,
+        "predicted_count": 276,
+        "tp": 118,
+        "precision": 0.42754,
+        "recall": 0.29353,
+        "f1": 0.34808
+      },
+      "normal": {
+        "support": 0,
+        "predicted_count": 23,
+        "tp": 0,
+        "precision": 0.0,
+        "recall": null,
+        "f1": null
+      }
+    },
+    "track_a_disease_only_diagnostics": {
+      "non_normal_predictions_count": 660,
+      "conditional_accuracy_when_non_normal_predicted": 0.30152,
+      "argmax_over_3_disease_classes_accuracy": 0.30893,
+      "argmax_over_3_disease_classes_macro_f1": 0.24222,
+      "argmax_over_3_disease_classes_cm3x3": [
+        [
+          4,
+          27,
+          65
+        ],
+        [
+          1,
+          82,
+          102
+        ],
+        [
+          0,
+          277,
+          125
+        ]
+      ]
+    }
+  },
+  "track_b_summary": {
+    "track": "Track_B_Mendeley6A_Bangladesh_Outdoor",
+    "n_samples": 118,
+    "n_correct": 61,
+    "n_errors": 57,
+    "n_families": 44,
+    "families_all_correct": 15,
+    "families_majority_correct": 25,
+    "overall_accuracy_4class_head": 0.51695,
+    "present_classes": [
+      "blast",
+      "brown_spot",
+      "normal"
+    ],
+    "macro_precision_present_classes": 0.47311,
+    "macro_recall_present_classes": 0.29553,
+    "macro_f1_present_classes": 0.36281,
+    "confusion_matrix_4x4": [
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        9,
+        5,
+        7,
+        1
+      ],
+      [
+        12,
+        20,
+        9,
+        54
+      ]
+    ],
+    "predicted_class_counts": {
+      "bacterial_leaf_blight": 22,
+      "blast": 25,
+      "brown_spot": 16,
+      "normal": 55
+    },
+    "false_normal_on_diseased_count": 1,
+    "diseased_support": 23,
+    "mean_confidence": 0.6205,
+    "mean_confidence_correct": 0.64926,
+    "mean_confidence_error": 0.58973,
+    "mean_margin": 0.41349,
+    "per_class": {
+      "bacterial_leaf_blight": {
+        "support": 0,
+        "predicted_count": 22,
+        "tp": 0,
+        "precision": 0.0,
+        "recall": null,
+        "f1": null
+      },
+      "blast": {
+        "support": 1,
+        "predicted_count": 25,
+        "tp": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "brown_spot": {
+        "support": 22,
+        "predicted_count": 16,
+        "tp": 7,
+        "precision": 0.4375,
+        "recall": 0.31818,
+        "f1": 0.36842
+      },
+      "normal": {
+        "support": 95,
+        "predicted_count": 55,
+        "tp": 54,
+        "precision": 0.98182,
+        "recall": 0.56842,
+        "f1": 0.72
+      }
+    },
+    "track_b_specificity_diagnostics": {
+      "healthy_support": 95,
+      "healthy_correct_specificity": 0.56842,
+      "healthy_false_disease_alarms": 41,
+      "healthy_false_alarm_breakdown": {
+        "blast": 20,
+        "brown_spot": 9,
+        "bacterial_leaf_blight": 12
+      }
+    }
+  }
+}

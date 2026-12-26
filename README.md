@@ -1,205 +1,219 @@
-# CropSense-XAI
+# CropSense-XAI: Explainable Multimodal Crop Disease Diagnosis & Agricultural Decision Support
 
-Explainable multimodal crop-disease diagnosis **and** yield estimation, built from the paper
-*"CropSense-XAI: A Multimodal Deep Learning Framework for Explainable Disease Diagnosis and Yield Estimation in Precision Agriculture"*.
+CropSense-XAI is a precision-agriculture decision-support web application and research framework pairing computer-vision leaf disease diagnosis (**ONNX Runtime EfficientNet-B0 + NumPy Grad-CAM**) with structured agronomic yield estimation (**XGBoost + TreeSHAP**) and bilingual **English / Telugu** farmer interfaces.
 
-A farmer uploads a leaf photo and (optionally) farm details. The system returns a **decision-support record**:
-disease class with a *calibrated* confidence, a yield estimate, and the evidence behind both
-(Grad-CAM on the photo, SHAP on the farm data). Low-confidence diagnoses are withheld and flagged for agronomist review.
-UI in **English and Telugu**.
+> **Critical Model & Research Disclosure (Read Before Evaluating or Deploying)**
+> 1. **Existing Functional Application (`backend/weights/`):** Ships a working **`47`-class `efficientnet_b0_timm` ONNX** classifier (`16.0 MB`), a binary leaf/non-leaf probe (`ood.npz`), and a **synthetic** XGBoost yield bundle (`yield.joblib`). Three rice disease classes (`Rice___Bacterial_leaf_blight`, `Rice___Blast`, `Rice___Brown_spot`) are marked **experimental** (`0` healthy rice class; treatment advice withheld).
+> 2. **4-Class Rice Research Model (`MobileNetV3-Small`, Stages 4.1–5.2D):** Audited experimentally in RAM only (**`0` persistent `.pth`/`.onnx` weights shipped**, **NOT integrated into production**, and **NOT production-ready**). While achieving `91.04%` accuracy (`0.89031` macro-F1) on Paddy Doctor Tamil Nadu validation, independent external testing in Stage 5.2A exposed severe cross-domain failure (**`29.14%`** on Odisha `300×300` disease tiles; **`56.84%`** healthy specificity on Bangladesh outdoor captures).
+> 3. **Current Research Stage (`Stage 5.2D`):** **`BLOCKED — OFFICIAL ARCHIVE ACCESS`** (pending authorized IEEE DataPort `10.21227/hz4v-af08` subscriber download / Kaggle Section 7(B) sponsor clearance, and dedicated Andhra Pradesh / Telangana outdoor collection). **Not all research stages are complete.**
+> 4. **Synthetic Yield Model:** `yield.joblib` was trained exclusively on **`12,600` synthetic rows** (`ml/data_synth.py`) and is flagged `synthetic_training_data: true` in both API responses and the UI.
 
-> **Status and results (honest version).**
-> The vision model (EfficientNet-B0, 47 classes) is trained on PlantVillage (leaf-grouped split) **plus real field photos
-> (PlantDoc)** and is deployed. Held-out results, from `backend/reports/metrics.json`:
->
-> | Test set | Images | Accuracy | ECE |
-> |---|---|---|---|
-> | PlantVillage (lab) | 1,042 | **94.8 %** | 0.015 |
-> | **PlantDoc official test (real field photos, never trained on)** | 236 | **57.6 %** (top-3 83.9 %) | 0.099 |
-> | Same field set with the previous lab-only model | 236 | 22.0 % | 0.418 |
-> | Cotton / rice (experimental, tiny) | 33 / 53 | 90.9 % / 88.7 % | – |
->
-> **Field accuracy is still far below lab accuracy.** The confidence threshold (0.70, chosen on validation) withholds uncertain
-> diagnoses: on field photos it answers 46 % of them and is right 77 % of the time when it answers. Do not read the lab number as
-> field performance. Cotton and rice come from very small public sets (no healthy rice class), may contain near-duplicates and are
-> shown as **experimental, without treatment advice**. Groundnut, chilli and sugarcane are **not** included (no public data was
-> reachable). The yield model is trained on **synthetic** data (flagged in the UI).
->
-> Tier-1 safeguards: a **photo-quality check** (blur, dark, glare, too small; ~99 % of degraded copies caught, 3.5 % false alarms on
-> clean photos), a **not-a-leaf gate** (keeps 98.5 % of leaves, rejects 94 % of non-leaf ImageNet photos; blank walls/screenshots
-> not covered) and a **"Was this correct?" feedback loop** that collects verdicts and, only with explicit consent, field photos
-> (no name/phone/location/free text) for retraining and external validation.
+---
 
-## Architecture
+## 1. Project Overview
 
-```
-Leaf image ──► resize/normalise ──► EfficientNet/MobileNet/ResNet ──► class + Grad-CAM ─┐
-                                                                                         ├─► temperature scaling p_M
-Soil/weather/crop/history ──► clean/encode/scale ──► Linear|RF|GB|XGB|NN ──► yield + SHAP ┘        │
-                                         ▲                                                          ▼
-                                         └──────────── p_M attached as input (decision-level fusion) ──► record D = (ĉ, p_M, ŷ, G, S)
+Smallholder farmers often lack timely access to plant-pathology diagnostics and localized productivity forecasts. CropSense-XAI provides a fault-tolerant multimodal pipeline that accepts a leaf photograph, structured farm/weather inputs, or both, returning calibrated predictions with visual and tabular attributions while abstaining on degraded or low-confidence leaf photos.
+
+## 2. Problem Statement
+
+Conventional single-modality lab classifiers suffer steep accuracy drops under outdoor field conditions, provide uncalibrated overconfident outputs without leaf validation, and offer black-box predictions without agronomist-verifiable explanations. Conversely, standalone yield regressors ignore foliar disease pressure. CropSense-XAI addresses these gaps through calibrated decision-level fusion, Tier-1 image/OOD gating, and honest documentation of lab-to-field domain shifts.
+
+## 3. Key Features
+
+- **Calibrated 47-Class Vision Classifier (`efficientnet_b0_timm` ONNX):** Leaf-grouped PlantVillage core (`38` classes) fine-tuned with PlantDoc real-field photos plus experimental Cotton (`6`) and Rice (`3`) disease slices, temperature-scaled (`T ≈ 0.96`), and gated at confidence threshold `0.70`.
+- **Tier-1 Photo Quality & Not-a-Leaf Safeguards:** Pre-inference checks reject blurry, dark, glared, tiny (`< 120 px`), or non-leaf photographs (`ood.npz`, `threshold = 0.44`).
+- **Explainable AI (Grad-CAM & TreeSHAP):** Exact NumPy Grad-CAM spatial overlays for vision predictions (no PyTorch runtime required in serving) and XGBoost TreeSHAP feature attributions for yield predictions.
+- **Open-Meteo Weather Auto-Fill & MSP Revenue Band:** Client-side Open-Meteo ERA5/forecast retrieval (village search / GPS without transmitting user location to the server) plus Kharif `2026-27` MSP revenue estimates.
+- **Bilingual English & Telugu UI + PWA:** Localized interface (`frontend/src/i18n.js`), speech synthesis/input helpers, offline app shell, scrypt user accounts, consented feedback capture (`EXIF` stripped, `<= 512 px`), cited extension guidance (`app/data/guidance.json`), and WhatsApp webhook skeleton.
+
+## 4. System Architecture
+
+```text
+Leaf Photo ──► Tier-1 Quality & LeafGate (ood.npz) ──► EfficientNet-B0 ONNX + NumPy Head + T Scaling ──► ĉ, p_M + Grad-CAM
+                                                                                                             │
+Soil / Weather / Crop / Sowing ──► Pipeline Preprocessor ──► XGBoost Regressor + TreeSHAP ◄── decision fusion┘
+                                                                        │
+                                                                        ▼
+                                                 Record D = (ĉ, p_M, ŷ, Grad-CAM, TreeSHAP) + Extension Guidance
 ```
 
-The branches stay independent until fusion, so a missing/corrupt image gives a structured-only yield, a missing farm record
-gives a disease-only result, and a low-confidence image is withheld (threshold chosen on the validation split).
+Detailed architectural separation between the shipping `47`-class system and the unintegrated 4-class rice research branch is documented in [`docs/architecture/SYSTEM_ARCHITECTURE.md`](docs/architecture/SYSTEM_ARCHITECTURE.md) and [`docs/architecture/ARCHITECTURE_AND_MODELS_SEPARATION.md`](docs/architecture/ARCHITECTURE_AND_MODELS_SEPARATION.md).
 
-## Paper → code map
+## 5. Technology Stack
 
-| Paper | Where |
+| Layer | Technologies |
 |---|---|
-| Table I inputs, Eq. 1 (`I`, `X`) | `backend/app/features.py`, `schemas.py` |
-| Preprocessing, train-only fit, augmentation on train only | `app/services/vision.py` (`train_transform`/`eval_transform`), `yield_model.py` (`make_pipeline`) |
-| Transfer learning, frozen → fine-tune, class weights, AdamW, early stopping, fixed seeds | `ml/train_vision.py` |
-| Yield baselines Linear / RF / GB / XGB + NN, validation-only model selection | `ml/train_yield.py`, `app/services/yield_model.py` |
-| Temperature scaling, Eq. 2; `ĉ`, `ŷ`, Eq. 3 | `vision.fit_temperature`, `pipeline.py` |
-| Decision-level fusion (and fault tolerance, Sec. IV) | `app/services/pipeline.py` |
-| Joint loss, Eq. 4 (feature-level fusion option) | not implemented: the paper recommends decision-level fusion first; see *Next steps* |
-| Record `D`, Eq. 5; 10 inference steps (Sec. V-A) | `pipeline.CropSensePipeline.run` |
-| Grad-CAM / SHAP | `app/services/explain.py` / `yield_model.explain_rows` |
-| Confidence threshold + review flag (Sec. V-B) | `ml/train_vision.pick_threshold`, `pipeline.py` |
-| Three-panel UI (Sec. IV-A) | `frontend/src` |
-| Privacy: no PII fields, images never written to disk, metadata-only log (Sec. V-C, III-A) | `schemas.FarmInput`, `pipeline._log`, tests |
-| 70/15/15 split, farm-disjoint, temporal option (Sec. VI-A) | `yield_model.split_yield`, `train_vision.py` |
-| Metrics (Acc, P, R, F1, MAE, RMSE, R², ECE) | `ml/metrics.py` |
-| Ablation (Table V), McNemar, Wilcoxon, multi-seed mean ± std | `ml/eval_yield.py`, `ml/eval_vision.py` |
-| External field validation | `ml/eval_vision.py --external` |
-| Grad-CAM deletion/insertion, SHAP stability, agronomic consistency, agronomist sheet | `ml/eval_explain.py` |
+| **Backend API** | Python, FastAPI, Uvicorn, Pydantic, Slow/Per-IP RateLimiter, SQLite / PostgreSQL (`DATABASE_URL`) |
+| **Inference & XAI** | ONNX Runtime (`requirements-serve.txt`, torch-free), NumPy, Pillow, OpenCV/Grad-CAM, XGBoost TreeSHAP |
+| **Research / Training** | PyTorch, TorchVision, `timm`, scikit-learn, SIFT / perceptual hashing (`CropSense_Rice_Stage*`) |
+| **Frontend & PWA** | React 18, Vite 5, Web Speech API (EN/TE), Service Worker (`sw.js`), Web Manifest |
+| **Containers & Cloud** | Docker, Docker Compose, Nginx, Render Blueprint (`render.yaml`) |
 
-## Run it
+## 6. Installation Instructions
 
-**Backend**
+See the full guide at [`docs/installation/INSTALLATION_GUIDE.md`](docs/installation/INSTALLATION_GUIDE.md). Summary:
+
+- **Prerequisites:** Python `3.11+` (`3.14` verified locally in test venv), Node.js `18+`, npm.
+- **Serving-only backend dependencies:** `pip install -r backend/requirements-serve.txt` (torch-free, fits `~300–400 MB` RAM).
+- **Full training & test dependencies:** `pip install -r backend/requirements.txt`.
+- **Environment templates:** Copy `backend/.env.example` -> `backend/.env` and `frontend/.env.example` -> `frontend/.env` (`AUTH_SECRET` recommended outside ephemeral dev; leave `ADMIN_TOKEN` strong). Never commit `.env` files.
+
+## 7. Backend & Frontend Startup Instructions
+
+**Backend (from `backend/`):**
 ```bash
-cd backend
-pip install -r requirements.txt
-python -m ml.train_yield                  # synthetic demo model (or --csv your_real_data.csv)
-uvicorn app.main:app --reload             # http://localhost:8000/docs
-pytest -q                                 # 36 tests
+pip install -r requirements-serve.txt
+uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
+```
+Interactive OpenAPI docs run at `http://localhost:8000/docs`. Note: `backend/weights/yield.joblib` and `backend/weights/vision.onnx` ship ready to serve; regenerate synthetic yield anytime via `python -m ml.train_yield`.
+
+**Frontend (from `frontend/`):**
+```bash
+npm install
+npm run dev       # http://localhost:5173 (proxies /api -> localhost:8000)
+npm run build     # production bundle under frontend/dist/
 ```
 
-**Frontend**
+**Backend Automated Tests (from `backend/` with full `requirements.txt`):**
 ```bash
-cd frontend
-npm install && npm run dev                # http://localhost:5173 (proxies /api to :8000)
+pytest -q
 ```
 
-**Everything with Docker:** `docker compose up --build` → UI on `:8080`, API on `:8000`.
+## 8. API Documentation
 
-## Retrain / reproduce the vision model
+Full endpoint reference: [`docs/architecture/API_DOCUMENTATION.md`](docs/architecture/API_DOCUMENTATION.md). Core routes:
 
-The shipped model was trained exactly like this (CPU, ~1 h):
-```bash
-cd backend
-python -m ml.prepare_plantvillage --out data/pv --per-class 200       # leaf-grouped subset, parallel download
-python -m ml.train_vision --data data/pv/color --groups data/pv/groups.json --backbone efficientnet_b0_timm \
-   --init-weights <timm efficientnet_b0_ra-3dd342df.pth> --batch 16 --head-epochs 3 --ft-epochs 5
-python -m ml.export_onnx && bash ml/run_all.sh ...                      # or run the eval scripts individually
+- `GET /api/health` — Model runtime status, storage mode, synthetic yield flag.
+- `GET /api/meta` — Crops, districts, MSP defaults, `SAMPLE_FARM`, 47 disease descriptors (EN/TE).
+- `POST /api/predict` — Multipart `image` + `farm` JSON -> decision-level fusion, Grad-CAM PNG base64, TreeSHAP.
+- `POST /api/predict/structured` — JSON farm inputs -> structured XGBoost yield + TreeSHAP.
+- `GET /api/model-card` & `GET /api/report-figure/reliability` — Active `47`-class metrics & reliability plot.
+- `GET /api/guidance/ask`, `POST /api/feedback`, `POST /api/auth/*`, `GET/POST /api/outbreak*`, `POST /api/whatsapp/webhook`.
+- Admin (`X-Admin-Token` required): `GET /api/records`, `POST /api/admin/reload`, `GET /api/admin/feedback*`.
+
+## 9. Disease Prediction Workflow
+
+1. Uploaded leaf images are decoded and validated in RAM (`<= MAX_IMAGE_MB`, EXIF stripped, zero unconsented image storage).
+2. **Photo-Quality Gate:** Flags tiny (`< 120 px`), dark (`< 45`), over-bright (`> 220`), low-contrast (`< 18`), or blurry (`< 60`) frames.
+3. **Not-a-Leaf Gate (`ood.npz`):** Evaluates pooled EfficientNet-B0 features (`threshold = 0.44`); rejects non-leaf photos before classification.
+4. **ONNX Classification & Calibration:** `vision.onnx` extracts spatial feature maps; `vision_head.npz` applies the pooled classifier head and temperature scaling (`T = 0.9596`).
+5. **Confidence Withholding:** Predictions below `0.70` are suppressed and routed to agronomist review; `Rice` and `Cotton` predictions carry explicit experimental notices and omit treatment recommendations.
+
+## 10. Grad-CAM & SHAP Explanations
+
+- **Grad-CAM (`app/services/explain.py` & `vision_onnx.py`):** Computes class-discriminative saliency directly over final convolutional activations (`> 0.999` correlation vs PyTorch Grad-CAM verified by `tests/test_onnx.py`) and blends a red/orange heatmap overlay onto the resized leaf preview.
+- **TreeSHAP (`app/services/yield_model.py`):** Uses XGBoost's native TreeSHAP (`pred_contribs=True`) across 10 grouped soil, weather, crop, sowing, history, and fused disease features to return directional positive/negative yield drivers in English and Telugu.
+
+## 11. Weather & Yield Modules
+
+- **Open-Meteo Auto-Fill (`frontend/src/lib/weather.js`):** Queries geocoding and ERA5/archive weather from the browser (sowing month through up to `150` days, `~5`-day archive lag) to populate cumulative rainfall, mean temperature, and humidity without exposing farmer location to the backend.
+- **Synthetic Yield Estimation (`backend/ml/data_synth.py`, `train_yield.py`):** Generates `12,600` synthetic crop-environment rows across `10` crops (`rice`, `maize`, `cotton`, `groundnut`, `pepper`, `tomato`, `potato`, `soybean`, `grape`, `sugarcane`) and trains both structured-only and disease-fused `XGBRegressor` bundles.
+
+## 12. Dataset Sources & Licensing
+
+Full provenance and licensing registers live under [`docs/research/datasets/DATASET_LICENSE_REGISTER.md`](docs/research/datasets/DATASET_LICENSE_REGISTER.md), [`docs/research/stage-5/stage5_2C/stage5_2C_licensing_matrix.csv`](docs/research/stage-5/stage5_2C/stage5_2C_licensing_matrix.csv), and [`docs/research/stage-5/stage5_2D/stage5_2D_licensing_and_permissions_matrix.csv`](docs/research/stage-5/stage5_2D/stage5_2D_licensing_and_permissions_matrix.csv):
+
+| Dataset | Scope / Region | License | Status in CropSense-XAI |
+|---|---|---|---|
+| **PlantVillage (`color/`)** | 38 lab leaf classes | `CC0` / Public domain research | **Active** (`47`-class `vision.onnx` base) |
+| **PlantDoc (`236` test + train)** | Web-scraped outdoor field photos | `CC BY 4.0` | **Active** (`47`-class field adaptation & held-out test) |
+| **GitHub Cotton / Rice / ImageNet** | Experimental Cotton (`6`), Rice (`3`), ImageNet non-leaf (`1,000`) | Repository-specific | Experimental `vision.onnx` slices + `LeafGate` only (`ml/prepare_extra.py`) |
+| **Paddy Doctor (Local Kaggle Archive)** | `4,883` clean (`1,723` fam, Tirunelveli TN) | Kaggle Sec 7(A) + `CC BY 4.0` + **Sec 7(B)** | **Research RAM-only** (`756` test sealed; `0` persistent weights) |
+| **Paddy Doctor (IEEE DataPort `10.21227/hz4v-af08`)** | `16,225` TN field images | `CC BY 4.0` (**Subscription login gated**) | **Blocked** pending user subscriber download |
+| **Sethy et al. (`10.17632/fwcj7stb8r.2`)** | `683` Odisha disease families (`0` Healthy) | `CC BY 4.0` | **External Track A evaluation only** |
+| **Mendeley 10-Class (`10.17632/n8jpkpfz5p.1`)** | `118` Bangladesh outdoor Stage 6A (`0` BLB) | `CC BY 4.0` | **External Track B evaluation only** |
+| **RiceLeafBD (`10.17632/kx9rx8p2mz.1`)** | `956` unique / `938` fam (Sylhet/Dhaka BD; `0` Blast) | `CC BY 4.0` | **Audited & staged locally** (`0` weights trained; EXIF/Messenger confound noted) |
+| **RiceLeafDiseaseBD (`10.17632/86s4jzj2m4.3`)** | `5,022` clean / `4,010` fam (Gazipur BD; `0` BLB) | `CC BY 4.0` | **Audited & staged locally** (`14` cross-class families quarantined) |
+| **ICAR (`AIKosh`), Namala (`zfwkkdj6dk`), `Project-AgML`** | Unattributed / undocumented / leaky | `UNRESOLVED` / Unverified / Fraudulent | **Excluded / Disqualified** (`AgML` caught scraping `457` images across PD/Sethy/RLDBD/RLBD) |
+
+**No raw datasets, `.venv` environments, `node_modules`, `.env` files, databases, or Paddy Doctor checkpoints are committed to this repository.**
+
+## 13. Honest Model Evaluation Results
+
+### 13A. Active 47-Class Application Vision Model (`backend/reports/metrics.json`)
+
+| Evaluation Split | Samples (`n`) | Top-1 Accuracy | Macro F1 (Present) | Top-3 | ECE | Coverage @ `0.70` | Accepted Accuracy |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| **PlantVillage (Lab, leaf-grouped)** | 1,042 | **94.82%** | 94.90% | 99.90% | 0.0150 | 92.13% | 97.71% |
+| **PlantDoc Official Test (Unseen Field)** | 236 | **57.63%** | 57.70% | 83.90% | 0.0993 | 46.19% | 77.06% |
+| **Prior Lab-Only Baseline on PlantDoc Test** | 236 | 22.03% | 16.45% | 47.03% | 0.4183 | 38.14% | 23.33% |
+| **Experimental Cotton / Rice Test Slices** | 33 / 53 | 90.91% / 88.68% | 92.43% / 87.88% | 96.97% / 100% | 0.0527 / 0.0901 | 93.94% / 84.91% | 93.55% / 95.56% |
+
+- `LeafGate` (`n_test = 615`): accepts `98.49%` of leaves, rejects `94.00%` of ImageNet non-leaf negatives (`97.88%` accepted on PlantDoc test).
+- Severity proxy (HSV green loss inside GrabCut mask): weak proxy (`AUC = 0.652` PV, `0.660` PD; disclosed as a rough visual hint).
+
+### 13B. Experimental 4-Class Rice Research Track (`MobileNetV3-Small`, Not Integrated)
+
+| Experiment / Evaluation Track | Dataset / Scope | Accuracy | Macro-F1 | Key Per-Class & Calibration Observation |
+|---|---|---:|---:|---|
+| **Stage 4.1 Baseline** (`Ep 6/11`, PD test) | Paddy Doctor Tamil Nadu (`n=756`) | `89.02%` | `0.85994` | `BLB F1 = 0.71429`; unseen `IR20 BLB` `0/10` |
+| **Stage 4.4 / 5.2A `EXP-4.3-P1`** (`Ep 24/30`, val) | Paddy Doctor Tamil Nadu (`n=748`, `756` test sealed) | **`91.04%`** | **`0.89031`** | `BLB F1 = 0.82353`, `ECE = 0.04457`, RAM-only (`0` weights saved) |
+| **Stage 5.2A External Track A** (`CC BY 4.0`) | Sethy et al., Odisha (`n=683`, `300×300`, `0` Healthy) | **`29.14%`** | `0.21689` | **`BLB` recall `1.04%` (`1/96`)**, `ECE = 0.35530`, errors more confident (`0.656`) than hits (`0.592`) |
+| **Stage 5.2A External Track B** (`CC BY 4.0`) | Mendeley Stage 6A, Bangladesh (`n=118` / `44` fam) | **`51.69%`** | `0.36281` | **`Healthy` specificity `56.84%` (`54/95`)**: `85.7%` daytime GPS vs `51.9%` late-afternoon `Xiaomi` |
+
+Detailed audits: [`docs/research/stage-5/stage5_2A/stage5_2A_final_report.md`](docs/research/stage-5/stage5_2A/stage5_2A_final_report.md) and [`docs/research/stage-5/stage5_2B/stage5_2B_external_failure_analysis.md`](docs/research/stage-5/stage5_2B/stage5_2B_external_failure_analysis.md).
+
+## 14. Known Limitations
+
+1. **Field vs. Lab Accuracy Gap (`47`-Class App):** Real-field PlantDoc accuracy (`57.63%`) remains substantially lower than PlantVillage lab accuracy (`94.82%`); `Rice` (`0` healthy) and `Cotton` remain experimental (`no advice`).
+2. **4-Class Rice Research Model Not Production-Ready:** Collapses across image framing/scale/lighting shifts (`29.14%` Odisha `300×300` tiles; `56.84%` Bangladesh Healthy specificity) and holds zero persistent weights.
+3. **Synthetic Yield Data:** `yield.joblib` reflects simulated agronomic formulas (`data_synth.py`), not actual multi-year district crop-cutting ground truth.
+4. **Regional India Coverage Gap:** Zero verified open-access Andhra Pradesh or Telangana outdoor rice-leaf image datasets exist publicly (`Stage 5.2D`).
+5. **ONNX Export Host Constraint:** Running PyTorch-to-ONNX serialization (`import onnx`) locally on Windows triggers WDAC blocks on unsigned `onnx_cpp2py_export.pyd` (serving via `onnxruntime` works cleanly; `tests/test_onnx.py` TorchScript path passes).
+
+## 15. Research Status
+
+Current Stage (`5.2D` — [`docs/research/stage-5/stage5_2D/stage5_2D_training_readiness_decision.md`](docs/research/stage-5/stage5_2D/stage5_2D_training_readiness_decision.md)):
+
+> **`BLOCKED — OFFICIAL ARCHIVE ACCESS`**
+
+- `5,978` clean Bangladesh open `CC BY 4.0` images (`956` `RiceLeafBD` + `5,022` `RiceLeafDiseaseBD`, `0` PD/Sethy/Track B overlap) are audited and staged locally (`raw_downloads` / excluded from Git), **but** multi-domain training cannot begin without the authorized **IEEE DataPort `10.21227/hz4v-af08` (`CC BY 4.0`) Indian anchor** (currently subscription/login-gated) or written Kaggle Section 7(B) sponsor clearance to prevent `100%` `RiceLeafBD` (`BLB`) vs `RiceLeafDiseaseBD` (`Blast`) source shortcuts.
+- The `756`-image Paddy Doctor `test` split remains **strictly sealed**.
+
+## 16. Deployment Instructions
+
+See [`docs/deployment/DEPLOYMENT_GUIDE.md`](docs/deployment/DEPLOYMENT_GUIDE.md):
+- **Local Docker Compose:** `docker compose up --build` (API `:8000`, Nginx UI `:8080`).
+- **Render Blueprint (`render.yaml`):** Uses torch-free `backend/Dockerfile.serve` (`requirements-serve.txt`, `/api/health`) and static Vite build (`frontend/dist`). Set `CORS_ORIGINS`, `DATABASE_URL` (PostgreSQL for durable accounts/feedback), `AUTH_SECRET`, and `ADMIN_TOKEN` cleanly in Render environment settings.
+
+## 17. Project Folder Structure
+
+```text
+Cropsense-ai/
+├── backend/
+│   ├── app/                  # FastAPI API, schemas, multimodal pipeline, ONNX Vision, TreeSHAP Yield, EN/TE guidance
+│   ├── ml/                   # Training, ONNX export, evaluation, calibration, and synthetic yield scripts
+│   ├── reports/              # Committed 47-class app evaluation metrics & reliability figure
+│   ├── tests/                # Pytest suite (37 tests covering core, API, ONNX equivalence, Tier-1 gates)
+│   ├── weights/              # Committed serving bundle (vision.onnx, vision_head.npz, vision_meta.json, ood.npz, yield.joblib)
+│   ├── Dockerfile / Dockerfile.serve
+│   ├── requirements.txt / requirements-serve.txt
+│   └── .env.example
+├── frontend/
+│   ├── public/               # PWA manifest, icons, offline service worker
+│   ├── src/                  # React 18 components, EN/TE i18n, Open-Meteo weather client, MSP & voice utilities
+│   ├── Dockerfile / nginx.conf / vite.config.js
+│   └── .env.example
+├── docs/
+│   ├── architecture/         # System architecture, model separation, API reference, project overview
+│   ├── deployment/           # Docker / Render deployment & release notes
+│   ├── installation/         # Environment setup & bilingual user guide
+│   ├── security/             # Security, secrets & cleanliness audits
+│   ├── testing/              # Backend, frontend, model & verification test reports
+│   └── research/             # Project report, model cards, Stage 4 (4.1–4.9), Stage 5 (5.0–5.2D), datasets, audit scripts
+├── docker-compose.yml
+├── render.yaml
+├── .gitignore
+└── README.md
 ```
-For a stronger model use a GPU (Colab), `--per-class 100000` (all images) and `--backbone efficientnet_b0_timm` without `--init-weights`
-(timm downloads ImageNet weights itself).
 
-### Original instructions
+## 18. Acknowledgements & Citations
 
-1. Download PlantVillage (the *color* folder; one sub-folder per class, e.g. `Tomato___Late_blight`).
-2. `cd backend && python -m ml.train_vision --data /path/to/PlantVillage/color --backbone efficientnet_b0`
-   - lighter for phones: `--backbone mobilenet_v3_large`
-   - writes `weights/vision.pt` (weights + class names + τ + threshold) and `weights/vision_split.json` (exact test files)
-3. Restart the API (or `POST /api/admin/reload` with `X-Admin-Token`).
-
-Full protocol, in one go: `bash ml/run_all.sh /path/to/PlantVillage/color [/path/to/field_images]`.
-Results land in `backend/reports/metrics.json` and appear in the app's **Research** tab.
-
-## Using real yield data
-
-CSV with: `farm_id, year, crop, soil_ph, nitrogen, phosphorus, potassium, rainfall_mm, temperature_c, humidity_pct, irrigation,
-area_ha (or area_acres), sowing_month, prev_yield_1, prev_yield_2, disease_prob, disease_conf, yield_t_ha`.
-Predictors must be available **before** harvest (no leakage), and no farm may be in both train and test (enforced).
-For the fusion model you need plots that have both a leaf image and farm data from the same plot and period; run the vision
-model on those images to fill `disease_prob` / `disease_conf`.
-
-## Deploy on Render free tier (512 MB)
-
-The training stack (PyTorch ~500 MB RAM alone, SHAP/numba) does not fit, so serving uses a separate, torch-free path:
-vision runs on **ONNX Runtime** with an exact numpy Grad-CAM, yield SHAP uses XGBoost's built-in TreeSHAP.
-Measured in a clean virtualenv with only `requirements-serve.txt` (MobileNetV3-Small, 1600×1200 photos, Grad-CAM + SHAP on every
-request): **307 MB at startup, 348 MB peak after 8 requests**. EfficientNet-B0 is larger, expect roughly 400 MB (not measured).
-The ONNX path matches PyTorch to ~1e-8 on logits and >0.999 Grad-CAM correlation (`tests/test_onnx.py`, all three backbones).
-
-1. Train on your machine / Colab (needs `requirements.txt`): `python -m ml.train_vision --data ...`, `python -m ml.train_yield`.
-2. Export for serving: `python -m ml.export_onnx` (needs `pip install onnx onnxruntime`) → `weights/vision.onnx`, `vision_head.npz`, `vision_meta.json`.
-3. **Commit** `backend/weights/{yield.joblib,vision.onnx,vision_head.npz,vision_meta.json}` (a few MB to ~25 MB; `.pt` files stay out of git).
-4. Push to GitHub → Render → *New → Blueprint* → pick the repo (`render.yaml` creates the API as a free Docker service using
-   `backend/Dockerfile.serve`, and the UI as a free static site).
-5. Open the static-site URL. The first request after 15 min idle takes 30–60 s (the UI shows a "server waking up" banner).
-   Optional: ping `/api/health` every 10 min (e.g. UptimeRobot) to keep it awake.
-
-Free-tier limits to remember: 0.1 CPU (a request takes ~1 s instead of ~0.1 s), ephemeral disk (History tab and logs reset on
-restart), 750 instance-hours/month. `Dockerfile.serve` and `render.yaml` were written but could **not** be test-built here
-(no Docker daemon in my sandbox); the same app + `requirements-serve.txt` were run in a clean venv instead.
-If Render's build complains, send me the log.
-
-## Caveats you should know
-
-- `app/knowledge.py` crop parameters feed the *synthetic* generator only; they are illustrative, not calibrated agronomy.
-- PlantVillage crops with a yield model: tomato, potato, maize, pepper, grape, soybean. Other classes still get a diagnosis; the yield
-  model simply doesn't use their disease evidence. Rice and cotton have experimental classes (tiny data); groundnut, chilli and sugarcane have **no** leaf-disease classes until you add data.
-- "Fusion without calibration" in `eval_yield.py` simulates raw probabilities on synthetic data (a monotone transform that tree models
-  ignore, so that row shows no difference). It becomes meaningful with real raw softmax outputs.
-- Advice text is general IPM guidance with no chemical doses, always pointing to the local KVK / agriculture officer.
-- Lab images (PlantVillage) overstate field accuracy; collect Kurnool/Andhra field photos and report `--external` numbers.
-- PlantVillage has no "not a leaf" class: a random non-leaf photo still gets a (low-confidence, usually withheld) label.
-- The `--per-class` subset, single seed and CPU epochs are a budget choice; the full dataset and several seeds will give tighter numbers.
-
-## Next steps (matches the paper's future work)
-
-Field-image collection, temporal weather models (replace season aggregates with sequences), feature-level fusion with the joint
-loss of Eq. 4, quantised MobileNet for on-device inference, Hindi and other languages, retrieval-based agronomy advice as a separate module.
-
-## Feedback loop and field data (Tier 1)
-
-- `POST /api/feedback` (verdict, optional correct label, `consent` flag + photo). Photos are stored only with consent, re-encoded
-  (EXIF/GPS removed) and capped at 512 px. Storage is SQLite by default; set `DATABASE_URL` (PostgreSQL, needs `psycopg[binary]`)
-  for durable storage. **Render free disk is ephemeral: without `DATABASE_URL` feedback is lost on restart.** The Postgres path
-  uses the same SQL but was not exercised here (SQLite is covered by tests).
-- Admin export: `GET /api/admin/feedback` and `/api/admin/feedback/{id}/photo` with `X-Admin-Token` (`ADMIN_TOKEN`).
-- `python -m ml.ingest_feedback --api <url> --out data/field_feedback` builds a labelled folder. Farmer labels are not ground
-  truth: have an agronomist review before training.
-- Rebuild the field training set: `ml.prepare_plantvillage` → `ml.prepare_extra` → `ml.build_union` → `ml.train_vision --splits ... --strong-aug`
-  → `ml.export_onnx` → `ml.train_ood` → `ml.eval_field`.
-
-## Farmer features (Tier 2)
-
-- **Weather auto-fill**: search a village/town or use GPS; the browser calls Open-Meteo directly (free, no key) and fills season-to-date
-  rainfall, mean temperature and mean humidity from the sowing month (max 150 days, archive lags ~5 days). The place never reaches
-  the CropSense server. Open-Meteo was not reachable from my build sandbox, so this was tested with mocked responses in a real browser,
-  not against the live service.
-- **Telugu / English voice**: "Listen" reads the diagnosis, advice and yield aloud (browser speech synthesis; needs a Telugu voice
-  installed on the phone), and a 🎤 next to each number field fills it by voice (browser speech recognition: Chrome/Edge/Safari; Chrome
-  sends the audio to Google's speech service). Spoken Telugu numbers are only understood for 0–10, digits and decimals work for all.
-- **Expected income**: yield × area × price per quintal, with the yield model's 90 % band. Default price is the Kharif 2026-27
-  **MSP** (rice 2,441; cotton 8,267; groundnut 7,517; soybean 5,708; maize 2,410 = 2025-26 MSP + reported ₹10 rise, derived). MSP is a
-  floor price, not the mandi price; other crops need a price typed in. Live Agmarknet prices are **not** integrated (needs a data.gov.in
-  API key and network access I did not have).
-- **PWA / offline**: installable from the browser menu; the app shell, last crop list and last result open without internet.
-  Diagnosis and yield estimates still need the server (no on-device model yet).
-
-## Community and decision-support features (Tier 3)
-
-- **Severity estimate**: share of the leaf area that is not healthy green (GrabCut leaf mask + HSV rule), shown with the counted pixels
-  in red. **Weak**: no pixel-level ground truth exists, and as a proxy it ranks diseased above healthy leaves only ~65 % of the time
-  (AUC 0.65 on PlantVillage, 0.66 on PlantDoc; `reports/severity_eval.json`). Shown as a rough hint, not a measurement.
-- **Accounts + history**: username/password only (scrypt, signed 30-day tokens). History stores the diagnosis summary, never the photo;
-  users can delete scans and their whole account. Set `AUTH_SECRET` or logins reset at every restart.
-- **District outbreak map**: a signed-in farmer can share a scan *anonymously* (district + disease, no user id). A district/disease
-  appears only with >= 3 reports in 30 days (k-anonymity, `OUTBREAK_K`), and only confident non-experimental diagnoses count. Reports
-  are unverified and one person can open many accounts, so treat it as an early hint, not surveillance. The map is bubbles on approximate
-  district centroids (no boundary shapes).
-- **Cited guidance** (`app/data/guidance.json`, `/api/guidance/ask`): passages condensed from extension/ICAR-TNAU pages, each with its
-  links, retrieved by disease class or by TF-IDF search. No generated advice, no pesticide names or doses. Most sources are
-  non-Indian university extension pages (Minnesota, NC State, UF/IFAS, Cornell, Penn State, UConn) plus one TNAU page; the Telugu
-  text is my draft translation. Have a KVK officer review before field use. Covered: tomato (late/early blight, septoria, bacterial spot,
-  leaf curl virus), potato blights, maize leaf diseases, grape black rot.
-- **WhatsApp bot** (`app/services/whatsapp.py`, Meta Cloud API): webhook at `/api/whatsapp/webhook`; photo in, diagnosis out in Telugu
-  or English; signature-checked, rate-limited, phone numbers never stored. Setup: create a Meta developer app with WhatsApp, set
-  `WHATSAPP_VERIFY_TOKEN`, `WHATSAPP_APP_SECRET`, `WHATSAPP_TOKEN`, `WHATSAPP_PHONE_ID` on Render, and register
-  `https://<api>/api/whatsapp/webhook` as the callback. **Not tested against live WhatsApp** (needs a Meta business account); unit tests
-  mock the HTTP calls. On the free tier the first message after idle can time out while the server wakes.
+- **PlantVillage:** Hughes, D. P., & Salathé, M. (2015). *An open access repository of images on plant health to enable the development of mobile disease diagnostics.* (`CC0`).
+- **PlantDoc:** Singh, D., Jain, N., Jain, P., Kayal, P., Kumawat, S., & Batra, N. (2020). *PlantDoc: A Dataset for Visual Plant Disease Detection.* CODS-COMAD. (`CC BY 4.0`).
+- **Paddy Doctor:** Petchiammal, A., Briskline Kiruba, S., Murugan, D., & Arjunan, P. (2022). *Paddy Doctor: A Visual Image Dataset for Automated Paddy Disease Classification and Benchmarking.* IEEE DataPort `10.21227/hz4v-af08` & Kaggle (`CC BY 4.0` / Kaggle Competition Rules).
+- **Odisha Rice Samples:** Sethy, P. K., Barpanda, N. K., Rath, A. K., & Behera, S. K. (2020). *Comput. Electron. Agric.*, 175, 105527 (`10.17632/fwcj7stb8r.2`, `CC BY 4.0`).
+- **Mendeley 10-Class Rice:** Hasan, M. M., Hossain, M. S., & Biswas, J. (2026). Mendeley Data `10.17632/n8jpkpfz5p.1` (`CC BY 4.0`).
+- **RiceLeafBD:** Rimi, S. A., & Chowdhury, M. J. U. (2025). Mendeley Data `10.17632/kx9rx8p2mz.1` (`CC BY 4.0`).
+- **RiceLeafDiseaseBD:** Munna, M. M. H. et al. (2026). Mendeley Data `10.17632/86s4jzj2m4.3` (`CC BY 4.0`).
+- **Weather & Agronomic References:** Open-Meteo Historical Weather & Forecast APIs; public ICAR / TNAU extension IPM guidance pages.

@@ -1,0 +1,7 @@
+split,class_or_average,support,accuracy,precision,recall,f1_score,roc_auc_ovr
+validation,bacterial_leaf_blight,75,0.74667,0.91803,0.74667,0.82353,0.94696
+validation,blast,267,0.91386,0.92776,0.91386,0.92075,0.97859
+validation,brown_spot,143,0.84615,0.91667,0.84615,0.88,0.97548
+validation,normal,263,0.98859,0.89041,0.98859,0.93694,0.99523
+validation,macro_avg,748,0.91043,0.91322,0.87382,0.89031,0.97406
+validation,weighted_avg,748,0.91043,0.91153,0.91043,0.9089,N/A

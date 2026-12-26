@@ -18,7 +18,6 @@ from collections import deque
 from typing import Optional
 
 import numpy as np
-import pandas as pd
 from PIL import Image, UnidentifiedImageError
 
 from .. import config
@@ -47,8 +46,8 @@ NOTES = {
                         "దిగుబడి మోడల్ కృత్రిమ డేటాతో శిక్షణ పొందింది, కాబట్టి ఈ సంఖ్య ఉదాహరణ మాత్రమే."),
     "crop_mismatch": ("The crop in the photo differs from the crop in the farm record; disease evidence was not used for the yield.",
                       "ఫోటోలోని పంట, పొలం వివరాల్లోని పంట వేరుగా ఉన్నాయి; దిగుబడి అంచనాకు వ్యాధి సూచనను వాడలేదు."),
-    "no_yield_model_for_crop": ("The photographed crop has no yield model; supply the farm record for a yield estimate.",
-                                "ఫోటోలోని పంటకు దిగుబడి మోడల్ లేదు."),
+    "no_yield_model_for_crop": ("The photographed crop has no disease-to-yield model; showing the structured-data yield estimate without disease evidence.",
+                                "ఫోటోలోని పంటకు వ్యాధి-దిగుబడి మోడల్ లేదు; వ్యాధి సూచన లేకుండా పొలం వివరాల ఆధారంగా దిగుబడి అంచనా చూపిస్తున్నాం."),
     "not_leaf": ("This does not look like a plant leaf, so no diagnosis was made. Photograph one affected leaf, close up, filling most of the frame.",
                  "ఇది మొక్క ఆకులా కనిపించడం లేదు, కాబట్టి నిర్ధారణ ఇవ్వలేదు. ప్రభావిత ఆకును దగ్గరగా, ఫ్రేమ్ నిండా వచ్చేలా ఫోటో తీయండి."),
     "poor_photo": ("The photo quality is too low for a reliable diagnosis (see the quality tips). Retake and try again.",
@@ -178,7 +177,7 @@ class CropSensePipeline:
                     lg = np.asarray(logits, dtype=np.float64)
                     raw_conf = float(np.max(np.exp(lg - lg.max()) / np.exp(lg - lg.max()).sum()))
                     info = advice.describe(self.vision.class_names[top])
-                    experimental = self.vision.class_names[top].split("___")[0] in advice.EXPERIMENTAL_CROPS
+                    experimental = info["experimental"]
                     if experimental:
                         notes.append(_note("experimental_crop"))
                     withheld = conf < self.vision.threshold
@@ -199,16 +198,16 @@ class CropSensePipeline:
                     }
                     if not withheld and not experimental:
                         rec["guidance"] = self.guidance.for_class(self.vision.class_names[top], lang)
-                    if not info["healthy"] and not withheld and not experimental:
-                        try:
-                            rec["severity"] = severity.estimate(np.asarray(img), with_overlay=explain)
-                        except Exception:     # never let the optional estimate break a diagnosis
-                            rec["severity"] = None
+                        if not info["healthy"]:
+                            try:
+                                rec["severity"] = severity.estimate(np.asarray(img), with_overlay=explain)
+                            except Exception:     # never let the optional estimate break a diagnosis
+                                rec["severity"] = None
+                        evidence = self._disease_evidence(probs, top)
+                        rec["disease"]["disease_prob"] = evidence["disease_prob"]
+                        disease_crop = info["yield_crop"]
                     if cam is not None:
                         rec["explanation"]["gradcam_png_b64"] = overlay_png_b64(img, cam)
-                    evidence = self._disease_evidence(probs, top)
-                    rec["disease"]["disease_prob"] = evidence["disease_prob"]
-                    disease_crop = info["yield_crop"]
 
         # 6-8) structured branch: preprocess -> yield (+ disease evidence) -> SHAP
         if farm is not None:

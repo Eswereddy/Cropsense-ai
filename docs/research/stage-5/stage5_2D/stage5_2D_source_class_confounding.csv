@@ -1,0 +1,7 @@
+source_dataset,canonical_class,n_unique,n_families,share_of_open_class_pct,camera_exif_pct,messenger_filename_pct,top_dims,mean_aspect_ratio,mean_224_letterbox_pad_pct,median_filesize_kb,median_bytes_per_pixel,rgb_mean_r,rgb_mean_g,rgb_mean_b,hsv_sat_mean,hsv_val_mean,green_canopy_frac_mean,laplacian_sharpness_median
+RiceLeafBD,bacterial_leaf_blight,356,342,100.0,0.0,79.21,1170x1560(97); 1080x1440(25); 1120x2000(24),0.8474,30.43,117.95,0.0744,0.3728,0.4172,0.2206,138.47,112.0,0.6806,1282.85
+RiceLeafBD,brown_spot,348,345,13.91,0.0,98.56,1147x2048(25); 1080x1928(16); 1170x1560(14),0.8406,41.69,116.22,0.0736,0.3488,0.386,0.1636,175.54,112.16,0.5609,651.0
+RiceLeafBD,normal,252,251,13.83,100.0,0.0,1200x1600(158); 1600x1200(94),0.9676,25.0,729.56,0.3891,0.3486,0.5257,0.3613,112.6,135.03,0.8802,2727.83
+RiceLeafDiseaseBD,blast,1299,989,100.0,0.0,0.0,1024x1024(1299),1.0,0.0,330.08,0.3223,0.4583,0.4925,0.2882,116.22,128.66,0.815,1378.16
+RiceLeafDiseaseBD,brown_spot,2153,1610,86.09,0.0,0.0,1024x1024(2153),1.0,0.0,331.29,0.3235,0.4587,0.48,0.2644,126.62,126.22,0.7752,1637.54
+RiceLeafDiseaseBD,normal,1570,1411,86.17,0.0,0.0,1024x1024(1570),1.0,0.0,320.98,0.3135,0.4389,0.5023,0.2829,123.13,129.87,0.8785,1077.85

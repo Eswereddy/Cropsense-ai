@@ -1,0 +1,115 @@
+# ==============================================================================
+# Stage 4.3 — Controlled Baseline Improvement Experiment Configuration
+# STATUS: PROPOSED / UNTESTED EXPERIMENT DESIGN (DO NOT EXECUTE IN STAGE 4.3)
+# Strict restrictions: Local CPU only, RAM-only weight retention, zero cloud
+# upload, zero test-set peeking or tuning, zero production integration.
+# ==============================================================================
+
+experiment_plan:
+  stage: "Stage 4.3 Baseline Improvement Design"
+  status: "PROPOSED_UNTESTED"
+  baseline_reference: "Stage 4.1 (Epoch 6 best_val_macro_f1=0.85678; test_acc=0.89021; test_macro_f1=0.85994; BLB_F1=0.71429)"
+  random_seed: 42
+
+dataset:
+  authoritative_manifest: "C:/Users/guruc/Downloads/CropSense_Rice_Stage2_7_Final_Dataset_Freeze/frozen_clean_baseline_4883_manifest.csv"
+  authoritative_manifest_sha256: "D29BF9E8A2107B794A3209378593744732CA175DA03968ECD33D6218E03589C5"
+  raw_image_root: "C:/Users/guruc/Downloads/CropSense_Rice_Stage2_PaddyDoctor_Audit/extracted_4class_raw"
+  frozen_split_policy: "immutable_no_sample_movement"
+  splits:
+    train: 3379
+    validation: 748
+    test: 756                                 # SEALED — untouched until single final evaluation
+  class_mapping:
+    bacterial_leaf_blight: 0
+    blast: 1
+    brown_spot: 2
+    normal: 3
+
+primary_experiment:
+  id: "EXP-4.3-P1"
+  name: "Regularized_SqrtWeighted_ModAug_MobileNetV3Small"
+  hypothesis: "Combining sqrt inverse-frequency weights + label smoothing (0.05) + stronger AdamW weight decay (1e-2) + classifier dropout (0.35) + halved LRs + moderate scale/lighting augmentation will curb late-epoch overfitting and reduce blast<->BLB false alarms."
+  model:
+    architecture: "mobilenet_v3_small"
+    pretrained_weights: "MobileNet_V3_Small_Weights.IMAGENET1K_V1"  # Requires explicit user approval at run time
+    num_classes: 4
+    classifier_dropout_p: 0.35                # Up from Stage 3.0 default 0.20 to reduce overfitting
+  preprocessing:
+    image_size: [224, 224]
+    color_format: "RGB"
+    exif_transpose: true
+    resizing_method: "aspect_ratio_preserving_letterbox"
+    pad_fill_rgb_uint8: [124, 116, 104]
+    normalization_mean: [0.485, 0.456, 0.406]
+    normalization_std: [0.229, 0.224, 0.225]
+  augmentation_train_only:
+    horizontal_flip_p: 0.50
+    rotation_degrees: 15.0                    # Moderately widened from 10.0 deg
+    rotation_p: 0.50
+    zoom_keep_range: [0.80, 1.00]             # Moderately widened from [0.90, 0.98] for small canopy spots
+    zoom_p: 0.50
+    brightness_range: [0.85, 1.15]            # Moderately widened from [0.90, 1.10]
+    brightness_p: 0.50
+    contrast_range: [0.85, 1.15]              # Moderately widened from [0.90, 1.10]
+    contrast_p: 0.50
+    saturation_range: [0.90, 1.10]            # Mild saturation only; hue_jitter explicitly ZERO
+    saturation_p: 0.30
+    excluded_transforms:
+      - "vertical_flip"
+      - "hue_jitter"
+      - "random_erasing_or_cutout"
+      - "mixup_or_cutmix"
+  sampling:
+    strategy: "uniform_shuffled_epochs"
+  loss:
+    name: "CrossEntropyLoss"
+    weighting_scheme: "sqrt_inverse_frequency_normalized"
+    class_weights_order: [1.4698, 0.7633, 1.0149, 0.7520]  # [BLB, blast, brown_spot, normal]
+    label_smoothing: 0.05                     # Curb overconfident errors & memorization
+  training:
+    device: "cpu"
+    batch_size: 16
+    num_workers: 0
+    optimizer: "AdamW"
+    backbone_lr: 0.00005                      # Halved from 1e-4 to stabilize Epochs 2-8
+    classifier_lr: 0.0005                     # Halved from 1e-3
+    weight_decay: 0.01                        # Increased from 1e-4 for stronger L2 regularization
+    scheduler:
+      name: "ReduceLROnPlateau"
+      monitor: "val_macro_f1"
+      mode: "max"
+      factor: 0.5
+      patience: 2
+      min_lr: 1.0e-06
+    max_epochs: 30
+    early_stopping_monitor: "val_macro_f1"
+    early_stopping_mode: "max"
+    early_stopping_patience: 6                # +1 patience given 0.5x LR
+    min_delta: 0.0001
+
+controlled_alternatives:
+  EXP_4_3_A1:
+    id: "EXP-4.3-A1"
+    name: "Family_Balanced_Sampling_Ablation"
+    single_controlled_change: "Replace uniform sampling + sqrt weights with WeightedRandomSampler (per-sample weight = 1 / sqrt(train_family_size), num_samples=3379) + effective_num_beta_0.999 loss weights [1.7090, 0.6724, 0.9565, 0.6620]; all other EXP-4.3-P1 settings fixed."
+    sampler: "WeightedRandomSampler_inv_sqrt_family_size"
+    class_weights_order: [1.7090, 0.6724, 0.9565, 0.6620]
+  EXP_4_3_A2:
+    id: "EXP-4.3-A2"
+    name: "Train_Only_Ambiguous_QA_Exclusion_Ablation"
+    single_controlled_change: "Exclude only the 22 train rows carrying AMBIGUOUS_SYMPTOM_EXPERT_REVIEW (3,379 -> 3,357 train; val=748 and test=756 completely unchanged) while keeping all EXP-4.3-P1 hyperparameters identical."
+    exclude_train_qa_flag: "AMBIGUOUS_SYMPTOM_EXPERT_REVIEW"
+    resulting_train_size: 3357
+
+validation_and_selection:
+  primary_selection_metric: "val_macro_f1"
+  supporting_indicators: ["val_loss", "val_per_class_recall_BLB", "val_per_class_recall_blast"]
+  test_set_policy: "SEALED — never inspect, tune, or evaluate test until ONE winning configuration is finalized on validation."
+
+retention_and_safety_policy:
+  execution_environment: "local_cpu_only"
+  model_weight_retention: "in_memory_only"
+  persistent_checkpoints_allowed: false
+  cloud_uploads_allowed: false
+  production_integration_allowed: false
