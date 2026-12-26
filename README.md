@@ -220,3 +220,7 @@ Cropsense-ai/
 - **RiceLeafBD:** Rimi, S. A., & Chowdhury, M. J. U. (2025). Mendeley Data `10.17632/kx9rx8p2mz.1` (`CC BY 4.0`).
 - **RiceLeafDiseaseBD:** Munna, M. M. H. et al. (2026). Mendeley Data `10.17632/86s4jzj2m4.3` (`CC BY 4.0`).
 - **Weather & Agronomic References:** Open-Meteo Historical Weather & Forecast APIs; public ICAR / TNAU extension IPM guidance pages.
+
+## License
+
+The source code is released under the [MIT License](LICENSE). The MIT licence covers the code only. Datasets keep their own licences, listed in [`backend/data/tomato/DATASET_NOTICE.md`](backend/data/tomato/DATASET_NOTICE.md) and [`docs/research/datasets/DATASET_LICENSE_REGISTER.md`](docs/research/datasets/DATASET_LICENSE_REGISTER.md). Trained weights derived from those datasets inherit their terms, so check them before commercial use.
