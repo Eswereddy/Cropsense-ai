@@ -26,6 +26,9 @@ Read these with care:
   Rules marked `proxy` rest on qualitative statements and never report "high".
 - Powdery mildew, bacterial wilt, Fusarium wilt and fruit diseases are NOT covered.
 
+## Data and checkpoints
+`backend/data/tomato/` holds the photos (see `DATASET_NOTICE.md`). `backend/checkpoints/tomato/` holds the training checkpoints.
+
 ## Retrain (from backend/)
 The shipped weights came from runs that were interrupted and resumed, so these commands reproduce the recipe approximately, not bit for bit.
 

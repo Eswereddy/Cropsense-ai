@@ -8,6 +8,8 @@ CropSense-XAI is a precision-agriculture decision-support web application and re
 > 3. **Current Research Stage (`Stage 5.2D`):** **`BLOCKED — OFFICIAL ARCHIVE ACCESS`** (pending authorized IEEE DataPort `10.21227/hz4v-af08` subscriber download / Kaggle Section 7(B) sponsor clearance, and dedicated Andhra Pradesh / Telangana outdoor collection). **Not all research stages are complete.**
 > 4. **Synthetic Yield Model:** `yield.joblib` was trained exclusively on **`12,600` synthetic rows** (`ml/data_synth.py`) and is flagged `synthetic_training_data: true` in both API responses and the UI.
 
+> 5. **Tomato Specialist (`/api/tomato/*`, Tomato tab):** A separate **15-class** `efficientnet_b0_timm` ONNX model (`backend/weights/tomato/`) for tomato diseases, pests and nutrient deficiencies, with causes, effects, spread and prevention (EN/TE) and a weather-based early warning. Test accuracy: `97.7%` on PlantVillage lab photos, `92.2%` on Tomato-Village field photos, only `53.6%` on PlantDoc web photos (`n = 69`). The early-warning rules are screening heuristics from extension pages, not validated forecasts. Details, limits and retrain steps: [`TOMATO.md`](TOMATO.md).
+
 ---
 
 ## 1. Project Overview
@@ -21,6 +23,7 @@ Conventional single-modality lab classifiers suffer steep accuracy drops under o
 ## 3. Key Features
 
 - **Calibrated 47-Class Vision Classifier (`efficientnet_b0_timm` ONNX):** Leaf-grouped PlantVillage core (`38` classes) fine-tuned with PlantDoc real-field photos plus experimental Cotton (`6`) and Rice (`3`) disease slices, temperature-scaled (`T ≈ 0.96`), and gated at confidence threshold `0.70`.
+- **Tomato Specialist (15 classes + Early Warning):** Late/early blight, Septoria, leaf mold, target spot, bacterial spot, yellow leaf curl / spotted wilt / mosaic viruses, spider mites, leaf miner, N / Mg / K deficiency and healthy leaves, each with cause, effect, spread and prevention in English and Telugu, plus a 7-day weather risk screen per district. See [`TOMATO.md`](TOMATO.md).
 - **Tier-1 Photo Quality & Not-a-Leaf Safeguards:** Pre-inference checks reject blurry, dark, glared, tiny (`< 120 px`), or non-leaf photographs (`ood.npz`, `threshold = 0.44`).
 - **Explainable AI (Grad-CAM & TreeSHAP):** Exact NumPy Grad-CAM spatial overlays for vision predictions (no PyTorch runtime required in serving) and XGBoost TreeSHAP feature attributions for yield predictions.
 - **Open-Meteo Weather Auto-Fill & MSP Revenue Band:** Client-side Open-Meteo ERA5/forecast retrieval (village search / GPS without transmitting user location to the server) plus Kharif `2026-27` MSP revenue estimates.

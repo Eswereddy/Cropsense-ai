@@ -12,7 +12,8 @@ dist/
 !.env.example
 backend/.env
 backend/logs/
-backend/data/
+backend/data/*
+!backend/data/tomato/
 *.db
 *.sqlite
 *.sqlite3
@@ -47,3 +48,8 @@ backend/reports/*
 # Tomato model evaluation reports
 !backend/reports/tomato/
 !backend/reports/tomato/*.json
+
+# Tomato training checkpoints are committed
+!backend/checkpoints/
+!backend/checkpoints/tomato/*.pt
+!backend/checkpoints/tomato/*.pth

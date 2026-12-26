@@ -1,0 +1,112 @@
+{
+  "Tomato___Bacterial_spot": {
+    "pd_test": 9,
+    "pd_train": 86,
+    "pd_val": 14,
+    "pv_test": 88,
+    "pv_train": 423,
+    "pv_val": 92
+  },
+  "Tomato___Early_blight": {
+    "pd_test": 9,
+    "pd_train": 67,
+    "pd_val": 11,
+    "pv_test": 88,
+    "pv_train": 420,
+    "pv_val": 92,
+    "tv_test": 50,
+    "tv_train": 333,
+    "tv_val": 99
+  },
+  "Tomato___Late_blight": {
+    "pd_test": 10,
+    "pd_train": 86,
+    "pd_val": 13,
+    "pv_test": 87,
+    "pv_train": 423,
+    "pv_val": 93,
+    "tv_test": 92,
+    "tv_train": 616,
+    "tv_val": 179
+  },
+  "Tomato___Leaf_Mold": {
+    "pd_test": 6,
+    "pd_train": 66,
+    "pd_val": 19,
+    "pv_test": 88,
+    "pv_train": 420,
+    "pv_val": 92
+  },
+  "Tomato___Leaf_miner": {
+    "tv_test": 104,
+    "tv_train": 716,
+    "tv_val": 204
+  },
+  "Tomato___Magnesium_deficiency": {
+    "tv_test": 95,
+    "tv_train": 625,
+    "tv_val": 184
+  },
+  "Tomato___Nitrogen_deficiency": {
+    "tv_test": 37,
+    "tv_train": 249,
+    "tv_val": 72
+  },
+  "Tomato___Potassium_deficiency": {
+    "tv_test": 8,
+    "tv_train": 47,
+    "tv_val": 14
+  },
+  "Tomato___Septoria_leaf_spot": {
+    "pd_test": 11,
+    "pd_train": 119,
+    "pd_val": 17,
+    "pv_test": 90,
+    "pv_train": 421,
+    "pv_val": 90
+  },
+  "Tomato___Spider_mites Two-spotted_spider_mite": {
+    "pd_train": 1,
+    "pd_val": 1,
+    "pv_test": 88,
+    "pv_train": 420,
+    "pv_val": 92
+  },
+  "Tomato___Spotted_wilt_virus": {
+    "tv_test": 53,
+    "tv_train": 361,
+    "tv_val": 103
+  },
+  "Tomato___Target_Spot": {
+    "pv_test": 90,
+    "pv_train": 420,
+    "pv_val": 90
+  },
+  "Tomato___Tomato_Yellow_Leaf_Curl_Virus": {
+    "pd_test": 6,
+    "pd_train": 58,
+    "pd_val": 10,
+    "pv_test": 90,
+    "pv_train": 420,
+    "pv_val": 90
+  },
+  "Tomato___Tomato_mosaic_virus": {
+    "pd_test": 10,
+    "pd_train": 37,
+    "pd_val": 7,
+    "pv_test": 55,
+    "pv_train": 262,
+    "pv_val": 56
+  },
+  "Tomato___healthy": {
+    "pd_test": 8,
+    "pd_train": 43,
+    "pd_val": 12,
+    "pv_test": 90,
+    "pv_train": 423,
+    "pv_val": 90,
+    "tv_test": 22,
+    "tv_train": 151,
+    "tv_val": 43
+  }
+}
